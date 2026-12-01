@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Edit2, FileSpreadsheet, Package, Plus, Search, Trash2, Upload, X } from "lucide-react";
+import { Download, Edit2, FileSpreadsheet, Package, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
 import type { ProductDTO, UserDTO } from "@/types/crm";
 import { formatUSD, PRODUCT_CATEGORY_OPTIONS } from "@/lib/constants";
 import {
+  downloadProductExcelTemplate,
   parseProductsFromExcelBuffer,
   type ParsedExcelProduct,
 } from "@/lib/excelProductParser";
@@ -231,7 +232,7 @@ export default function ProductsPage() {
               SKU, Net Weight, Quy cách thùng, CBM, định mức Container 20ft/40HC và giá bán
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <input
               ref={fileInputRef}
               type="file"
@@ -241,8 +242,17 @@ export default function ProductsPage() {
             />
             <button
               type="button"
+              onClick={downloadProductExcelTemplate}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-[#134E4A] bg-white border border-[#DCE6E2] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
+              title="Tải file Excel mẫu chuẩn để nhập sản phẩm"
+            >
+              <Download className="w-4 h-4 text-[#EA6A38]" />
+              Tải file mẫu
+            </button>
+            <button
+              type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-white border border-[#E2EAE7] hover:bg-slate-50 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-[#0F2926] bg-white border border-[#DCE6E2] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
             >
               <Upload className="w-4 h-4 text-[#059669]" />
               Import Excel
@@ -250,7 +260,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs transition-colors"
             >
               <Plus className="w-4 h-4" />
               Thêm mã hàng
@@ -721,13 +731,23 @@ export default function ProductsPage() {
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setImportOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1"
-              >
-                <X className="w-5 h-5" />
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={downloadProductExcelTemplate}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#134E4A] bg-white border border-[#DCE6E2] hover:bg-[#EEF3F1] transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#EA6A38]" />
+                  Tải file mẫu
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(false)}
+                  className="text-slate-400 hover:text-slate-600 p-1"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-auto p-4 space-y-3">

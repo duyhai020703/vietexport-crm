@@ -262,3 +262,61 @@ export function parseProductsFromExcelBuffer(
 
   return results;
 }
+
+/**
+ * Generates and downloads a sample .xlsx template compatible with `parseProductsFromExcelBuffer`.
+ */
+export function downloadProductExcelTemplate(): void {
+  const rows = [
+    [
+      "SKU",
+      "PRODUCT GROUP",
+      "COMMODITY",
+      "SIZE (cm)",
+      "SPECIFICATION",
+      "UNIT",
+      "NOTES",
+    ],
+    [
+      "SKU-SM-22-300G",
+      "Siêu Mỏng",
+      "Super Thin Rice Paper 22cm 300g\nBánh tráng siêu mỏng 22cm 300g",
+      "46 x 37 x 34",
+      "40 packages/carton",
+      "Thùng",
+      "500 cartons/cont 20ft; 1.150 cartons/cont 40HC",
+    ],
+    [
+      "SKU-CUON-16-250G",
+      "Cuốn",
+      "Traditional Rice Paper 16cm 250g\nBánh tráng cuốn 16cm 250g",
+      "44 x 35 x 32",
+      "40 packages/carton",
+      "Thùng",
+      "560 cartons/cont 20ft; 1.280 cartons/cont 40HC",
+    ],
+    [
+      "SKU-GV-MUOI-120G",
+      "Trộn / Gia vị",
+      "Shrimp Chili Salt 120g\nMuối tôm Tây Ninh 120g",
+      "38 x 28 x 24",
+      "50 packages/carton",
+      "Thùng",
+      "900 cartons/cont 20ft; 2.100 cartons/cont 40HC",
+    ],
+  ];
+
+  const ws = XLSX.utils.aoa_to_sheet(rows);
+  ws["!cols"] = [
+    { wch: 18 },
+    { wch: 18 },
+    { wch: 42 },
+    { wch: 16 },
+    { wch: 22 },
+    { wch: 10 },
+    { wch: 44 },
+  ];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, "FOB");
+  XLSX.writeFile(wb, "Mau_Import_San_Pham.xlsx");
+}

@@ -166,10 +166,10 @@ export default function CustomerListView({
       </div>
 
       {/* Desktop & Tablet Table View */}
-      <div className="hidden md:block bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
-      <div className="overflow-x-auto">
+      <div className="hidden md:flex flex-col flex-1 min-h-0 bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-auto">
         <table className="w-full text-left border-collapse">
-          <thead>
+          <thead className="sticky top-0 z-10 bg-[#F7FAF9] shadow-[0_1px_0_0_#E6EEEC]">
             <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-xs font-semibold text-[#6B7C78] uppercase tracking-wider">
               <th className="py-3 px-4">Mã KH</th>
               <th className="py-3 px-4">Công ty</th>

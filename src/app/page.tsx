@@ -282,21 +282,23 @@ export default function CrmHomePage() {
         loadCustomers();
       }}
     >
-      <div className="space-y-4">
+      <div className="flex-1 min-h-0 flex flex-col gap-4">
         {/* Status Filter Stat Cards */}
-        <StatusStatCardGrid
-          items={stageStatCards}
-          activeKey={stageFilter}
-          onSelect={(key) =>
-            setStageFilter((prev) =>
-              key === "ALL" ? "ALL" : prev === key ? "ALL" : key
-            )
-          }
-          columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
-        />
+        <div className="shrink-0">
+          <StatusStatCardGrid
+            items={stageStatCards}
+            activeKey={stageFilter}
+            onSelect={(key) =>
+              setStageFilter((prev) =>
+                key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+              )
+            }
+            columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+          />
+        </div>
 
         {/* Search, Secondary Filters & Actions Bar */}
-        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+        <div className="shrink-0 bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div className="relative w-full xl:w-72 shrink-0">
             <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input

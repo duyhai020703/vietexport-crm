@@ -17,10 +17,10 @@ export async function GET() {
       select: {
         id: true,
         name: true,
-        email: true,
         role: true,
         ...(canManage
           ? {
+              email: true,
               isActive: true,
               mustChangePassword: true,
               createdAt: true,

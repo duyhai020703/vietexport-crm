@@ -211,10 +211,10 @@ export default function CrmHomePage() {
                         )
                       }
                       title={`${st.label} (${st.viLabel}) — ${st.description}`}
-                      className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all ${isActive
+                      className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs ${isActive
                         ? activeMap[st.key] ??
                         "bg-[#134E4A] text-white border-[#134E4A] shadow-xs"
-                        : `${st.color} hover:opacity-85`
+                        : `${st.color} hover:opacity-90`
                         }`}
                     >
                       {st.viLabel}
@@ -224,7 +224,7 @@ export default function CrmHomePage() {
                 <button
                   type="button"
                   onClick={() => setStageFilter("ALL")}
-                  className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all ${stageFilter === "ALL"
+                  className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs ${stageFilter === "ALL"
                     ? "bg-[#134E4A] text-white border-[#134E4A] shadow-xs"
                     : "bg-white text-[#4B5E5A] border-[#DCE6E2] hover:bg-[#EEF3F1]"
                     }`}

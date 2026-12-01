@@ -256,7 +256,7 @@ export default function DashboardPage() {
 
         {/* 4 BRD KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#EA6A38] text-white rounded-3xl p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)]">
+          <div className="bg-[#EA6A38] text-white rounded-3xl p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default">
             <div className="flex items-center justify-between text-orange-100 text-xs font-semibold mb-2.5">
               <span>TỔNG DOANH THU (T{month}/{year})</span>
               <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
@@ -271,7 +271,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
             <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>TỔNG SẢN LƯỢNG (TẤN / MT)</span>
               <span className="w-8 h-8 rounded-full bg-[#E6F7F0] flex items-center justify-center">
@@ -286,7 +286,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
             <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>ĐƠN HÀNG / CONTAINER</span>
               <span className="w-8 h-8 rounded-full bg-[#E8F3F1] flex items-center justify-center">
@@ -303,7 +303,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
             <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>TỔNG CÔNG NỢ CHƯA THU</span>
               <span className="w-8 h-8 rounded-full bg-[#FFF1E8] flex items-center justify-center">

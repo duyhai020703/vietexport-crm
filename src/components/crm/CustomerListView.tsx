@@ -191,7 +191,7 @@ export default function CustomerListView({
               return (
                 <tr
                   key={c.id}
-                  className="hover:bg-[#F8FAFC] transition-colors"
+                  className="hover:bg-[#F3F7F5] transition-colors duration-150 cursor-default"
                 >
                   <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">

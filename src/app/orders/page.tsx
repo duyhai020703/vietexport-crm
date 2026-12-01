@@ -658,9 +658,9 @@ export default function OrdersPage() {
                     const alerts = getOrderAlerts(order);
                     const rowTone =
                       alerts.maxLevel === "critical"
-                        ? "bg-rose-50/75 hover:bg-rose-100/70"
+                        ? "bg-rose-100/80 hover:bg-rose-200/70"
                         : alerts.maxLevel === "warning"
-                        ? "bg-amber-50/75 hover:bg-amber-100/70"
+                        ? "bg-amber-100/80 hover:bg-amber-200/70"
                         : "hover:bg-[#F7FAF9]";
 
                     return (
@@ -760,9 +760,9 @@ export default function OrdersPage() {
                                 title={alerts.items
                                   .map((a) => a.text)
                                   .join(" | ")}
-                                className="w-8 h-8 rounded-full border-2 border-[#DC2626] bg-white text-[#DC2626] hover:bg-rose-50 inline-flex items-center justify-center shadow-2xs transition-transform hover:scale-105 cursor-pointer"
+                                className="p-1.5 rounded-full text-[#DC2626] hover:bg-rose-100/80 inline-flex items-center justify-center transition-transform hover:scale-110 cursor-pointer"
                               >
-                                <AlertCircle className="w-4 h-4" />
+                                <AlertCircle className="w-5 h-5" />
                               </button>
                               <div
                                 className={`pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 z-30 w-64 rounded-2xl bg-[#0F2926] text-white text-left text-[11px] p-2.5 shadow-xl ${
@@ -1430,8 +1430,8 @@ export default function OrdersPage() {
               }`}
             >
               <div className="flex items-center gap-2.5">
-                <span className="w-9 h-9 rounded-full border-2 border-[#DC2626] bg-white text-[#DC2626] flex items-center justify-center shrink-0">
-                  <AlertCircle className="w-5 h-5" />
+                <span className="text-[#DC2626] flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-6 h-6" />
                 </span>
                 <div>
                   <h3 className="text-base font-bold text-[#0F2926]">

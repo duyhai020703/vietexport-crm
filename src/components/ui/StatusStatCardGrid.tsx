@@ -27,7 +27,7 @@ export default function StatusStatCardGrid({
   columnsClass = "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6",
 }: StatusStatCardGridProps) {
   return (
-    <div className={`grid ${columnsClass} gap-3`}>
+    <div className={`grid ${columnsClass} gap-2 sm:gap-2.5 2xl:gap-3`}>
       {items.map((item) => {
         const isActive = activeKey === item.key;
         return (
@@ -35,7 +35,7 @@ export default function StatusStatCardGrid({
             key={item.key}
             type="button"
             onClick={() => onSelect(item.key)}
-            className={`group rounded-2xl border px-3 py-2 2xl:p-3.5 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] ${
+            className={`group rounded-2xl border px-2.5 py-2 sm:px-3 sm:py-2 2xl:p-3.5 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] ${
               isActive
                 ? "bg-[#F7FAF9] border-[#134E4A] ring-2 ring-[#134E4A]/15 shadow-[0_4px_14px_rgba(19,78,74,0.08)]"
                 : "bg-white border-[#E2EAE7] shadow-[0_2px_8px_rgba(15,45,42,0.03)] hover:border-[#C6DDD8]"
@@ -62,7 +62,7 @@ export default function StatusStatCardGrid({
                 </div>
               </div>
               <div
-                className={`w-8 h-8 2xl:w-10 2xl:h-10 rounded-xl 2xl:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.iconBgClass}`}
+                className={`w-7 h-7 sm:w-8 sm:h-8 2xl:w-10 2xl:h-10 rounded-xl 2xl:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.iconBgClass}`}
               >
                 {item.icon}
               </div>

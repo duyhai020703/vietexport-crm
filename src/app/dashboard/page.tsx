@@ -166,9 +166,9 @@ export default function DashboardPage() {
         loadDashboard();
       }}
     >
-      <div className="space-y-5">
+      <div className="space-y-3.5 sm:space-y-5">
         {/* Header & Filters */}
-        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="w-1.5 h-6 rounded-full bg-[#EA6A38] shrink-0" />
             <div>
@@ -255,65 +255,65 @@ export default function DashboardPage() {
         </div>
 
         {/* 4 BRD KPI Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-[#EA6A38] text-white rounded-3xl p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default">
-            <div className="flex items-center justify-between text-orange-100 text-xs font-semibold mb-2.5">
-              <span>TỔNG DOANH THU (T{month}/{year})</span>
-              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
-                <DollarSign className="w-4 h-4 text-white" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+          <div className="bg-[#EA6A38] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default">
+            <div className="flex items-center justify-between gap-1.5 text-orange-100 text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
+              <span className="truncate">DOANH THU (T{month}/{year})</span>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
+                <DollarSign className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
               </span>
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+            <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-white tabular-nums">
               {loading ? "..." : formatUSD(data?.kpis.monthlyRevenue ?? 0)}
             </div>
-            <div className="text-xs text-orange-100 mt-1.5">
+            <div className="text-[11px] sm:text-xs text-orange-100 mt-1 sm:mt-1.5 line-clamp-1">
               Tỷ lệ chốt CRM: {data?.kpis.conversionRate ?? 0}% ({data?.kpis.wonCustomersCount ?? 0} Won)
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
-            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
-              <span>TỔNG SẢN LƯỢNG (TẤN / MT)</span>
-              <span className="w-8 h-8 rounded-full bg-[#E6F7F0] flex items-center justify-center">
-                <Scale className="w-4 h-4 text-[#0D8A57]" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+            <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
+              <span className="truncate">SẢN LƯỢNG (MT)</span>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#E6F7F0] flex items-center justify-center shrink-0">
+                <Scale className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0D8A57]" />
               </span>
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-[#0F2926] tabular-nums">
+            <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#0F2926] tabular-nums">
               {loading ? "..." : `${formatNumber(data?.kpis.totalTons ?? 0)} Tấn`}
             </div>
-            <div className="text-xs text-[#6B7C78] mt-1.5">
+            <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Quy đổi từ Net Weight × Số gói/thùng
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
-            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
-              <span>ĐƠN HÀNG / CONTAINER</span>
-              <span className="w-8 h-8 rounded-full bg-[#E8F3F1] flex items-center justify-center">
-                <Ship className="w-4 h-4 text-[#134E4A]" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+            <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
+              <span className="truncate">ĐƠN / CONTAINER</span>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#E8F3F1] flex items-center justify-center shrink-0">
+                <Ship className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#134E4A]" />
               </span>
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-[#0F2926] tabular-nums">
+            <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#0F2926] tabular-nums">
               {loading
                 ? "..."
                 : `${data?.kpis.monthlyOrdersCount ?? 0} đơn / ${data?.kpis.totalContainers ?? 0} cont`}
             </div>
-            <div className="text-xs text-[#6B7C78] mt-1.5">
+            <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Khách mới tháng {month}: {data?.kpis.newCustomersCount ?? 0}
             </div>
           </div>
 
-          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
-            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
-              <span>TỔNG CÔNG NỢ CHƯA THU</span>
-              <span className="w-8 h-8 rounded-full bg-[#FFF1E8] flex items-center justify-center">
-                <WalletCards className="w-4 h-4 text-[#EA6A38]" />
+          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+            <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
+              <span className="truncate">CÔNG NỢ CHƯA THU</span>
+              <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FFF1E8] flex items-center justify-center shrink-0">
+                <WalletCards className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EA6A38]" />
               </span>
             </div>
-            <div className="text-2xl sm:text-3xl font-bold text-[#D95A2B] tabular-nums">
+            <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#D95A2B] tabular-nums">
               {loading ? "..." : formatUSD(data?.kpis.totalUnpaidDebt ?? 0)}
             </div>
-            <div className="text-xs text-[#6B7C78] mt-1.5">
+            <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Tổng công nợ còn lại các đơn đang chạy
             </div>
           </div>

@@ -368,22 +368,24 @@ export default function CrmHomePage() {
     >
       <div className="flex-1 min-h-0 flex flex-col gap-2.5 2xl:gap-3.5">
         {/* Top Row: 2 Tabs (Khách mới vs Khách cũ) + Primary Actions */}
-        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
+        <div className="shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
             <button
               type="button"
               onClick={() => {
                 setActiveCustomerTab("NEW");
                 setStageFilter("ALL");
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "NEW"
                   ? "bg-[#134E4A] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
               }`}
             >
-              <UserPlus className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
-              <span>Khách mới (Tiềm năng)</span>
+              <UserPlus className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />
+              <span>
+                Khách mới <span className="hidden sm:inline">(Tiềm năng)</span>
+              </span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums ${
                   activeCustomerTab === "NEW"
@@ -401,14 +403,16 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("EXISTING");
                 setExistingStatusFilter("ALL");
               }}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "EXISTING"
                   ? "bg-[#EA6A38] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
               }`}
             >
-              <UserCheck className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
-              <span>Khách cũ (Đã mua)</span>
+              <UserCheck className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />
+              <span>
+                Khách cũ <span className="hidden sm:inline">(Đã mua)</span>
+              </span>
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums ${
                   activeCustomerTab === "EXISTING"
@@ -421,11 +425,11 @@ export default function CrmHomePage() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={loadCustomers}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-3.5 2xl:py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 2xl:px-3.5 2xl:py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
               title="Làm mới"
             >
               <RefreshCw
@@ -439,7 +443,7 @@ export default function CrmHomePage() {
                 setEditingCustomer(null);
                 setFormOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
             >
               <Plus className="w-4 h-4" />
               Thêm khách hàng
@@ -467,7 +471,7 @@ export default function CrmHomePage() {
                 );
               }
             }}
-            columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+            columnsClass="grid-cols-2 sm:grid-cols-3 md:grid-cols-5"
           />
         </div>
 

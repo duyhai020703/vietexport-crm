@@ -219,8 +219,8 @@ export default function AppShell({ children }: AppShellProps) {
       <div className="flex-1 min-w-0 flex flex-col lg:h-screen lg:overflow-hidden">
         {/* Top Bar */}
         <header className="sticky top-0 z-20 bg-[#EEF3F1]/90 backdrop-blur-md border-b border-[#DCE6E2]/80">
-          <div className="w-full px-3 sm:px-4 2xl:px-6 h-11 lg:h-12 2xl:h-14 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+          <div className="w-full px-2.5 sm:px-4 2xl:px-6 h-12 2xl:h-14 flex items-center justify-between gap-2 sm:gap-3">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
               <Link href="/" className="lg:hidden flex items-center gap-2 shrink-0">
                 <div className="w-8 h-8 rounded-xl bg-[#EA6A38] flex items-center justify-center p-1.5 shadow-xs">
                   <img
@@ -241,13 +241,13 @@ export default function AppShell({ children }: AppShellProps) {
             </div>
 
             {/* Right User Pill & Utility Circle Buttons */}
-            <div className="flex items-center gap-2.5 shrink-0">
-              <ThemeToggle />
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <ThemeToggle className="w-8 h-8 sm:w-9 sm:h-9" />
 
               <Link
                 href="/change-password"
                 title="Đổi mật khẩu"
-                className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#134E4A] hover:border-[#134E4A]/40 transition-colors shadow-2xs"
+                className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#134E4A] hover:border-[#134E4A]/40 transition-colors shadow-2xs"
               >
                 <KeyRound className="w-4 h-4" />
               </Link>
@@ -256,14 +256,14 @@ export default function AppShell({ children }: AppShellProps) {
                 type="button"
                 onClick={handleLogout}
                 title="Đăng xuất"
-                className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#D13B3B] hover:border-rose-200 transition-colors shadow-2xs"
+                className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#D13B3B] hover:border-rose-200 transition-colors shadow-2xs"
               >
                 <LogOut className="w-4 h-4" />
               </button>
 
               {currentUser && (
-                <div className="flex items-center gap-2.5 bg-white border border-[#DCE6E2] rounded-full pl-1.5 pr-3.5 py-1 shadow-[0_1px_4px_rgba(15,45,42,0.04)]">
-                  <div className="w-8 h-8 rounded-full bg-[#EA6A38] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                <div className="flex items-center gap-2 sm:gap-2.5 bg-white border border-[#DCE6E2] rounded-full pl-1 pr-2.5 sm:pl-1.5 sm:pr-3.5 py-1 shadow-[0_1px_4px_rgba(15,45,42,0.04)]">
+                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EA6A38] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     {userInitial}
                   </div>
                   <div className="leading-tight hidden sm:block">
@@ -274,7 +274,7 @@ export default function AppShell({ children }: AppShellProps) {
                       {ROLE_LABELS[currentUser.role] ?? currentUser.role}
                     </span>
                   </div>
-                  <span className="text-xs font-bold text-[#0F2926] sm:hidden truncate max-w-[90px]">
+                  <span className="text-xs font-bold text-[#0F2926] sm:hidden truncate max-w-[72px]">
                     {currentUser.name}
                   </span>
                 </div>
@@ -283,7 +283,10 @@ export default function AppShell({ children }: AppShellProps) {
           </div>
 
           {/* Mobile & Tablet Nav */}
-          <div className="lg:hidden border-t border-[#DCE6E2]/80 px-3 py-2 flex items-center gap-1.5 overflow-x-auto bg-white/70">
+          <nav
+            aria-label="Điều hướng di động"
+            className="lg:hidden border-t border-[#DCE6E2]/80 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x bg-white/75 dark:bg-[#121E1C]/85"
+          >
             {visibleNav.map((item) => {
               const isActive =
                 item.href === "/"
@@ -294,7 +297,7 @@ export default function AppShell({ children }: AppShellProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                  className={`snap-start flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0 ${
                     isActive
                       ? "bg-[#134E4A] text-white shadow-2xs"
                       : "text-[#4B5E5A] bg-white border border-[#DCE6E2] hover:bg-[#F3F7F5]"
@@ -305,10 +308,10 @@ export default function AppShell({ children }: AppShellProps) {
                 </Link>
               );
             })}
-          </div>
+          </nav>
         </header>
 
-        <main className="flex-1 min-h-0 w-full px-3 sm:px-4 py-2.5 2xl:px-6 2xl:py-4 flex flex-col overflow-y-auto">
+        <main className="flex-1 min-h-0 w-full px-2.5 sm:px-4 py-2.5 2xl:px-6 2xl:py-4 flex flex-col overflow-y-auto overflow-x-hidden">
           {children}
         </main>
       </div>

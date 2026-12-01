@@ -37,8 +37,8 @@ export default function CustomerListView({
 
   return (
     <>
-      {/* Mobile Card View */}
-      <div className="md:hidden space-y-3">
+      {/* Mobile & Tablet Card View */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
         {customers.map((c) => {
           const isExisting = c.customerType === "EXISTING";
           const stage = isExisting
@@ -169,8 +169,8 @@ export default function CustomerListView({
         })}
       </div>
 
-      {/* Desktop & Tablet Table View */}
-      <div className="hidden md:flex flex-col flex-1 min-h-0 bg-white rounded-2xl 2xl:rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
+      {/* Desktop Table View */}
+      <div className="hidden lg:flex flex-col flex-1 min-h-0 bg-white rounded-2xl 2xl:rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
       <div className="flex-1 min-h-0 overflow-auto">
         <table className="w-full text-left border-collapse">
           <thead className="sticky top-0 z-10 bg-[#F7FAF9] shadow-[0_1px_0_0_#E6EEEC]">

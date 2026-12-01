@@ -317,11 +317,11 @@ export default function QuotationsPage() {
               Quản lý báo giá theo phiên bản (v1, v2...), Check Specs OEM và phê duyệt biên lợi nhuận
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-[#E2EAE7] hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-700 bg-white border border-[#E2EAE7] hover:bg-slate-50"
             >
               <Printer className="w-4 h-4" />
               In / PDF
@@ -329,7 +329,7 @@ export default function QuotationsPage() {
             <button
               type="button"
               onClick={() => openNewQuote()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Tạo Báo giá mới
@@ -338,15 +338,15 @@ export default function QuotationsPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px] max-w-md">
+        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3 sm:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
+          <div className="relative flex-1 min-w-0 sm:min-w-[220px] sm:max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm mã QT, tên công ty, yêu cầu specs..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
+              className="w-full pl-9 pr-3 py-2 sm:py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
@@ -360,7 +360,7 @@ export default function QuotationsPage() {
               { value: "PENDING_APPROVAL", label: "Chờ Trưởng phòng duyệt" },
               { value: "REJECTED", label: "Từ chối" },
             ]}
-            className="w-56"
+            className="w-full sm:w-56"
           />
         </div>
 

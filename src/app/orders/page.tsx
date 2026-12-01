@@ -751,11 +751,11 @@ export default function OrdersPage() {
               key === "ALL" ? "ALL" : prev === key ? "ALL" : key
             )
           }
-          columnsClass="grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-7"
+          columnsClass="grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 2xl:grid-cols-7"
         />
 
         {/* Search & Create Button */}
-        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3 sm:p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -763,22 +763,22 @@ export default function OrdersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm mã đơn ORD, số PO, tên công ty..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+              className="w-full pl-9 pr-3 py-2 sm:py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
           <button
             type="button"
             onClick={() => openCreateModal()}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors shrink-0"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors shrink-0"
           >
             <Plus className="w-4 h-4" />
             Tạo đơn hàng mới
           </button>
         </div>
 
-        {/* Mobile Cards */}
-        <div className="md:hidden space-y-3">
+        {/* Mobile & Tablet Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
           {displayedOrders.map((order) => {
             const statusMeta = getOrderStatusMeta(order.status);
             const pct =
@@ -846,19 +846,30 @@ export default function OrdersPage() {
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-[#EEF2F7]">
-                  <button
-                    type="button"
-                    onClick={() => openCoordModal(order)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#E8F3F1] text-[#134E4A]"
-                  >
-                    <Settings2 className="w-3.5 h-3.5" />
-                    Điều phối &amp; Thanh toán
-                  </button>
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#EEF2F7]">
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => openEditModal(order)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#F7FAF9] border border-[#DCE6E2] text-[#0F2926] hover:bg-[#E8F3F1]"
+                    >
+                      <Edit2 className="w-3.5 h-3.5" />
+                      Sửa đơn
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openCoordModal(order)}
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-[#E8F3F1] text-[#134E4A]"
+                    >
+                      <Settings2 className="w-3.5 h-3.5" />
+                      Điều phối
+                    </button>
+                  </div>
                   <button
                     type="button"
                     onClick={() => handleDeleteOrder(order)}
                     className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600"
+                    title="Xóa đơn hàng"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -868,8 +879,8 @@ export default function OrdersPage() {
           })}
         </div>
 
-        {/* Desktop & Tablet Table */}
-        <div className="hidden md:block bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
+        {/* Desktop Table */}
+        <div className="hidden lg:block bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

@@ -1,19 +1,28 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
+  Award,
+  CheckCircle2,
   CreditCard,
+  Factory,
   FileText,
+  Layers,
+  PackageCheck,
   Plus,
   Search,
   Settings2,
+  Ship,
   Trash2,
   X,
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
+import StatusStatCardGrid, {
+  type StatusStatCardItem,
+} from "@/components/ui/StatusStatCardGrid";
 import type {
   CustomerDTO,
   OrderDTO,
@@ -116,14 +125,13 @@ export default function OrdersPage() {
     try {
       const params = new URLSearchParams();
       if (search.trim()) params.set("search", search.trim());
-      if (statusFilter !== "ALL") params.set("status", statusFilter);
       const res = await fetch(`/api/orders?${params.toString()}`);
       const data = await res.json();
       if (res.ok) setOrders(data.orders ?? []);
     } finally {
       setLoading(false);
     }
-  }, [search, statusFilter]);
+  }, [search]);
 
   const loadMasterData = useCallback(async () => {
     const [custRes, prodRes, userRes] = await Promise.all([
@@ -335,6 +343,80 @@ export default function OrdersPage() {
     }
   }
 
+  const orderStatCards: StatusStatCardItem[] = useMemo(() => {
+    const total = orders.length;
+    const countByStatus = (key: string) =>
+      orders.filter((o) => o.status === key).length;
+    const pct = (n: number) =>
+      total > 0 ? `${Math.round((n / total) * 100)}% tổng đơn` : "0% tổng đơn";
+
+    const statusStyleMap: Record<
+      string,
+      { icon: React.ReactNode; iconBgClass: string; accentTextClass: string }
+    > = {
+      QUOTED: {
+        icon: <FileText className="w-5 h-5" />,
+        iconBgClass: "bg-[#E0F2FE] text-[#0284C7]",
+        accentTextClass: "text-[#0284C7]",
+      },
+      CONFIRMED: {
+        icon: <CheckCircle2 className="w-5 h-5" />,
+        iconBgClass: "bg-[#FFF1E8] text-[#EA6A38]",
+        accentTextClass: "text-[#EA6A38]",
+      },
+      IN_PRODUCTION: {
+        icon: <Factory className="w-5 h-5" />,
+        iconBgClass: "bg-[#FEF3C7] text-[#D97706]",
+        accentTextClass: "text-[#D97706]",
+      },
+      READY_TO_SHIP: {
+        icon: <PackageCheck className="w-5 h-5" />,
+        iconBgClass: "bg-[#EDE9FE] text-[#6D28D9]",
+        accentTextClass: "text-[#6D28D9]",
+      },
+      SHIPPED: {
+        icon: <Ship className="w-5 h-5" />,
+        iconBgClass: "bg-[#E0F2FE] text-[#0369A1]",
+        accentTextClass: "text-[#0369A1]",
+      },
+      COMPLETED: {
+        icon: <Award className="w-5 h-5" />,
+        iconBgClass: "bg-[#D1FAE5] text-[#059669]",
+        accentTextClass: "text-[#059669]",
+      },
+    };
+
+    return [
+      {
+        key: "ALL",
+        label: "Tất cả đơn",
+        count: total,
+        subLabel: "Toàn bộ đơn hàng",
+        icon: <Layers className="w-5 h-5" />,
+        iconBgClass: "bg-[#E8F3F1] text-[#134E4A]",
+        accentTextClass: "text-[#134E4A]",
+      },
+      ...ORDER_STATUS_OPTIONS.map((st) => {
+        const cnt = countByStatus(st.value);
+        const style = statusStyleMap[st.value] ?? statusStyleMap.QUOTED;
+        return {
+          key: st.value,
+          label: st.label,
+          count: cnt,
+          subLabel: pct(cnt),
+          icon: style.icon,
+          iconBgClass: style.iconBgClass,
+          accentTextClass: style.accentTextClass,
+        };
+      }),
+    ];
+  }, [orders]);
+
+  const displayedOrders = useMemo(() => {
+    if (statusFilter === "ALL") return orders;
+    return orders.filter((o) => o.status === statusFilter);
+  }, [orders, statusFilter]);
+
   return (
     <AppShell
       onUserChanged={(u) => {
@@ -344,55 +426,44 @@ export default function OrdersPage() {
       }}
     >
       <div className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">
-              Điều phối Đơn hàng, Sản xuất, Công nợ &amp; Logistics (6 Bước)
-            </h1>
-            <p className="text-sm text-slate-500">
-              Theo dõi PO, Lịch sản xuất, QA/QC, Thanh toán Deposit/Balance, ETD/ETA và Chứng từ
-            </p>
+        {/* Status Filter Stat Cards */}
+        <StatusStatCardGrid
+          items={orderStatCards}
+          activeKey={statusFilter}
+          onSelect={(key) =>
+            setStatusFilter((prev) =>
+              key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+            )
+          }
+          columnsClass="grid-cols-2 sm:grid-cols-4 xl:grid-cols-7"
+        />
+
+        {/* Search & Create Button */}
+        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="relative w-full sm:w-80">
+            <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Tìm mã đơn ORD, số PO, tên công ty..."
+              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+            />
           </div>
+
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors shrink-0"
           >
             <Plus className="w-4 h-4" />
             Tạo đơn hàng mới
           </button>
         </div>
 
-        {/* Filters */}
-        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[240px] max-w-md">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Tìm mã đơn ORD, số PO, tên công ty..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
-            />
-          </div>
-
-          <CustomSelect
-            value={statusFilter}
-            onChange={(val) => setStatusFilter(val)}
-            options={[
-              { value: "ALL", label: "Tất cả Trạng thái" },
-              ...ORDER_STATUS_OPTIONS.map((st) => ({
-                value: st.value,
-                label: st.label,
-              })),
-            ]}
-            className="w-52"
-          />
-        </div>
-
         {/* Mobile Cards */}
         <div className="md:hidden space-y-3">
-          {orders.map((order) => {
+          {displayedOrders.map((order) => {
             const statusMeta = getOrderStatusMeta(order.status);
             const pct =
               order.totalAmount > 0
@@ -490,14 +561,14 @@ export default function OrdersPage() {
                       Đang tải đơn hàng...
                     </td>
                   </tr>
-                ) : orders.length === 0 ? (
+                ) : displayedOrders.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-10 text-center text-slate-500">
                       Chưa có đơn hàng nào.
                     </td>
                   </tr>
                 ) : (
-                  orders.map((order) => {
+                  displayedOrders.map((order) => {
                     const statusMeta = getOrderStatusMeta(order.status);
                     const pct =
                       order.totalAmount > 0

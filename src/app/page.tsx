@@ -2,9 +2,15 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  CheckCircle2,
+  FileText,
+  Handshake,
   Plus,
-  Search,
   RefreshCw,
+  Search,
+  UserPlus,
+  Users,
+  XCircle,
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomerListView from "@/components/crm/CustomerListView";
@@ -12,6 +18,9 @@ import CustomerFormModal from "@/components/crm/CustomerFormModal";
 import LostReasonModal from "@/components/crm/LostReasonModal";
 import StageHistoryModal from "@/components/crm/StageHistoryModal";
 import CustomSelect from "@/components/ui/CustomSelect";
+import StatusStatCardGrid, {
+  type StatusStatCardItem,
+} from "@/components/ui/StatusStatCardGrid";
 import type { CustomerDTO, UserDTO } from "@/types/crm";
 import { CHANNEL_OPTIONS, PIPELINE_STAGES } from "@/lib/constants";
 
@@ -55,7 +64,6 @@ export default function CrmHomePage() {
       if (countryFilter !== "ALL") params.set("countryRegion", countryFilter);
       if (portFilter !== "ALL") params.set("portOfDestination", portFilter);
       if (channelFilter !== "ALL") params.set("channel", channelFilter);
-      if (stageFilter !== "ALL") params.set("pipelineStage", stageFilter);
       if (salesRepFilter !== "ALL") params.set("salesRepId", salesRepFilter);
 
       const res = await fetch(`/api/customers?${params.toString()}`);
@@ -76,7 +84,6 @@ export default function CrmHomePage() {
     countryFilter,
     portFilter,
     channelFilter,
-    stageFilter,
     salesRepFilter,
   ]);
 
@@ -175,6 +182,85 @@ export default function CrmHomePage() {
   const isManagerOrAdmin =
     currentUser?.role === "ADMIN" || currentUser?.role === "MANAGER";
 
+  const stageStatCards: StatusStatCardItem[] = useMemo(() => {
+    const total = customers.length;
+    const countByStage = (key: string) =>
+      customers.filter((c) => c.pipelineStage === key).length;
+    const pct = (n: number) =>
+      total > 0 ? `${Math.round((n / total) * 100)}% tổng khách` : "0% tổng khách";
+
+    const stageStyleMap: Record<
+      string,
+      { icon: React.ReactNode; iconBgClass: string; accentTextClass: string }
+    > = {
+      NEW_LEAD: {
+        icon: <UserPlus className="w-5 h-5" />,
+        iconBgClass: "bg-[#EDE9FE] text-[#6D28D9]",
+        accentTextClass: "text-[#6D28D9]",
+      },
+      QUOTED: {
+        icon: <FileText className="w-5 h-5" />,
+        iconBgClass: "bg-[#E0F2FE] text-[#0284C7]",
+        accentTextClass: "text-[#0284C7]",
+      },
+      NEGOTIATING: {
+        icon: <Handshake className="w-5 h-5" />,
+        iconBgClass: "bg-[#FEF3C7] text-[#D97706]",
+        accentTextClass: "text-[#D97706]",
+      },
+      ACTIVE_WON: {
+        icon: <CheckCircle2 className="w-5 h-5" />,
+        iconBgClass: "bg-[#D1FAE5] text-[#059669]",
+        accentTextClass: "text-[#059669]",
+      },
+      LOST: {
+        icon: <XCircle className="w-5 h-5" />,
+        iconBgClass: "bg-[#FFE4E6] text-[#E11D48]",
+        accentTextClass: "text-[#E11D48]",
+      },
+    };
+
+    return [
+      {
+        key: "ALL",
+        label: "Tất cả khách",
+        count: total,
+        subLabel: "Toàn bộ danh sách",
+        icon: <Users className="w-5 h-5" />,
+        iconBgClass: "bg-[#E8F3F1] text-[#134E4A]",
+        accentTextClass: "text-[#134E4A]",
+      },
+      ...PIPELINE_STAGES.map((st) => {
+        const cnt = countByStage(st.key);
+        const style = stageStyleMap[st.key] ?? stageStyleMap.NEW_LEAD;
+        return {
+          key: st.key,
+          label: st.viLabel,
+          count: cnt,
+          subLabel: pct(cnt),
+          icon: style.icon,
+          iconBgClass: style.iconBgClass,
+          accentTextClass: style.accentTextClass,
+        };
+      }),
+    ];
+  }, [customers]);
+
+  const displayedCustomers = useMemo(() => {
+    return customers.filter((c) => {
+      if (stageFilter !== "ALL" && c.pipelineStage !== stageFilter) {
+        return false;
+      }
+      if (
+        customerTypeFilter !== "ALL" &&
+        c.customerType !== customerTypeFilter
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [customers, stageFilter, customerTypeFilter]);
+
   return (
     <AppShell
       onUserChanged={(u) => {
@@ -184,95 +270,32 @@ export default function CrmHomePage() {
       }}
     >
       <div className="space-y-4">
-        {/* Header & Filter Card */}
-        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] space-y-3.5">
-          {/* Top Row: Stage Filter Pills + Actions */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
+        {/* Status Filter Stat Cards */}
+        <StatusStatCardGrid
+          items={stageStatCards}
+          activeKey={stageFilter}
+          onSelect={(key) =>
+            setStageFilter((prev) =>
+              key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+            )
+          }
+          columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+        />
 
-              {/* Pipeline Stage Filter Buttons */}
-              <div className="bg-[#F7FAF9] border border-[#E2EAE7] rounded-2xl p-1.5 flex flex-wrap items-center gap-1.5">
-                {PIPELINE_STAGES.map((st) => {
-                  const isActive = stageFilter === st.key;
-                  const activeMap: Record<string, string> = {
-                    NEW_LEAD: "bg-[#334E4A] text-white border-[#334E4A] shadow-xs",
-                    QUOTED: "bg-[#134E4A] text-white border-[#134E4A] shadow-xs",
-                    NEGOTIATING: "bg-[#EA6A38] text-white border-[#EA6A38] shadow-xs",
-                    ACTIVE_WON: "bg-[#0D8A57] text-white border-[#0D8A57] shadow-xs",
-                    LOST: "bg-[#D13B3B] text-white border-[#D13B3B] shadow-xs",
-                  };
-                  return (
-                    <button
-                      key={st.key}
-                      type="button"
-                      onClick={() =>
-                        setStageFilter((prev) =>
-                          prev === st.key ? "ALL" : st.key
-                        )
-                      }
-                      title={`${st.label} (${st.viLabel}) — ${st.description}`}
-                      className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs ${isActive
-                        ? activeMap[st.key] ??
-                        "bg-[#134E4A] text-white border-[#134E4A] shadow-xs"
-                        : `${st.color} hover:opacity-90`
-                        }`}
-                    >
-                      {st.viLabel}
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setStageFilter("ALL")}
-                  className={`px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wide transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-xs ${stageFilter === "ALL"
-                    ? "bg-[#134E4A] text-white border-[#134E4A] shadow-xs"
-                    : "bg-white text-[#4B5E5A] border-[#DCE6E2] hover:bg-[#EEF3F1]"
-                    }`}
-                >
-                  Tất cả
-                </button>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={loadCustomers}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
-                title="Làm mới"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 text-[#134E4A] ${loading ? "animate-spin" : ""}`}
-                />
-                Làm mới
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingCustomer(null);
-                  setFormOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                Thêm khách hàng
-              </button>
-            </div>
+        {/* Search, Secondary Filters & Actions Bar */}
+        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+          <div className="relative w-full xl:w-72 shrink-0">
+            <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Tìm tên công ty, mã CUS, PIC, email..."
+              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+            />
           </div>
 
-          {/* Bottom Row: Compact Search (Left) + Secondary Filters (Right) */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-2 border-t border-[#EEF3F1]">
-            <div className="relative w-full sm:w-72 lg:w-80 shrink-0">
-              <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Tìm tên công ty, mã CUS, PIC, email..."
-                className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
-              />
-            </div>
-
+          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 flex-1">
             <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
               <CustomSelect
                 value={countryFilter}
@@ -330,6 +353,31 @@ export default function CrmHomePage() {
                 />
               )}
             </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={loadCustomers}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
+                title="Làm mới"
+              >
+                <RefreshCw
+                  className={`w-3.5 h-3.5 text-[#134E4A] ${loading ? "animate-spin" : ""}`}
+                />
+                Làm mới
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingCustomer(null);
+                  setFormOpen(true);
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
+              >
+                <Plus className="w-4 h-4" />
+                Thêm khách hàng
+              </button>
+            </div>
           </div>
         </div>
 
@@ -341,16 +389,12 @@ export default function CrmHomePage() {
 
         {/* Main Content */}
         {loading && customers.length === 0 ? (
-          <div className="bg-white rounded-xl border border-slate-200 p-12 text-center text-slate-500 text-sm">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-12 text-center text-[#6B7C78] text-sm">
             Đang tải dữ liệu khách hàng...
           </div>
         ) : (
           <CustomerListView
-            customers={
-              customerTypeFilter === "ALL"
-                ? customers
-                : customers.filter((c) => c.customerType === customerTypeFilter)
-            }
+            customers={displayedCustomers}
             canDelete={isManagerOrAdmin}
             onViewStageHistory={(c) => setHistoryCustomer(c)}
             onEdit={(c) => {

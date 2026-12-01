@@ -189,6 +189,40 @@ export default function OrdersPage() {
     loadMasterData();
   }, [loadMasterData]);
 
+  const [pendingOpenId, setPendingOpenId] = useState<string | null>(null);
+  const [pendingCreateCustomerId, setPendingCreateCustomerId] = useState<
+    string | null
+  >(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const qSearch = params.get("search");
+    const qOpenId = params.get("openId");
+    const qCreateCust = params.get("createForCustomerId");
+    if (qSearch) setSearch(qSearch);
+    if (qOpenId) setPendingOpenId(qOpenId);
+    if (qCreateCust) setPendingCreateCustomerId(qCreateCust);
+  }, []);
+
+  useEffect(() => {
+    if (!pendingOpenId || orders.length === 0) return;
+    const target = orders.find((o) => o.id === pendingOpenId);
+    if (target) {
+      openCoordModal(target);
+      setPendingOpenId(null);
+    }
+  }, [pendingOpenId, orders]);
+
+  useEffect(() => {
+    if (!pendingCreateCustomerId || customers.length === 0 || products.length === 0) {
+      return;
+    }
+    openCreateModal();
+    setCustomerId(pendingCreateCustomerId);
+    setPendingCreateCustomerId(null);
+  }, [pendingCreateCustomerId, customers, products]);
+
   useEffect(() => {
     const t = setTimeout(loadOrders, 200);
     return () => clearTimeout(t);

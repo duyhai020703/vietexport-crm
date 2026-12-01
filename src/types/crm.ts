@@ -54,6 +54,8 @@ export interface CustomerDTO {
     | "NEGOTIATING"
     | "ACTIVE_WON"
     | "LOST";
+  accountStatus?: string | null;
+  existingStatus?: "ACTIVE" | "RE_QUOTING" | "DORMANT" | "CHURNED";
   lostReason: string | null;
   stageChangedAt?: string;
   lastActivityAt: string;

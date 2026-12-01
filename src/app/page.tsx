@@ -3,11 +3,14 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
+  Clock,
   FileText,
   Handshake,
   Plus,
   RefreshCw,
+  Repeat,
   Search,
+  UserCheck,
   UserPlus,
   Users,
   XCircle,
@@ -23,7 +26,11 @@ import StatusStatCardGrid, {
   type StatusStatCardItem,
 } from "@/components/ui/StatusStatCardGrid";
 import type { CustomerDTO, UserDTO } from "@/types/crm";
-import { CHANNEL_OPTIONS, PIPELINE_STAGES } from "@/lib/constants";
+import {
+  CHANNEL_OPTIONS,
+  EXISTING_CUSTOMER_STATUSES,
+  PIPELINE_STAGES,
+} from "@/lib/constants";
 
 export default function CrmHomePage() {
   const [customers, setCustomers] = useState<CustomerDTO[]>([]);
@@ -37,8 +44,11 @@ export default function CrmHomePage() {
   const [countryFilter, setCountryFilter] = useState("ALL");
   const [portFilter, setPortFilter] = useState("ALL");
   const [channelFilter, setChannelFilter] = useState("ALL");
-  const [customerTypeFilter, setCustomerTypeFilter] = useState("ALL");
+  const [activeCustomerTab, setActiveCustomerTab] = useState<"NEW" | "EXISTING">(
+    "NEW"
+  );
   const [stageFilter, setStageFilter] = useState("ALL");
+  const [existingStatusFilter, setExistingStatusFilter] = useState("ALL");
   const [salesRepFilter, setSalesRepFilter] = useState("ALL");
 
   // Modals
@@ -195,12 +205,85 @@ export default function CrmHomePage() {
   const isManagerOrAdmin =
     currentUser?.role === "ADMIN" || currentUser?.role === "MANAGER";
 
+  const newCustomers = useMemo(
+    () => customers.filter((c) => c.customerType !== "EXISTING"),
+    [customers]
+  );
+
+  const existingCustomers = useMemo(
+    () => customers.filter((c) => c.customerType === "EXISTING"),
+    [customers]
+  );
+
   const stageStatCards: StatusStatCardItem[] = useMemo(() => {
-    const total = customers.length;
+    if (activeCustomerTab === "EXISTING") {
+      const total = existingCustomers.length;
+      const countByExisting = (key: string) =>
+        existingCustomers.filter((c) => c.existingStatus === key).length;
+      const pct = (n: number) =>
+        total > 0
+          ? `${Math.round((n / total) * 100)}% khách cũ`
+          : "0% khách cũ";
+
+      const existingStyleMap: Record<
+        string,
+        { icon: React.ReactNode; iconBgClass: string; accentTextClass: string }
+      > = {
+        ACTIVE: {
+          icon: <Repeat className="w-5 h-5" />,
+          iconBgClass: "bg-[#D1FAE5] text-[#059669]",
+          accentTextClass: "text-[#059669]",
+        },
+        RE_QUOTING: {
+          icon: <FileText className="w-5 h-5" />,
+          iconBgClass: "bg-[#E0F2FE] text-[#0284C7]",
+          accentTextClass: "text-[#0284C7]",
+        },
+        DORMANT: {
+          icon: <Clock className="w-5 h-5" />,
+          iconBgClass: "bg-[#FEF3C7] text-[#D97706]",
+          accentTextClass: "text-[#D97706]",
+        },
+        CHURNED: {
+          icon: <XCircle className="w-5 h-5" />,
+          iconBgClass: "bg-[#FFE4E6] text-[#E11D48]",
+          accentTextClass: "text-[#E11D48]",
+        },
+      };
+
+      return [
+        {
+          key: "ALL",
+          label: "Tất cả khách cũ",
+          count: total,
+          subLabel: "Đã từng chốt đơn",
+          icon: <UserCheck className="w-5 h-5" />,
+          iconBgClass: "bg-[#E8F3F1] text-[#134E4A]",
+          accentTextClass: "text-[#134E4A]",
+        },
+        ...EXISTING_CUSTOMER_STATUSES.map((st) => {
+          const cnt = countByExisting(st.key);
+          const style = existingStyleMap[st.key] ?? existingStyleMap.ACTIVE;
+          return {
+            key: st.key,
+            label: st.viLabel,
+            count: cnt,
+            subLabel: pct(cnt),
+            icon: style.icon,
+            iconBgClass: style.iconBgClass,
+            accentTextClass: style.accentTextClass,
+          };
+        }),
+      ];
+    }
+
+    const total = newCustomers.length;
     const countByStage = (key: string) =>
-      customers.filter((c) => c.pipelineStage === key).length;
+      newCustomers.filter((c) => c.pipelineStage === key).length;
     const pct = (n: number) =>
-      total > 0 ? `${Math.round((n / total) * 100)}% tổng khách` : "0% tổng khách";
+      total > 0
+        ? `${Math.round((n / total) * 100)}% khách mới`
+        : "0% khách mới";
 
     const stageStyleMap: Record<
       string,
@@ -221,11 +304,6 @@ export default function CrmHomePage() {
         iconBgClass: "bg-[#FEF3C7] text-[#D97706]",
         accentTextClass: "text-[#D97706]",
       },
-      ACTIVE_WON: {
-        icon: <CheckCircle2 className="w-5 h-5" />,
-        iconBgClass: "bg-[#D1FAE5] text-[#059669]",
-        accentTextClass: "text-[#059669]",
-      },
       LOST: {
         icon: <XCircle className="w-5 h-5" />,
         iconBgClass: "bg-[#FFE4E6] text-[#E11D48]",
@@ -233,22 +311,26 @@ export default function CrmHomePage() {
       },
     };
 
+    const newLeadStages = PIPELINE_STAGES.filter(
+      (st) => st.key !== "ACTIVE_WON"
+    );
+
     return [
       {
         key: "ALL",
-        label: "Tất cả khách",
+        label: "Tất cả khách mới",
         count: total,
-        subLabel: "Toàn bộ danh sách",
+        subLabel: "Chưa phát sinh đơn",
         icon: <Users className="w-5 h-5" />,
         iconBgClass: "bg-[#E8F3F1] text-[#134E4A]",
         accentTextClass: "text-[#134E4A]",
       },
-      ...PIPELINE_STAGES.map((st) => {
+      ...newLeadStages.map((st) => {
         const cnt = countByStage(st.key);
         const style = stageStyleMap[st.key] ?? stageStyleMap.NEW_LEAD;
         return {
           key: st.key,
-          label: st.viLabel,
+          label: st.key === "NEW_LEAD" ? "Mới tiếp cận" : st.viLabel,
           count: cnt,
           subLabel: pct(cnt),
           icon: style.icon,
@@ -257,22 +339,24 @@ export default function CrmHomePage() {
         };
       }),
     ];
-  }, [customers]);
+  }, [activeCustomerTab, newCustomers, existingCustomers]);
 
   const displayedCustomers = useMemo(() => {
-    return customers.filter((c) => {
-      if (stageFilter !== "ALL" && c.pipelineStage !== stageFilter) {
-        return false;
-      }
-      if (
-        customerTypeFilter !== "ALL" &&
-        c.customerType !== customerTypeFilter
-      ) {
-        return false;
-      }
-      return true;
-    });
-  }, [customers, stageFilter, customerTypeFilter]);
+    if (activeCustomerTab === "EXISTING") {
+      if (existingStatusFilter === "ALL") return existingCustomers;
+      return existingCustomers.filter(
+        (c) => c.existingStatus === existingStatusFilter
+      );
+    }
+    if (stageFilter === "ALL") return newCustomers;
+    return newCustomers.filter((c) => c.pipelineStage === stageFilter);
+  }, [
+    activeCustomerTab,
+    existingCustomers,
+    existingStatusFilter,
+    newCustomers,
+    stageFilter,
+  ]);
 
   return (
     <AppShell
@@ -283,17 +367,82 @@ export default function CrmHomePage() {
       }}
     >
       <div className="flex-1 min-h-0 flex flex-col gap-4">
+        {/* 2 Tabs: Khách mới vs Khách cũ */}
+        <div className="shrink-0 flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCustomerTab("NEW");
+                setStageFilter("ALL");
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                activeCustomerTab === "NEW"
+                  ? "bg-[#134E4A] text-white shadow-xs"
+                  : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
+              }`}
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Khách mới (Tiềm năng)</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                  activeCustomerTab === "NEW"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#EEF3F1] text-[#134E4A]"
+                }`}
+              >
+                {newCustomers.length}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCustomerTab("EXISTING");
+                setExistingStatusFilter("ALL");
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                activeCustomerTab === "EXISTING"
+                  ? "bg-[#EA6A38] text-white shadow-xs"
+                  : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
+              }`}
+            >
+              <UserCheck className="w-4 h-4" />
+              <span>Khách cũ (Đã mua)</span>
+              <span
+                className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                  activeCustomerTab === "EXISTING"
+                    ? "bg-white/20 text-white"
+                    : "bg-[#FFF1E8] text-[#D95A2B]"
+                }`}
+              >
+                {existingCustomers.length}
+              </span>
+            </button>
+          </div>
+        </div>
+
         {/* Status Filter Stat Cards */}
         <div className="shrink-0">
           <StatusStatCardGrid
             items={stageStatCards}
-            activeKey={stageFilter}
-            onSelect={(key) =>
-              setStageFilter((prev) =>
-                key === "ALL" ? "ALL" : prev === key ? "ALL" : key
-              )
+            activeKey={
+              activeCustomerTab === "EXISTING"
+                ? existingStatusFilter
+                : stageFilter
             }
-            columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-6"
+            onSelect={(key) => {
+              if (activeCustomerTab === "EXISTING") {
+                setExistingStatusFilter((prev) =>
+                  key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+                );
+              } else {
+                setStageFilter((prev) =>
+                  key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+                );
+              }
+            }}
+            columnsClass="grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
           />
         </div>
 
@@ -343,17 +492,6 @@ export default function CrmHomePage() {
                   })),
                 ]}
                 className="sm:w-38"
-              />
-
-              <CustomSelect
-                value={customerTypeFilter}
-                onChange={(val) => setCustomerTypeFilter(val)}
-                options={[
-                  { value: "ALL", label: "Khách mới & cũ" },
-                  { value: "NEW", label: "Khách mới (0 đơn chốt)" },
-                  { value: "EXISTING", label: "Khách cũ (Đã có đơn)" },
-                ]}
-                className="sm:w-44"
               />
 
               {isManagerOrAdmin && (

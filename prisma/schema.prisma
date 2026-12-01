@@ -129,6 +129,7 @@ model Customer {
   salesRepId        String
   salesRep          User               @relation(fields: [salesRepId], references: [id])
   pipelineStage     PipelineStage          @default(NEW_LEAD)
+  accountStatus     String?
   stageChangedAt    DateTime               @default(now())
   lostReason        String?
   lastActivityAt    DateTime               @default(now())

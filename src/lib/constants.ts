@@ -48,6 +48,47 @@ export const PIPELINE_STAGES = [
 
 export type PipelineStageKey = (typeof PIPELINE_STAGES)[number]["key"];
 
+export const EXISTING_CUSTOMER_STATUSES = [
+  {
+    key: "ACTIVE",
+    label: "Active",
+    viLabel: "Đặt đều",
+    description: "Có đơn hàng đang chạy hoặc vừa đặt trong 90 ngày gần đây",
+    color: "bg-[#ECFDF5] text-[#059669] border-[#A7F3D0]",
+  },
+  {
+    key: "RE_QUOTING",
+    label: "Re-quoting",
+    viLabel: "Đang hỏi đơn mới",
+    description: "Khách cũ đang hỏi giá hoặc đàm phán lô hàng tiếp theo",
+    color: "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]",
+  },
+  {
+    key: "DORMANT",
+    label: "Dormant",
+    viLabel: "Lâu chưa đặt",
+    description: "Quá 90 ngày chưa phát sinh đơn hàng mới",
+    color: "bg-[#FFF7ED] text-[#D97706] border-[#FED7AA]",
+  },
+  {
+    key: "CHURNED",
+    label: "Churned",
+    viLabel: "Ngưng hợp tác",
+    description: "Khách cũ đã dừng nhập hàng hoặc chuyển nhà cung cấp",
+    color: "bg-[#FEF2F2] text-[#DC2626] border-[#FECACA]",
+  },
+] as const;
+
+export type ExistingCustomerStatusKey =
+  (typeof EXISTING_CUSTOMER_STATUSES)[number]["key"];
+
+export function getExistingStatusMeta(status?: string | null) {
+  return (
+    EXISTING_CUSTOMER_STATUSES.find((s) => s.key === status) ??
+    EXISTING_CUSTOMER_STATUSES[0]
+  );
+}
+
 export const CHANNEL_OPTIONS = [
   { value: "IMPORTER", label: "Importer (Nhà nhập khẩu)" },
   { value: "DISTRIBUTOR", label: "Distributor (Nhà phân phối)" },

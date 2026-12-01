@@ -116,6 +116,7 @@ export async function PATCH(
       source,
       salesRepId,
       pipelineStage,
+      accountStatus,
       lostReason,
       contacts,
     } = body as {
@@ -126,6 +127,7 @@ export async function PATCH(
       source?: CustomerSource;
       salesRepId?: string;
       pipelineStage?: PipelineStage;
+      accountStatus?: string | null;
       lostReason?: string | null;
       contacts?: ContactInput[];
     };
@@ -222,6 +224,7 @@ export async function PATCH(
             ? { salesRepId }
             : {}),
           ...(pipelineStage !== undefined ? { pipelineStage } : {}),
+          ...(accountStatus !== undefined ? { accountStatus } : {}),
           ...(stageChanged ? { stageChangedAt: new Date() } : {}),
           lastActivityAt: new Date(),
           lostReason:

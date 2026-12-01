@@ -5,6 +5,7 @@ import { Edit2, ShoppingBag, Trash2, AlertTriangle, Clock } from "lucide-react";
 import type { CustomerDTO } from "@/types/crm";
 import {
   getChannelLabel,
+  getExistingStatusMeta,
   getOrderStatusMeta,
   getSourceLabel,
   getStageMeta,
@@ -39,7 +40,10 @@ export default function CustomerListView({
       {/* Mobile Card View */}
       <div className="md:hidden space-y-3">
         {customers.map((c) => {
-          const stage = getStageMeta(c.pipelineStage);
+          const isExisting = c.customerType === "EXISTING";
+          const stage = isExisting
+            ? getExistingStatusMeta(c.existingStatus)
+            : getStageMeta(c.pipelineStage);
           const primaryPic =
             c.contacts.find((ct) => ct.isPrimary) ?? c.contacts[0];
 
@@ -184,7 +188,10 @@ export default function CustomerListView({
           </thead>
           <tbody className="divide-y divide-[#EEF2F7] text-sm">
             {customers.map((c) => {
-              const stage = getStageMeta(c.pipelineStage);
+              const isExisting = c.customerType === "EXISTING";
+              const stage = isExisting
+                ? getExistingStatusMeta(c.existingStatus)
+                : getStageMeta(c.pipelineStage);
               const primaryPic =
                 c.contacts.find((ct) => ct.isPrimary) ?? c.contacts[0];
 

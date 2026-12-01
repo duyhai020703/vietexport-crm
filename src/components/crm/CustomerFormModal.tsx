@@ -22,6 +22,7 @@ import type {
 } from "@/types/crm";
 import {
   CHANNEL_OPTIONS,
+  EXISTING_CUSTOMER_STATUSES,
   PIPELINE_STAGES,
   SOURCE_OPTIONS,
 } from "@/lib/constants";
@@ -63,6 +64,7 @@ export default function CustomerFormModal({
   const [salesRepId, setSalesRepId] = useState("");
   const [pipelineStage, setPipelineStage] =
     useState<CustomerDTO["pipelineStage"]>("NEW_LEAD");
+  const [accountStatus, setAccountStatus] = useState<string>("");
   const [lostReason, setLostReason] = useState("");
   const [contacts, setContacts] = useState<CustomerContactDTO[]>([
     { ...EMPTY_CONTACT },
@@ -108,6 +110,7 @@ export default function CustomerFormModal({
       setSource(customer.source);
       setSalesRepId(customer.salesRepId);
       setPipelineStage(customer.pipelineStage);
+      setAccountStatus(customer.accountStatus ?? "");
       setLostReason(customer.lostReason ?? "");
       setContacts(
         customer.contacts.length > 0
@@ -255,6 +258,9 @@ export default function CustomerFormModal({
         source,
         ...(canReassign && salesRepId ? { salesRepId } : {}),
         pipelineStage,
+        ...(isEdit && customer?.customerType === "EXISTING"
+          ? { accountStatus: accountStatus || null }
+          : {}),
         lostReason: pipelineStage === "LOST" ? lostReason.trim() : null,
         contacts: contacts.filter((c) => c.name.trim()),
       };
@@ -502,6 +508,25 @@ export default function CustomerFormModal({
                 }))}
               />
             </div>
+
+            {isEdit && customer?.customerType === "EXISTING" && (
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Trạng thái Khách cũ
+                </label>
+                <CustomSelect
+                  value={accountStatus}
+                  onChange={(val) => setAccountStatus(val)}
+                  options={[
+                    { value: "", label: "Tự động theo đơn hàng" },
+                    ...EXISTING_CUSTOMER_STATUSES.map((st) => ({
+                      value: st.key,
+                      label: `${st.viLabel} (${st.label})`,
+                    })),
+                  ]}
+                />
+              </div>
+            )}
 
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">

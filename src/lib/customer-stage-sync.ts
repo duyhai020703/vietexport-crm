@@ -12,6 +12,42 @@ export function isConfirmedOrderStatus(status: OrderStatus | string): boolean {
   return CONFIRMED_ORDER_STATUSES.has(status as OrderStatus);
 }
 
+export type ExistingStatus = "ACTIVE" | "RE_QUOTING" | "DORMANT" | "CHURNED";
+
+export function computeExistingCustomerStatus(params: {
+  accountStatus?: string | null;
+  pipelineStage: string;
+  orders: { status: string; orderDate: Date | string }[];
+}): ExistingStatus {
+  const { accountStatus, pipelineStage, orders } = params;
+  if (accountStatus === "CHURNED" || pipelineStage === "LOST") {
+    return "CHURNED";
+  }
+  if (
+    accountStatus === "RE_QUOTING" ||
+    accountStatus === "DORMANT" ||
+    accountStatus === "ACTIVE"
+  ) {
+    return accountStatus;
+  }
+
+  const hasQuotedOrder = orders.some((o) => o.status === "QUOTED");
+  if (hasQuotedOrder) return "RE_QUOTING";
+
+  const confirmedOrders = orders.filter((o) => isConfirmedOrderStatus(o.status));
+  const hasInProgress = confirmedOrders.some((o) => o.status !== "COMPLETED");
+  if (hasInProgress) return "ACTIVE";
+
+  const latestConfirmed = confirmedOrders[0];
+  if (latestConfirmed) {
+    const daysSince =
+      (Date.now() - new Date(latestConfirmed.orderDate).getTime()) /
+      (1000 * 60 * 60 * 24);
+    if (daysSince > 90) return "DORMANT";
+  }
+  return "ACTIVE";
+}
+
 /**
  * Đồng bộ trạng thái khách hàng (pipelineStage) theo nguyên tắc High-water mark từ toàn bộ đơn hàng:
  * - Có >= 1 đơn từ CONFIRMED trở lên -> ACTIVE_WON (không bị tụt khi tạo thêm đơn QUOTED mới).

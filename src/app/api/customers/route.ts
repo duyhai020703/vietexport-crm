@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser, isManagerOrAdmin } from "@/lib/auth";
-import { isConfirmedOrderStatus } from "@/lib/customer-stage-sync";
+import {
+  computeExistingCustomerStatus,
+  isConfirmedOrderStatus,
+} from "@/lib/customer-stage-sync";
 import type {
   CustomerChannel,
   CustomerSource,
@@ -120,10 +123,19 @@ export async function GET(req: NextRequest) {
       const confirmedOrdersCount = orders.filter((o) =>
         isConfirmedOrderStatus(o.status)
       ).length;
+      const customerType = confirmedOrdersCount > 0 ? "EXISTING" : "NEW";
       return {
         ...rest,
         confirmedOrdersCount,
-        customerType: confirmedOrdersCount > 0 ? "EXISTING" : "NEW",
+        customerType,
+        existingStatus:
+          customerType === "EXISTING"
+            ? computeExistingCustomerStatus({
+                accountStatus: rest.accountStatus,
+                pipelineStage: rest.pipelineStage,
+                orders,
+              })
+            : undefined,
         latestOrder: orders[0] ?? null,
       };
     });

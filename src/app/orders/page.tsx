@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
+  AlertCircle,
   AlertTriangle,
   Award,
   CheckCircle2,
@@ -44,19 +45,31 @@ interface DraftItem {
   unitPrice: number;
 }
 
-function getOrderAlerts(order: OrderDTO): string[] {
-  const alerts: string[] = [];
+interface OrderAlertItem {
+  text: string;
+  level: "critical" | "warning";
+}
+
+function getOrderAlerts(order: OrderDTO): {
+  items: OrderAlertItem[];
+  maxLevel: "critical" | "warning" | null;
+} {
+  const items: OrderAlertItem[] = [];
   const now = Date.now();
   const dayMs = 24 * 60 * 60 * 1000;
 
   if (order.etd && order.status !== "SHIPPED" && order.status !== "COMPLETED") {
     const daysToEtd = (new Date(order.etd).getTime() - now) / dayMs;
     if (daysToEtd <= 7 && daysToEtd >= -3) {
-      alerts.push(
-        daysToEtd < 0
-          ? "Quá ETD chưa xuất tàu!"
-          : `Sắp ETD (${Math.ceil(daysToEtd)} ngày) — Kiểm tra hàng/booking`
-      );
+      if (daysToEtd < 0) {
+        items.push({ text: "Quá ETD chưa xuất tàu!", level: "critical" });
+      } else {
+        const daysLeft = Math.ceil(daysToEtd);
+        items.push({
+          text: `Sắp ETD (${daysLeft} ngày) — Kiểm tra hàng/booking`,
+          level: daysLeft <= 2 ? "critical" : "warning",
+        });
+      }
     }
   }
 
@@ -67,11 +80,20 @@ function getOrderAlerts(order: OrderDTO): string[] {
       !order.docsStatus ||
       order.docsStatus.toLowerCase().includes("chưa");
     if (daysToEta <= 5 && (unpaid > 0 || docsMissing)) {
-      alerts.push("Khẩn (<5d ETA): Chưa xong chứng từ hoặc còn công nợ!");
+      items.push({
+        text: "Khẩn (<5d ETA): Chưa xong chứng từ hoặc còn công nợ!",
+        level: "critical",
+      });
     }
   }
 
-  return alerts;
+  const maxLevel = items.some((i) => i.level === "critical")
+    ? "critical"
+    : items.length > 0
+    ? "warning"
+    : null;
+
+  return { items, maxLevel };
 }
 
 export default function OrdersPage() {
@@ -105,6 +127,11 @@ export default function OrdersPage() {
     onConfirm: () => Promise<void>;
   } | null>(null);
   const [confirmLoading, setConfirmLoading] = useState(false);
+  const [alertModalOrder, setAlertModalOrder] = useState<{
+    order: OrderDTO;
+    items: OrderAlertItem[];
+    maxLevel: "critical" | "warning" | null;
+  } | null>(null);
 
   // 6-step Coordination & Payment Drawer/Modal
   const [coordOrder, setCoordOrder] = useState<OrderDTO | null>(null);
@@ -531,11 +558,25 @@ export default function OrdersPage() {
                   </span>
                 </div>
 
-                {alerts.length > 0 && (
-                  <div className="bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 text-xs text-rose-700 flex items-center gap-1.5">
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-                    <span>{alerts[0]}</span>
-                  </div>
+                {alerts.items.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setAlertModalOrder({
+                        order,
+                        items: alerts.items,
+                        maxLevel: alerts.maxLevel,
+                      })
+                    }
+                    className={`w-full text-left border rounded-lg px-2.5 py-1.5 text-xs flex items-center gap-1.5 ${
+                      alerts.maxLevel === "critical"
+                        ? "bg-rose-50 border-rose-200 text-rose-700"
+                        : "bg-amber-50 border-amber-200 text-amber-800"
+                    }`}
+                  >
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0 text-[#DC2626]" />
+                    <span>{alerts.items[0].text}</span>
+                  </button>
                 )}
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-slate-600">
@@ -590,33 +631,40 @@ export default function OrdersPage() {
                   <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">ETD / ETA</th>
                   <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Chứng từ</th>
                   <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Trạng thái</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-center">Chú ý</th>
                   <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#EEF3F1] text-xs 2xl:text-sm">
                 {loading && orders.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-10 text-center text-slate-500">
+                    <td colSpan={9} className="py-10 text-center text-slate-500">
                       Đang tải đơn hàng...
                     </td>
                   </tr>
                 ) : displayedOrders.length === 0 ? (
                   <tr>
-                    <td colSpan={8} className="py-10 text-center text-slate-500">
+                    <td colSpan={9} className="py-10 text-center text-slate-500">
                       Chưa có đơn hàng nào.
                     </td>
                   </tr>
                 ) : (
-                  displayedOrders.map((order) => {
+                  displayedOrders.map((order, rowIdx) => {
                     const statusMeta = getOrderStatusMeta(order.status);
                     const pct =
                       order.totalAmount > 0
                         ? Math.round((order.paidAmount / order.totalAmount) * 100)
                         : 0;
                     const alerts = getOrderAlerts(order);
+                    const rowTone =
+                      alerts.maxLevel === "critical"
+                        ? "bg-rose-50/75 hover:bg-rose-100/70"
+                        : alerts.maxLevel === "warning"
+                        ? "bg-amber-50/75 hover:bg-amber-100/70"
+                        : "hover:bg-[#F7FAF9]";
 
                     return (
-                      <tr key={order.id} className="hover:bg-[#F7FAF9]">
+                      <tr key={order.id} className={`transition-colors ${rowTone}`}>
                         <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
                           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                             <FileText className="w-3.5 h-3.5" />
@@ -635,15 +683,6 @@ export default function OrdersPage() {
                           <div className="text-xs text-slate-500">
                             {order.customer.countryRegion} • {order.salesRep.name}
                           </div>
-                          {alerts.map((al, i) => (
-                            <div
-                              key={i}
-                              className="mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-medium"
-                            >
-                              <AlertTriangle className="w-3 h-3 shrink-0" />
-                              {al}
-                            </div>
-                          ))}
                         </td>
                         <td className="py-3 px-4 text-xs text-slate-700 whitespace-nowrap">
                           <div>
@@ -705,6 +744,48 @@ export default function OrdersPage() {
                           >
                             {statusMeta.label}
                           </span>
+                        </td>
+                        <td className="py-3 px-4 text-center whitespace-nowrap">
+                          {alerts.items.length > 0 ? (
+                            <div className="relative inline-flex justify-center group">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setAlertModalOrder({
+                                    order,
+                                    items: alerts.items,
+                                    maxLevel: alerts.maxLevel,
+                                  })
+                                }
+                                title={alerts.items
+                                  .map((a) => a.text)
+                                  .join(" | ")}
+                                className="w-8 h-8 rounded-full border-2 border-[#DC2626] bg-white text-[#DC2626] hover:bg-rose-50 inline-flex items-center justify-center shadow-2xs transition-transform hover:scale-105 cursor-pointer"
+                              >
+                                <AlertCircle className="w-4 h-4" />
+                              </button>
+                              <div
+                                className={`pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 z-30 w-64 rounded-2xl bg-[#0F2926] text-white text-left text-[11px] p-2.5 shadow-xl ${
+                                  rowIdx === 0
+                                    ? "top-full mt-2"
+                                    : "bottom-full mb-2"
+                                }`}
+                              >
+                                <div className="font-bold text-rose-300 mb-1">
+                                  Cảnh báo ({alerts.items.length})
+                                </div>
+                                <ul className="space-y-1">
+                                  {alerts.items.map((a, idx) => (
+                                    <li key={idx} className="leading-snug">
+                                      • {a.text}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                          ) : (
+                            <span className="text-slate-300">—</span>
+                          )}
                         </td>
                         <td className="py-3 px-4 text-right whitespace-nowrap">
                           <div className="inline-flex items-center gap-1">
@@ -1337,6 +1418,79 @@ export default function OrdersPage() {
           </div>
         </div>
       )}
+      {/* Order Alert Detail Dialog */}
+      {alertModalOrder && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#DCE6E2] w-full max-w-md overflow-hidden">
+            <div
+              className={`flex items-center justify-between px-6 py-4 border-b border-[#E6EEEC] ${
+                alertModalOrder.maxLevel === "critical"
+                  ? "bg-rose-50"
+                  : "bg-amber-50"
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-full border-2 border-[#DC2626] bg-white text-[#DC2626] flex items-center justify-center shrink-0">
+                  <AlertCircle className="w-5 h-5" />
+                </span>
+                <div>
+                  <h3 className="text-base font-bold text-[#0F2926]">
+                    Chú ý đơn hàng {alertModalOrder.order.orderCode}
+                  </h3>
+                  <p className="text-xs text-[#6B7C78]">
+                    {alertModalOrder.order.customer.companyName}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAlertModalOrder(null)}
+                className="text-[#6B7C78] hover:text-[#0F2926] p-1.5 rounded-xl hover:bg-white/80"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-2.5">
+              {alertModalOrder.items.map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`flex items-start gap-2.5 rounded-2xl border px-3.5 py-2.5 text-sm ${
+                    item.level === "critical"
+                      ? "bg-rose-50 border-rose-200 text-rose-800"
+                      : "bg-amber-50 border-amber-200 text-amber-800"
+                  }`}
+                >
+                  <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span className="font-medium">{item.text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="px-5 py-3.5 border-t border-[#E6EEEC] bg-[#F7FAF9] flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  const target = alertModalOrder.order;
+                  setAlertModalOrder(null);
+                  openCoordModal(target);
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] transition-colors"
+              >
+                Mở Điều phối 6 bước
+              </button>
+              <button
+                type="button"
+                onClick={() => setAlertModalOrder(null)}
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#4B5E5A] bg-white border border-[#DCE6E2] hover:bg-[#EEF3F1] transition-colors"
+              >
+                Đóng
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <ConfirmDialog
         open={Boolean(confirmState)}
         title={confirmState?.title ?? ""}

@@ -100,6 +100,7 @@ export interface QuotationItemDTO {
   quantity: number;
   unitPrice: number;
   subtotal: number;
+  exchangeRate?: number | null;
 }
 
 export interface QuotationDTO {
@@ -171,6 +172,7 @@ export interface OrderItemDTO {
   deliveryDate?: string | null;
   unitPrice: number;
   subtotal: number;
+  exchangeRate?: number | null;
 }
 
 export interface OrderDTO {

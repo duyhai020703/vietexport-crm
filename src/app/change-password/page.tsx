@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, CheckCircle2, KeyRound } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 
 export default function ChangePasswordPage() {
   const router = useRouter();
@@ -13,8 +14,9 @@ export default function ChangePasswordPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
 
@@ -26,7 +28,11 @@ export default function ChangePasswordPage() {
       setError("Mật khẩu xác nhận không khớp.");
       return;
     }
+    setConfirmOpen(true);
+  }
 
+  async function executeChangePassword() {
+    setConfirmOpen(false);
     setSaving(true);
     try {
       const res = await fetch("/api/auth/change-password", {
@@ -128,6 +134,15 @@ export default function ChangePasswordPage() {
           </button>
         </form>
       </div>
+      <ConfirmDialog
+        open={confirmOpen}
+        title="Xác nhận đổi mật khẩu"
+        message="Bạn có chắc chắn muốn cập nhật mật khẩu mới cho tài khoản này?"
+        confirmLabel="Đổi mật khẩu"
+        loading={saving}
+        onCancel={() => setConfirmOpen(false)}
+        onConfirm={executeChangePassword}
+      />
     </AppShell>
   );
 }

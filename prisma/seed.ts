@@ -16,8 +16,8 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("Bắt đầu khởi tạo dữ liệu mẫu BRD TanNhienExport-CRM...");
 
-  await prisma.session.deleteMany();
   await prisma.orderPayment.deleteMany();
+  await prisma.session.deleteMany();
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
   await prisma.quotationItem.deleteMany();
@@ -503,15 +503,15 @@ async function main() {
         contacts: { create: contacts },
         ...(activity
           ? {
-              activities: {
-                create: {
-                  userId: rest.salesRepId,
-                  channel: activity.channel,
-                  summary: activity.summary,
-                  nextFollowUpDate: activity.nextFollowUpDate ?? null,
-                },
+            activities: {
+              create: {
+                userId: rest.salesRepId,
+                channel: activity.channel,
+                summary: activity.summary,
+                nextFollowUpDate: activity.nextFollowUpDate ?? null,
               },
-            }
+            },
+          }
           : {}),
       },
     });

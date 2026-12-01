@@ -20,6 +20,7 @@ import {
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import StatusStatCardGrid, {
   type StatusStatCardItem,
 } from "@/components/ui/StatusStatCardGrid";
@@ -96,6 +97,14 @@ export default function OrdersPage() {
   const [items, setItems] = useState<DraftItem[]>([]);
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant?: "primary" | "danger";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   // 6-step Coordination & Payment Drawer/Modal
   const [coordOrder, setCoordOrder] = useState<OrderDTO | null>(null);
@@ -209,66 +218,80 @@ export default function OrdersPage() {
     setPayNotes("");
   }
 
-  async function handleSaveCoordination(e: React.FormEvent) {
+  function handleSaveCoordination(e: React.FormEvent) {
     e.preventDefault();
     if (!coordOrder) return;
-    setCoordSaving(true);
-    try {
-      const res = await fetch(`/api/orders/${coordOrder.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...coordForm,
-          containerCount: Number(coordForm.containerCount) || 1,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && data.order) {
-        setCoordOrder(data.order);
-        loadOrders();
-      } else {
-        alert(data.error || "Không thể lưu điều phối.");
-      }
-    } finally {
-      setCoordSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận cập nhật điều phối",
+      message: `Lưu thông tin điều phối & logistics cho đơn hàng "${coordOrder.orderCode}"?`,
+      confirmLabel: "Lưu điều phối",
+      onConfirm: async () => {
+        setCoordSaving(true);
+        try {
+          const res = await fetch(`/api/orders/${coordOrder.id}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...coordForm,
+              containerCount: Number(coordForm.containerCount) || 1,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.order) {
+            setCoordOrder(data.order);
+            loadOrders();
+          } else {
+            alert(data.error || "Không thể lưu điều phối.");
+          }
+        } finally {
+          setCoordSaving(false);
+        }
+      },
+    });
   }
 
-  async function handleAddPayment() {
+  function handleAddPayment() {
     if (!coordOrder || !payAmount) return;
-    setCoordSaving(true);
-    try {
-      const res = await fetch(`/api/orders/${coordOrder.id}/payments`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          paymentType: payType,
-          amount: Number(payAmount),
-          swiftRef: paySwift,
-          notes: payNotes,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok) {
-        setCoordOrder((prev) =>
-          prev
-            ? {
-                ...prev,
-                paidAmount: data.paidAmount,
-                payments: [...(prev.payments ?? []), data.payment],
-              }
-            : null
-        );
-        setPayAmount("");
-        setPaySwift("");
-        setPayNotes("");
-        loadOrders();
-      } else {
-        alert(data.error || "Không thể ghi nhận thanh toán.");
-      }
-    } finally {
-      setCoordSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận ghi nhận thanh toán",
+      message: `Ghi nhận đợt thanh toán ${payType} số tiền $${payAmount} cho đơn "${coordOrder.orderCode}"?`,
+      confirmLabel: "Ghi nhận",
+      onConfirm: async () => {
+        setCoordSaving(true);
+        try {
+          const res = await fetch(`/api/orders/${coordOrder.id}/payments`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              paymentType: payType,
+              amount: Number(payAmount),
+              swiftRef: paySwift,
+              notes: payNotes,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok) {
+            setCoordOrder((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    paidAmount: data.paidAmount,
+                    payments: [...(prev.payments ?? []), data.payment],
+                  }
+                : null
+            );
+            setPayAmount("");
+            setPaySwift("");
+            setPayNotes("");
+            loadOrders();
+          } else {
+            alert(data.error || "Không thể ghi nhận thanh toán.");
+          }
+        } finally {
+          setCoordSaving(false);
+        }
+      },
+    });
   }
 
   function updateItem(
@@ -295,7 +318,7 @@ export default function OrdersPage() {
     0
   );
 
-  async function handleCreateOrder(e: React.FormEvent) {
+  function handleCreateOrder(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
     if (!customerId || items.length === 0) {
@@ -303,44 +326,60 @@ export default function OrdersPage() {
       return;
     }
 
-    setSaving(true);
-    try {
-      const res = await fetch("/api/orders", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerId,
-          poNumber,
-          orderType,
-          incoterm,
-          orderDate,
-          status,
-          containerCount: Number(containerCount) || 1,
-          notes,
-          items,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || "Không thể tạo đơn hàng.");
-        return;
-      }
-      setModalOpen(false);
-      loadOrders();
-    } finally {
-      setSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận tạo đơn hàng mới",
+      message: `Tạo đơn hàng mới với tổng giá trị ${formatUSD(draftTotal)}?`,
+      confirmLabel: "Tạo đơn hàng",
+      onConfirm: async () => {
+        setSaving(true);
+        try {
+          const res = await fetch("/api/orders", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              customerId,
+              poNumber,
+              orderType,
+              incoterm,
+              orderDate,
+              status,
+              containerCount: Number(containerCount) || 1,
+              notes,
+              items,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setFormError(data.error || "Không thể tạo đơn hàng.");
+            return;
+          }
+          setModalOpen(false);
+          loadOrders();
+        } finally {
+          setSaving(false);
+        }
+      },
+    });
   }
 
-  async function handleDeleteOrder(order: OrderDTO) {
-    if (!confirm(`Xác nhận xóa đơn hàng "${order.orderCode}"?`)) return;
-    const res = await fetch(`/api/orders/${order.id}`, { method: "DELETE" });
-    if (res.ok) {
-      loadOrders();
-    } else {
-      const data = await res.json();
-      alert(data.error || "Không thể xóa đơn hàng.");
-    }
+  function handleDeleteOrder(order: OrderDTO) {
+    setConfirmState({
+      title: "Xác nhận xóa đơn hàng",
+      message: `Bạn có chắc chắn muốn xóa đơn hàng "${order.orderCode}"? Thao tác này không thể hoàn tác.`,
+      confirmLabel: "Xóa đơn hàng",
+      variant: "danger",
+      onConfirm: async () => {
+        const res = await fetch(`/api/orders/${order.id}`, {
+          method: "DELETE",
+        });
+        if (res.ok) {
+          loadOrders();
+        } else {
+          const data = await res.json();
+          alert(data.error || "Không thể xóa đơn hàng.");
+        }
+      },
+    });
   }
 
   const orderStatCards: StatusStatCardItem[] = useMemo(() => {
@@ -1298,6 +1337,25 @@ export default function OrdersPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        message={confirmState?.message ?? ""}
+        confirmLabel={confirmState?.confirmLabel}
+        variant={confirmState?.variant}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          setConfirmLoading(true);
+          try {
+            await confirmState.onConfirm();
+          } finally {
+            setConfirmLoading(false);
+            setConfirmState(null);
+          }
+        }}
+      />
     </AppShell>
   );
 }

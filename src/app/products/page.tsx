@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Download, Edit2, FileSpreadsheet, Package, Plus, Search, Trash2, Upload, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import type { ProductDTO, UserDTO } from "@/types/crm";
 import { formatUSD, PRODUCT_CATEGORY_OPTIONS } from "@/lib/constants";
 import {
@@ -37,6 +38,14 @@ export default function ProductsPage() {
   const [minMarginPercent, setMinMarginPercent] = useState("15");
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant?: "primary" | "danger";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   // Import Excel state
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -115,7 +124,7 @@ export default function ProductsPage() {
     setModalOpen(true);
   }
 
-  async function handleSave(e: React.FormEvent) {
+  function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
     if (!sku.trim() || !name.trim() || !unit.trim()) {
@@ -123,51 +132,69 @@ export default function ProductsPage() {
       return;
     }
 
-    setSaving(true);
-    try {
-      const url = editing ? `/api/products/${editing.id}` : "/api/products";
-      const method = editing ? "PATCH" : "POST";
-      const res = await fetch(url, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sku: sku.trim(),
-          name: name.trim(),
-          englishName: englishName.trim() || null,
-          category: category.trim() || null,
-          specification: specification.trim() || null,
-          unit: unit.trim(),
-          netWeightGrams: Number(netWeightGrams) || 300,
-          packsPerCarton: Number(packsPerCarton) || 40,
-          cartonDimensions: cartonDimensions.trim() || null,
-          cbm: cbm ? Number(cbm) : null,
-          capacity20ft: capacity20ft ? Number(capacity20ft) : null,
-          capacity40hc: capacity40hc ? Number(capacity40hc) : null,
-          ...(isManagerOrAdmin ? { costPrice: Number(costPrice) || 0 } : {}),
-          minMarginPercent: Number(minMarginPercent) || 15,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || "Không thể lưu sản phẩm.");
-        return;
-      }
-      setModalOpen(false);
-      loadProducts();
-    } finally {
-      setSaving(false);
-    }
+    setConfirmState({
+      title: editing ? "Xác nhận cập nhật mã hàng" : "Xác nhận thêm mã hàng mới",
+      message: editing
+        ? `Lưu thay đổi cho sản phẩm "${sku.trim()} — ${name.trim()}"?`
+        : `Thêm mới mã hàng "${sku.trim()} — ${name.trim()}" vào danh mục?`,
+      confirmLabel: editing ? "Lưu thay đổi" : "Thêm mã hàng",
+      onConfirm: async () => {
+        setSaving(true);
+        try {
+          const url = editing ? `/api/products/${editing.id}` : "/api/products";
+          const method = editing ? "PATCH" : "POST";
+          const res = await fetch(url, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              sku: sku.trim(),
+              name: name.trim(),
+              englishName: englishName.trim() || null,
+              category: category.trim() || null,
+              specification: specification.trim() || null,
+              unit: unit.trim(),
+              netWeightGrams: Number(netWeightGrams) || 300,
+              packsPerCarton: Number(packsPerCarton) || 40,
+              cartonDimensions: cartonDimensions.trim() || null,
+              cbm: cbm ? Number(cbm) : null,
+              capacity20ft: capacity20ft ? Number(capacity20ft) : null,
+              capacity40hc: capacity40hc ? Number(capacity40hc) : null,
+              ...(isManagerOrAdmin
+                ? { costPrice: Number(costPrice) || 0 }
+                : {}),
+              minMarginPercent: Number(minMarginPercent) || 15,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setFormError(data.error || "Không thể lưu sản phẩm.");
+            return;
+          }
+          setModalOpen(false);
+          loadProducts();
+        } finally {
+          setSaving(false);
+        }
+      },
+    });
   }
 
-  async function handleDelete(p: ProductDTO) {
-    if (!confirm(`Xác nhận xóa mã hàng "${p.sku} - ${p.name}"?`)) return;
-    const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
-    const data = await res.json();
-    if (!res.ok) {
-      alert(data.error || "Không thể xóa sản phẩm.");
-      return;
-    }
-    loadProducts();
+  function handleDelete(p: ProductDTO) {
+    setConfirmState({
+      title: "Xác nhận xóa mã hàng",
+      message: `Bạn có chắc chắn muốn xóa mã hàng "${p.sku} - ${p.name}"?`,
+      confirmLabel: "Xóa mã hàng",
+      variant: "danger",
+      onConfirm: async () => {
+        const res = await fetch(`/api/products/${p.id}`, { method: "DELETE" });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || "Không thể xóa sản phẩm.");
+          return;
+        }
+        loadProducts();
+      },
+    });
   }
 
   async function handleExcelFileChange(e: React.ChangeEvent<HTMLInputElement>) {
@@ -868,6 +895,25 @@ export default function ProductsPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        message={confirmState?.message ?? ""}
+        confirmLabel={confirmState?.confirmLabel}
+        variant={confirmState?.variant}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          setConfirmLoading(true);
+          try {
+            await confirmState.onConfirm();
+          } finally {
+            setConfirmLoading(false);
+            setConfirmState(null);
+          }
+        }}
+      />
     </AppShell>
   );
 }

@@ -17,6 +17,7 @@ import {
 import type { OrderDTO, ProductDTO } from "@/types/crm";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import {
   calculateKg,
   computeOrderItemWeightKg,
@@ -40,6 +41,7 @@ interface DraftOrderItem {
   market: string;
   deliveryDate: string;
   unitPrice: number;
+  exchangeRate: string;
 }
 
 interface CustomerOrdersTabProps {
@@ -83,6 +85,14 @@ export default function CustomerOrdersTab({
   const [items, setItems] = useState<DraftOrderItem[]>([]);
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant?: "primary" | "danger";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   // Quick-Add Product (Thêm mã hàng mới)
   const [showAddSku, setShowAddSku] = useState(false);
@@ -194,6 +204,7 @@ export default function CustomerOrdersTab({
       market: defaultMarket,
       deliveryDate: defaultDelivery,
       unitPrice: prod.basePrice,
+      exchangeRate: "",
     };
   }
 
@@ -266,6 +277,10 @@ export default function CustomerOrdersTab({
             ? order.etd.slice(0, 10)
             : "",
           unitPrice: it.unitPrice,
+          exchangeRate:
+            it.exchangeRate !== undefined && it.exchangeRate !== null
+              ? String(it.exchangeRate)
+              : "",
         };
       })
     );
@@ -433,6 +448,19 @@ export default function CustomerOrdersTab({
       return;
     }
 
+    const isEditing = formTarget !== "create" && formTarget !== null;
+    setConfirmState({
+      title: isEditing ? "Xác nhận cập nhật đơn hàng" : "Xác nhận tạo đơn hàng mới",
+      message: isEditing
+        ? `Lưu thay đổi cho đơn hàng "${formTarget.orderCode}"?`
+        : `Tạo đơn hàng mới cho khách hàng "${customerName}" với tổng giá trị ${formatUSD(draftTotal)}?`,
+      confirmLabel: isEditing ? "Lưu đơn hàng" : "Tạo đơn hàng",
+      variant: "primary",
+      onConfirm: executeSaveOrder,
+    });
+  }
+
+  async function executeSaveOrder() {
     setSaving(true);
     try {
       const isEditing = formTarget !== "create" && formTarget !== null;
@@ -462,6 +490,7 @@ export default function CustomerOrdersTab({
           market: it.market.trim() || null,
           deliveryDate: it.deliveryDate || null,
           unitPrice: Number(it.unitPrice),
+          exchangeRate: it.exchangeRate !== "" ? Number(it.exchangeRate) : null,
         })),
       };
 
@@ -486,26 +515,58 @@ export default function CustomerOrdersTab({
     }
   }
 
-  async function handleDeleteOrder(order: OrderDTO) {
-    if (!confirm(`Xác nhận xóa đơn hàng "${order.orderCode}"?`)) return;
-    setListError("");
-    try {
-      const res = await fetch(`/api/orders/${order.id}`, { method: "DELETE" });
-      const data = await res.json();
-      if (!res.ok) {
-        setListError(data.error || "Không thể xóa đơn hàng.");
-        return;
-      }
-      await loadData();
-      onOrderChanged();
-    } catch {
-      setListError("Lỗi kết nối khi xóa đơn hàng.");
-    }
+  function handleDeleteOrder(order: OrderDTO) {
+    setConfirmState({
+      title: "Xác nhận xóa đơn hàng",
+      message: `Bạn có chắc chắn muốn xóa đơn hàng "${order.orderCode}"? Thao tác này không thể hoàn tác.`,
+      confirmLabel: "Xóa đơn hàng",
+      variant: "danger",
+      onConfirm: async () => {
+        setListError("");
+        try {
+          const res = await fetch(`/api/orders/${order.id}`, {
+            method: "DELETE",
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setListError(data.error || "Không thể xóa đơn hàng.");
+            return;
+          }
+          await loadData();
+          onOrderChanged();
+        } catch {
+          setListError("Lỗi kết nối khi xóa đơn hàng.");
+        }
+      },
+    });
   }
+
+  const confirmDialogNode = (
+    <ConfirmDialog
+      open={Boolean(confirmState)}
+      title={confirmState?.title ?? ""}
+      message={confirmState?.message ?? ""}
+      confirmLabel={confirmState?.confirmLabel}
+      variant={confirmState?.variant}
+      loading={confirmLoading}
+      onCancel={() => setConfirmState(null)}
+      onConfirm={async () => {
+        if (!confirmState) return;
+        setConfirmLoading(true);
+        try {
+          await confirmState.onConfirm();
+        } finally {
+          setConfirmLoading(false);
+          setConfirmState(null);
+        }
+      }}
+    />
+  );
 
   if (formTarget !== null) {
     const isEditing = formTarget !== "create";
     return (
+      <>
       <form onSubmit={handleSaveOrder} className="space-y-4">
         <div className="flex items-center justify-between border-b border-slate-200 pb-3">
           <div>
@@ -1064,7 +1125,7 @@ export default function CustomerOrdersTab({
                         />
                       </div>
 
-                      <div className="sm:col-span-6">
+                      <div className="sm:col-span-3">
                         <label className="block text-[11px] font-medium text-slate-600 mb-1">
                           Đơn giá / {item.unit || "ĐVT"} (USD)
                         </label>
@@ -1080,7 +1141,7 @@ export default function CustomerOrdersTab({
                         />
                       </div>
 
-                      <div className="sm:col-span-6">
+                      <div className="sm:col-span-3">
                         <label className="block text-[11px] font-medium text-slate-600 mb-1">
                           Số tiền (USD)
                         </label>
@@ -1094,6 +1155,38 @@ export default function CustomerOrdersTab({
                           }
                           className="w-full rounded border border-blue-200 bg-blue-50/40 px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-[#134E4A] tabular-nums"
                         />
+                      </div>
+
+                      <div className="sm:col-span-3">
+                        <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                          Tỉ giá (VNĐ / USD)
+                        </label>
+                        <input
+                          type="number"
+                          step="1"
+                          min="0"
+                          value={item.exchangeRate}
+                          onChange={(e) =>
+                            updateItem(idx, "exchangeRate", e.target.value)
+                          }
+                          placeholder="VD: 25400"
+                          className="w-full rounded border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm tabular-nums"
+                        />
+                      </div>
+
+                      <div className="sm:col-span-3">
+                        <label className="block text-[11px] font-medium text-slate-600 mb-1">
+                          Thành tiền (VNĐ)
+                        </label>
+                        <div className="w-full rounded border border-[#C6DDD8] bg-[#E8F3F1]/70 px-2.5 py-1.5 text-xs sm:text-sm font-bold text-[#134E4A] tabular-nums">
+                          {Number(item.exchangeRate) > 0
+                            ? `${formatNumber(
+                                Math.round(
+                                  lineAmount * Number(item.exchangeRate)
+                                )
+                              )} đ`
+                            : "—"}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1109,13 +1202,39 @@ export default function CustomerOrdersTab({
                 {formatNumber(totalWeightKg)} kg
               </strong>
             </span>
-            <div className="flex items-center gap-2">
-              <span className="text-xs sm:text-sm font-medium text-slate-700">
-                Tổng số tiền đơn hàng:
-              </span>
-              <span className="text-base sm:text-lg font-bold text-[#134E4A] tabular-nums">
-                {formatUSD(draftTotal)}
-              </span>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex items-center gap-2">
+                <span className="text-xs sm:text-sm font-medium text-slate-700">
+                  Tổng tiền (USD):
+                </span>
+                <span className="text-base sm:text-lg font-bold text-[#134E4A] tabular-nums">
+                  {formatUSD(draftTotal)}
+                </span>
+              </div>
+              {items.some((it) => Number(it.exchangeRate) > 0) && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs sm:text-sm font-medium text-slate-700">
+                    Tổng VNĐ:
+                  </span>
+                  <span className="text-base sm:text-lg font-bold text-[#EA6A38] tabular-nums">
+                    {formatNumber(
+                      Math.round(
+                        items.reduce(
+                          (sum, it) =>
+                            sum +
+                            (Number(it.exchangeRate) > 0
+                              ? it.quantity *
+                                it.unitPrice *
+                                Number(it.exchangeRate)
+                              : 0),
+                          0
+                        )
+                      )
+                    )}{" "}
+                    đ
+                  </span>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -1142,6 +1261,8 @@ export default function CustomerOrdersTab({
           </button>
         </div>
       </form>
+      {confirmDialogNode}
+      </>
     );
   }
 
@@ -1392,6 +1513,7 @@ export default function CustomerOrdersTab({
           })}
         </div>
       )}
+      {confirmDialogNode}
     </div>
   );
 }

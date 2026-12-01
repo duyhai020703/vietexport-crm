@@ -18,6 +18,7 @@ import CustomerFormModal from "@/components/crm/CustomerFormModal";
 import LostReasonModal from "@/components/crm/LostReasonModal";
 import StageHistoryModal from "@/components/crm/StageHistoryModal";
 import CustomSelect from "@/components/ui/CustomSelect";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import StatusStatCardGrid, {
   type StatusStatCardItem,
 } from "@/components/ui/StatusStatCardGrid";
@@ -45,6 +46,8 @@ export default function CrmHomePage() {
   const [editingCustomer, setEditingCustomer] = useState<CustomerDTO | null>(null);
   const [lostTarget, setLostTarget] = useState<CustomerDTO | null>(null);
   const [historyCustomer, setHistoryCustomer] = useState<CustomerDTO | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<CustomerDTO | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
   const loadUsers = useCallback(async () => {
     const res = await fetch("/api/users");
@@ -166,17 +169,27 @@ export default function CrmHomePage() {
     loadCustomers();
   }
 
-  async function handleDeleteCustomer(customer: CustomerDTO) {
-    if (!confirm(`Xác nhận xóa khách hàng "${customer.companyName}"?`)) return;
-    const res = await fetch(`/api/customers/${customer.id}`, {
-      method: "DELETE",
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      alert(data.error || "Không thể xóa khách hàng.");
-      return;
+  function handleDeleteCustomer(customer: CustomerDTO) {
+    setDeleteTarget(customer);
+  }
+
+  async function executeDeleteCustomer() {
+    if (!deleteTarget) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/customers/${deleteTarget.id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || "Không thể xóa khách hàng.");
+        return;
+      }
+      setDeleteTarget(null);
+      loadCustomers();
+    } finally {
+      setDeleting(false);
     }
-    loadCustomers();
   }
 
   const isManagerOrAdmin =
@@ -428,6 +441,18 @@ export default function CrmHomePage() {
       <StageHistoryModal
         customer={historyCustomer}
         onClose={() => setHistoryCustomer(null)}
+      />
+
+      {/* Delete Customer Confirm Dialog */}
+      <ConfirmDialog
+        open={Boolean(deleteTarget)}
+        title="Xác nhận xóa khách hàng"
+        message={`Bạn có chắc chắn muốn xóa khách hàng "${deleteTarget?.companyName ?? ""}"? Toàn bộ liên hệ và lịch sử chăm sóc sẽ bị xóa vĩnh viễn.`}
+        confirmLabel="Xóa khách hàng"
+        variant="danger"
+        loading={deleting}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={executeDeleteCustomer}
       />
     </AppShell>
   );

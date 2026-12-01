@@ -13,6 +13,7 @@ import {
 import CustomerOrdersTab from "@/components/crm/CustomerOrdersTab";
 import CustomSelect from "@/components/ui/CustomSelect";
 import CustomDatePicker from "@/components/ui/CustomDatePicker";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import type {
   CustomerActivityDTO,
   CustomerContactDTO,
@@ -74,6 +75,13 @@ export default function CustomerFormModal({
   } | null>(null);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   // Activity Log state
   const [activities, setActivities] = useState<CustomerActivityDTO[]>([]);
@@ -226,6 +234,17 @@ export default function CustomerFormModal({
       return;
     }
 
+    setConfirmState({
+      title: isEdit ? "Xác nhận cập nhật khách hàng" : "Xác nhận tạo khách hàng mới",
+      message: isEdit
+        ? `Lưu thay đổi thông tin cho khách hàng "${companyName.trim()}"?`
+        : `Tạo khách hàng mới "${companyName.trim()}"?`,
+      confirmLabel: isEdit ? "Lưu thay đổi" : "Tạo khách hàng",
+      onConfirm: executeSubmit,
+    });
+  }
+
+  async function executeSubmit() {
     setSaving(true);
     try {
       const payload = {
@@ -266,28 +285,35 @@ export default function CustomerFormModal({
     }
   }
 
-  async function handleAddActivity() {
+  function handleAddActivity() {
     if (!customer || !actSummary.trim()) return;
-    setActSaving(true);
-    try {
-      const res = await fetch(`/api/customers/${customer.id}/activities`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          channel: actChannel,
-          summary: actSummary.trim(),
-          nextFollowUpDate: actFollowUp || null,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && data.activity) {
-        setActivities((prev) => [data.activity, ...prev]);
-        setActSummary("");
-        onSaved();
-      }
-    } finally {
-      setActSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận lưu nhật ký chăm sóc",
+      message: `Lưu ghi chú chăm sóc qua ${actChannel} cho khách hàng "${customer.companyName}"?`,
+      confirmLabel: "Lưu ghi chú",
+      onConfirm: async () => {
+        setActSaving(true);
+        try {
+          const res = await fetch(`/api/customers/${customer.id}/activities`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              channel: actChannel,
+              summary: actSummary.trim(),
+              nextFollowUpDate: actFollowUp || null,
+            }),
+          });
+          const data = await res.json();
+          if (res.ok && data.activity) {
+            setActivities((prev) => [data.activity, ...prev]);
+            setActSummary("");
+            onSaved();
+          }
+        } finally {
+          setActSaving(false);
+        }
+      },
+    });
   }
 
   return (
@@ -794,6 +820,24 @@ export default function CustomerFormModal({
           </div>
         )}
       </div>
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        message={confirmState?.message ?? ""}
+        confirmLabel={confirmState?.confirmLabel}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          setConfirmLoading(true);
+          try {
+            await confirmState.onConfirm();
+          } finally {
+            setConfirmLoading(false);
+            setConfirmState(null);
+          }
+        }}
+      />
     </div>
   );
 }

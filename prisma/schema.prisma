@@ -325,6 +325,7 @@ model OrderItem {
   deliveryDate  DateTime?
   unitPrice     Float
   subtotal      Float
+  exchangeRate  Float?
 
   @@index([orderId])
   @@index([productId])

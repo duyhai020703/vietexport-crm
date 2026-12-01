@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import type {
   CustomerDTO,
   ProductDTO,
@@ -67,6 +68,14 @@ export default function QuotationsPage() {
   const [items, setItems] = useState<DraftQuoteItem[]>([]);
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant?: "primary" | "danger";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   const loadMaster = useCallback(async () => {
     const [cRes, pRes, uRes] = await Promise.all([
@@ -194,59 +203,77 @@ export default function QuotationsPage() {
     Number(localCharges || 0) +
     Number(seaFreight || 0);
 
-  async function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
     if (!customerId || items.length === 0) {
       setFormError("Vui lòng chọn khách hàng và ít nhất 1 SKU.");
       return;
     }
-    setSaving(true);
-    try {
-      const res = await fetch("/api/quotations", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          baseQuoteCode,
-          customerId,
-          quoteType,
-          incoterm,
-          portName,
-          packagingCost,
-          testingCost,
-          localCharges,
-          seaFreight,
-          marginPercent,
-          specsNotes,
-          moq,
-          leadTimeDays: leadTimeDays ? Number(leadTimeDays) : null,
-          items,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || "Không thể lưu báo giá.");
-        return;
-      }
-      setModalOpen(false);
-      loadQuotations();
-    } finally {
-      setSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận lưu báo giá",
+      message: `Lưu báo giá ${baseQuoteCode ? `phiên bản mới của ${baseQuoteCode}` : "mới"} với tổng giá trị ${formatUSD(draftTotal)}?`,
+      confirmLabel: "Lưu Báo giá",
+      onConfirm: async () => {
+        setSaving(true);
+        try {
+          const res = await fetch("/api/quotations", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              baseQuoteCode,
+              customerId,
+              quoteType,
+              incoterm,
+              portName,
+              packagingCost,
+              testingCost,
+              localCharges,
+              seaFreight,
+              marginPercent,
+              specsNotes,
+              moq,
+              leadTimeDays: leadTimeDays ? Number(leadTimeDays) : null,
+              items,
+            }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setFormError(data.error || "Không thể lưu báo giá.");
+            return;
+          }
+          setModalOpen(false);
+          loadQuotations();
+        } finally {
+          setSaving(false);
+        }
+      },
+    });
   }
 
-  async function handleApprove(id: string, status: "APPROVED" | "REJECTED") {
-    const res = await fetch(`/api/quotations/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ approvalStatus: status }),
+  function handleApprove(id: string, status: "APPROVED" | "REJECTED") {
+    const isReject = status === "REJECTED";
+    setConfirmState({
+      title: isReject ? "Xác nhận từ chối báo giá" : "Xác nhận duyệt báo giá",
+      message: isReject
+        ? "Bạn có chắc chắn muốn từ chối duyệt báo giá này?"
+        : "Xác nhận phê duyệt báo giá này để Sale gửi cho khách hàng?",
+      confirmLabel: isReject ? "Từ chối" : "Phê duyệt",
+      variant: isReject ? "danger" : "primary",
+      onConfirm: async () => {
+        const res = await fetch(`/api/quotations/${id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ approvalStatus: status }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || "Không thể cập nhật duyệt.");
+          return;
+        }
+        loadQuotations();
+      },
     });
-    const data = await res.json();
-    if (!res.ok) {
-      alert(data.error || "Không thể cập nhật duyệt.");
-      return;
-    }
-    loadQuotations();
   }
 
   async function handleConvertOrder(q: QuotationDTO) {
@@ -818,6 +845,25 @@ export default function QuotationsPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        message={confirmState?.message ?? ""}
+        confirmLabel={confirmState?.confirmLabel}
+        variant={confirmState?.variant}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          setConfirmLoading(true);
+          try {
+            await confirmState.onConfirm();
+          } finally {
+            setConfirmLoading(false);
+            setConfirmState(null);
+          }
+        }}
+      />
     </AppShell>
   );
 }

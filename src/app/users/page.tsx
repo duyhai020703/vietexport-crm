@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { KeyRound, Lock, Plus, Unlock, Users, X } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import type { Role, UserDTO } from "@/types/crm";
 import { ROLE_LABELS } from "@/lib/constants";
 
@@ -25,6 +26,14 @@ export default function UsersAdminPage() {
   const [tempPassword, setTempPassword] = useState("");
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [confirmState, setConfirmState] = useState<{
+    title: string;
+    message: string;
+    confirmLabel: string;
+    variant?: "primary" | "danger";
+    onConfirm: () => Promise<void>;
+  } | null>(null);
+  const [confirmLoading, setConfirmLoading] = useState(false);
 
   const loadUsers = useCallback(async () => {
     setLoading(true);
@@ -47,47 +56,61 @@ export default function UsersAdminPage() {
   const isManagerOrAdmin =
     currentUser?.role === "ADMIN" || currentUser?.role === "MANAGER";
 
-  async function handleCreateUser(e: React.FormEvent) {
+  function handleCreateUser(e: React.FormEvent) {
     e.preventDefault();
     setFormError("");
-    setSaving(true);
-    try {
-      const res = await fetch("/api/users", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, role, tempPassword }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || "Không thể tạo tài khoản.");
-        return;
-      }
-      setModalOpen(false);
-      setName("");
-      setEmail("");
-      setTempPassword("");
-      setRole("SALE");
-      loadUsers();
-    } finally {
-      setSaving(false);
-    }
+    setConfirmState({
+      title: "Xác nhận tạo tài khoản nhân viên",
+      message: `Tạo tài khoản mới cho "${name.trim()}" (${email.trim()}) với vai trò ${role}?`,
+      confirmLabel: "Tạo tài khoản",
+      onConfirm: async () => {
+        setSaving(true);
+        try {
+          const res = await fetch("/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, email, role, tempPassword }),
+          });
+          const data = await res.json();
+          if (!res.ok) {
+            setFormError(data.error || "Không thể tạo tài khoản.");
+            return;
+          }
+          setModalOpen(false);
+          setName("");
+          setEmail("");
+          setTempPassword("");
+          setRole("SALE");
+          loadUsers();
+        } finally {
+          setSaving(false);
+        }
+      },
+    });
   }
 
-  async function toggleActive(u: AdminUserRow) {
+  function toggleActive(u: AdminUserRow) {
     const nextActive = !u.isActive;
     const actionLabel = nextActive ? "mở khóa" : "khóa & đăng xuất ngay";
-    if (!confirm(`Xác nhận ${actionLabel} tài khoản "${u.name}"?`)) return;
-    const res = await fetch(`/api/users/${u.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ isActive: nextActive }),
+    setConfirmState({
+      title: nextActive ? "Xác nhận mở khóa tài khoản" : "Xác nhận khóa tài khoản",
+      message: `Bạn có chắc chắn muốn ${actionLabel} tài khoản "${u.name}"?`,
+      confirmLabel: nextActive ? "Mở khóa" : "Khóa tài khoản",
+      variant: nextActive ? "primary" : "danger",
+      onConfirm: async () => {
+        const res = await fetch(`/api/users/${u.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isActive: nextActive }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.error || "Không thể cập nhật.");
+          return;
+        }
+        loadUsers();
+      },
     });
-    const data = await res.json();
-    if (!res.ok) {
-      alert(data.error || "Không thể cập nhật.");
-      return;
-    }
-    loadUsers();
   }
 
   async function resetTempPassword(u: AdminUserRow) {
@@ -344,6 +367,25 @@ export default function UsersAdminPage() {
           </div>
         </div>
       )}
+      <ConfirmDialog
+        open={Boolean(confirmState)}
+        title={confirmState?.title ?? ""}
+        message={confirmState?.message ?? ""}
+        confirmLabel={confirmState?.confirmLabel}
+        variant={confirmState?.variant}
+        loading={confirmLoading}
+        onCancel={() => setConfirmState(null)}
+        onConfirm={async () => {
+          if (!confirmState) return;
+          setConfirmLoading(true);
+          try {
+            await confirmState.onConfirm();
+          } finally {
+            setConfirmLoading(false);
+            setConfirmState(null);
+          }
+        }}
+      />
     </AppShell>
   );
 }

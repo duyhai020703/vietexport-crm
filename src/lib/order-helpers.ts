@@ -8,6 +8,7 @@ export interface OrderItemInput {
   market?: string | null;
   deliveryDate?: string | null;
   unitPrice: number;
+  exchangeRate?: number | null;
 }
 
 export const ORDER_ITEM_PRODUCT_SELECT = {
@@ -46,6 +47,17 @@ export function prepareOrderItems(items: OrderItemInput[]) {
       throw new Error("INVALID_ITEM");
     }
 
+    const rateVal =
+      item.exchangeRate !== undefined &&
+      item.exchangeRate !== null &&
+      String(item.exchangeRate) !== ""
+        ? Number(item.exchangeRate)
+        : null;
+
+    if (rateVal !== null && (isNaN(rateVal) || rateVal < 0)) {
+      throw new Error("INVALID_ITEM");
+    }
+
     return {
       productId: item.productId,
       category: item.category?.trim() || null,
@@ -57,6 +69,7 @@ export function prepareOrderItems(items: OrderItemInput[]) {
       deliveryDate: item.deliveryDate ? new Date(item.deliveryDate) : null,
       unitPrice: price,
       subtotal: Number((qty * price).toFixed(2)),
+      exchangeRate: rateVal,
     };
   });
 }

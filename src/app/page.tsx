@@ -484,7 +484,7 @@ export default function CrmHomePage() {
             />
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 2xl:gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
             <CustomSelect
               value={countryFilter}
               onChange={(val) => setCountryFilter(val)}
@@ -492,7 +492,7 @@ export default function CrmHomePage() {
                 { value: "ALL", label: "Tất cả Quốc gia" },
                 ...uniqueCountries.map((c) => ({ value: c, label: c })),
               ]}
-              className="sm:w-38 2xl:w-44"
+              className="sm:w-44"
             />
 
             <CustomSelect
@@ -502,7 +502,7 @@ export default function CrmHomePage() {
                 { value: "ALL", label: "Tất cả Cảng đến" },
                 ...uniquePorts.map((p) => ({ value: p, label: p })),
               ]}
-              className="sm:w-38 2xl:w-44"
+              className="sm:w-44"
             />
 
             <CustomSelect
@@ -515,7 +515,7 @@ export default function CrmHomePage() {
                   label: ch.label.split(" ")[0],
                 })),
               ]}
-              className="sm:w-36 2xl:w-40"
+              className="sm:w-44"
             />
 
             {isManagerOrAdmin && (
@@ -526,7 +526,7 @@ export default function CrmHomePage() {
                   { value: "ALL", label: "Tất cả Sale" },
                   ...users.map((u) => ({ value: u.id, label: u.name })),
                 ]}
-                className="sm:w-38 2xl:w-44"
+                className="sm:w-44"
               />
             )}
           </div>

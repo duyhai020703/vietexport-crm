@@ -366,9 +366,9 @@ export default function CrmHomePage() {
         loadCustomers();
       }}
     >
-      <div className="flex-1 min-h-0 flex flex-col gap-3 2xl:gap-4">
-        {/* 2 Tabs: Khách mới vs Khách cũ */}
-        <div className="shrink-0 flex flex-wrap items-center gap-2">
+      <div className="flex-1 min-h-0 flex flex-col gap-2.5 2xl:gap-3.5">
+        {/* Top Row: 2 Tabs (Khách mới vs Khách cũ) + Primary Actions */}
+        <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
             <button
               type="button"
@@ -376,16 +376,16 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("NEW");
                 setStageFilter("ALL");
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "NEW"
                   ? "bg-[#134E4A] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
               }`}
             >
-              <UserPlus className="w-4 h-4" />
+              <UserPlus className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
               <span>Khách mới (Tiềm năng)</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums ${
                   activeCustomerTab === "NEW"
                     ? "bg-white/20 text-white"
                     : "bg-[#EEF3F1] text-[#134E4A]"
@@ -401,16 +401,16 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("EXISTING");
                 setExistingStatusFilter("ALL");
               }}
-              className={`inline-flex items-center gap-2 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "EXISTING"
                   ? "bg-[#EA6A38] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
               }`}
             >
-              <UserCheck className="w-4 h-4" />
+              <UserCheck className="w-3.5 h-3.5 2xl:w-4 2xl:h-4" />
               <span>Khách cũ (Đã mua)</span>
               <span
-                className={`px-2 py-0.5 rounded-full text-[11px] font-bold tabular-nums ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums ${
                   activeCustomerTab === "EXISTING"
                     ? "bg-white/20 text-white"
                     : "bg-[#FFF1E8] text-[#D95A2B]"
@@ -418,6 +418,31 @@ export default function CrmHomePage() {
               >
                 {existingCustomers.length}
               </span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={loadCustomers}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 2xl:px-3.5 2xl:py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
+              title="Làm mới"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-[#134E4A] ${loading ? "animate-spin" : ""}`}
+              />
+              Làm mới
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditingCustomer(null);
+                setFormOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              Thêm khách hàng
             </button>
           </div>
         </div>
@@ -446,91 +471,64 @@ export default function CrmHomePage() {
           />
         </div>
 
-        {/* Search, Secondary Filters & Actions Bar */}
-        <div className="shrink-0 bg-white rounded-2xl 2xl:rounded-3xl border border-[#E2EAE7] p-3 2xl:p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 2xl:gap-3">
-          <div className="relative w-full xl:w-52 2xl:w-72 shrink-0">
-            <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
+        {/* Search & Secondary Filters Bar */}
+        <div className="shrink-0 bg-white rounded-2xl border border-[#E2EAE7] px-3 py-2 2xl:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+          <div className="relative w-full lg:w-64 2xl:w-80 shrink-0">
+            <Search className="w-3.5 h-3.5 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm tên công ty, mã CUS, PIC, email..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-xs 2xl:text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+              className="w-full pl-8 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-xs 2xl:text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 flex-1">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 2xl:gap-2">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 2xl:gap-2">
+            <CustomSelect
+              value={countryFilter}
+              onChange={(val) => setCountryFilter(val)}
+              options={[
+                { value: "ALL", label: "Tất cả Quốc gia" },
+                ...uniqueCountries.map((c) => ({ value: c, label: c })),
+              ]}
+              className="sm:w-38 2xl:w-44"
+            />
+
+            <CustomSelect
+              value={portFilter}
+              onChange={(val) => setPortFilter(val)}
+              options={[
+                { value: "ALL", label: "Tất cả Cảng đến" },
+                ...uniquePorts.map((p) => ({ value: p, label: p })),
+              ]}
+              className="sm:w-38 2xl:w-44"
+            />
+
+            <CustomSelect
+              value={channelFilter}
+              onChange={(val) => setChannelFilter(val)}
+              options={[
+                { value: "ALL", label: "Tất cả Phân loại" },
+                ...CHANNEL_OPTIONS.map((ch) => ({
+                  value: ch.value,
+                  label: ch.label.split(" ")[0],
+                })),
+              ]}
+              className="sm:w-36 2xl:w-40"
+            />
+
+            {isManagerOrAdmin && (
               <CustomSelect
-                value={countryFilter}
-                onChange={(val) => setCountryFilter(val)}
+                value={salesRepFilter}
+                onChange={(val) => setSalesRepFilter(val)}
                 options={[
-                  { value: "ALL", label: "Tất cả Quốc gia" },
-                  ...uniqueCountries.map((c) => ({ value: c, label: c })),
+                  { value: "ALL", label: "Tất cả Sale" },
+                  ...users.map((u) => ({ value: u.id, label: u.name })),
                 ]}
-                className="sm:w-34 2xl:w-40"
+                className="sm:w-38 2xl:w-44"
               />
-
-              <CustomSelect
-                value={portFilter}
-                onChange={(val) => setPortFilter(val)}
-                options={[
-                  { value: "ALL", label: "Tất cả Cảng đến" },
-                  ...uniquePorts.map((p) => ({ value: p, label: p })),
-                ]}
-                className="sm:w-34 2xl:w-40"
-              />
-
-              <CustomSelect
-                value={channelFilter}
-                onChange={(val) => setChannelFilter(val)}
-                options={[
-                  { value: "ALL", label: "Tất cả Phân loại" },
-                  ...CHANNEL_OPTIONS.map((ch) => ({
-                    value: ch.value,
-                    label: ch.label.split(" ")[0],
-                  })),
-                ]}
-                className="sm:w-32 2xl:w-38"
-              />
-
-              {isManagerOrAdmin && (
-                <CustomSelect
-                  value={salesRepFilter}
-                  onChange={(val) => setSalesRepFilter(val)}
-                  options={[
-                    { value: "ALL", label: "Tất cả Sale" },
-                    ...users.map((u) => ({ value: u.id, label: u.name })),
-                  ]}
-                  className="sm:w-34 2xl:w-40"
-                />
-              )}
-            </div>
-
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={loadCustomers}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#DCE6E2] bg-white text-xs font-bold uppercase tracking-wide text-[#0F2926] hover:bg-[#F7FAF9] shadow-2xs transition-colors"
-                title="Làm mới"
-              >
-                <RefreshCw
-                  className={`w-3.5 h-3.5 text-[#134E4A] ${loading ? "animate-spin" : ""}`}
-                />
-                Làm mới
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setEditingCustomer(null);
-                  setFormOpen(true);
-                }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wide text-white bg-[#EA6A38] hover:bg-[#D95A2B] shadow-sm transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                Thêm khách hàng
-              </button>
-            </div>
+            )}
           </div>
         </div>
 

@@ -174,19 +174,19 @@ export default function CustomerListView({
       <div className="flex-1 min-h-0 overflow-auto">
         <table className="w-full text-left border-collapse">
           <thead className="sticky top-0 z-10 bg-[#F7FAF9] shadow-[0_1px_0_0_#E6EEEC]">
-            <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-[11px] 2xl:text-xs font-semibold text-[#6B7C78] uppercase tracking-wider">
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Mã KH</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Công ty</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Quốc gia / Cảng</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Phân loại / Nguồn</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">PIC Chính</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Trạng thái</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-center">Đơn hàng</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Sale</th>
-              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-right">Thao tác</th>
+            <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-[11px] font-semibold text-[#6B7C78] uppercase tracking-wider">
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">Mã KH</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 min-w-[155px]">Công ty</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">Thị trường</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">Phân loại</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 min-w-[140px]">PIC Chính</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">Trạng thái</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 text-center whitespace-nowrap">Đơn</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">Sale</th>
+              <th className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 text-right whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EEF2F7] text-xs 2xl:text-sm">
+          <tbody className="divide-y divide-[#EEF2F7] text-xs">
             {customers.map((c) => {
               const isExisting = c.customerType === "EXISTING";
               const stage = isExisting
@@ -200,22 +200,22 @@ export default function CustomerListView({
                   key={c.id}
                   className="hover:bg-[#F3F7F5] transition-colors duration-150 cursor-default"
                 >
-                  <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 font-mono text-[11px] font-semibold whitespace-nowrap">
+                    <span className="inline-block px-2 py-0.5 rounded-full bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                       {c.customerCode}
                     </span>
                   </td>
-                  <td className="py-3 px-4">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5">
                     <button
                       type="button"
                       onClick={() => onEdit(c)}
-                      className="font-semibold text-[#0F2926] hover:text-[#EA6A38] text-left transition-colors"
+                      className="font-semibold text-[#0F2926] hover:text-[#EA6A38] text-left transition-colors leading-snug"
                     >
                       {c.companyName}
                     </button>
                     <div className="mt-0.5 flex items-center gap-1.5">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                        className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold border whitespace-nowrap ${
                           c.customerType === "EXISTING"
                             ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                             : "bg-slate-100 text-slate-600 border-slate-200"
@@ -225,34 +225,34 @@ export default function CustomerListView({
                       </span>
                     </div>
                     {c.pipelineStage === "LOST" && c.lostReason && (
-                      <p className="text-xs text-rose-600 mt-0.5 line-clamp-1">
-                        Lý do trượt: {c.lostReason}
+                      <p className="text-[11px] text-rose-600 mt-0.5 line-clamp-1">
+                        {c.lostReason}
                       </p>
                     )}
                   </td>
-                  <td className="py-3 px-4">
-                    <div className="text-slate-800">{c.countryRegion}</div>
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5">
+                    <div className="text-slate-800 whitespace-nowrap">{c.countryRegion}</div>
                     {c.portOfDestination && (
-                      <div className="text-xs text-slate-500">
-                        Cảng: {c.portOfDestination}
+                      <div className="text-[11px] text-slate-500 whitespace-nowrap">
+                        {c.portOfDestination}
                       </div>
                     )}
                   </td>
-                  <td className="py-3 px-4">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">
                     <div className="text-slate-800">
                       {getChannelLabel(c.channel).split(" ")[0]}
                     </div>
-                    <div className="text-xs text-slate-500">
+                    <div className="text-[11px] text-slate-500">
                       {getSourceLabel(c.source)}
                     </div>
                   </td>
-                  <td className="py-3 px-4">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5">
                     {primaryPic ? (
-                      <div>
-                        <div className="font-medium text-slate-800">
+                      <div className="max-w-[165px]">
+                        <div className="font-medium text-slate-800 truncate">
                           {primaryPic.name}
                         </div>
-                        <div className="text-xs text-slate-500">
+                        <div className="text-[11px] text-slate-500 truncate">
                           {primaryPic.email || primaryPic.phoneWhatsAppWeChat || "—"}
                         </div>
                       </div>
@@ -260,15 +260,15 @@ export default function CustomerListView({
                       <span className="text-slate-400">—</span>
                     )}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    <div className="flex items-center gap-1.5">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap">
+                    <div className="flex items-center gap-1">
                       <button
                         type="button"
                         onClick={() => onViewStageHistory(c)}
-                        title="Bấm để xem lịch sử chuyển trạng thái"
-                        className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer hover:opacity-85 transition-opacity ${stage.color}`}
+                        title={`${stage.label} (${stage.viLabel}) — Bấm để xem lịch sử`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border cursor-pointer hover:opacity-85 transition-opacity ${stage.color}`}
                       >
-                        {stage.label} ({stage.viLabel})
+                        {stage.viLabel}
                       </button>
                       {isOverdueSevenDays(c.pipelineStage, c.lastActivityAt) && (
                         <span
@@ -283,9 +283,9 @@ export default function CustomerListView({
                     <button
                       type="button"
                       onClick={() => onViewStageHistory(c)}
-                      className="flex items-center gap-1 text-[11px] text-slate-500 hover:text-[#1677FF] mt-1 cursor-pointer"
+                      className="flex items-center gap-1 text-[10px] text-slate-500 hover:text-[#1677FF] mt-0.5 cursor-pointer"
                     >
-                      <Clock className="w-3 h-3 text-slate-400" />
+                      <Clock className="w-2.5 h-2.5 text-slate-400" />
                       <span>
                         {new Date(
                           c.stageChangedAt || c.updatedAt
@@ -293,22 +293,22 @@ export default function CustomerListView({
                       </span>
                     </button>
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-center">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap text-center">
                     <button
                       type="button"
                       onClick={() => onEdit(c)}
                       title="Xem / quản lý đơn hàng của khách"
-                      className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold tabular-nums transition-colors ${
                         (c._count?.orders ?? 0) > 0
                           ? "bg-[#FFF1E8] text-[#D95A2B] border border-[#FAD6C4] hover:bg-[#FFE4D4]"
-                          : "bg-[#F3F6F5] text-[#6B7C78] hover:bg-[#E6EEEC]"
+                          : "bg-slate-100 text-slate-500 hover:bg-slate-200"
                       }`}
                     >
-                      <ShoppingBag className="w-3.5 h-3.5" />
+                      <ShoppingBag className="w-3 h-3" />
                       {c._count?.orders ?? 0} đơn
                     </button>
                     {c.latestOrder && (
-                      <div className="mt-1">
+                      <div className="mt-0.5">
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-semibold border ${
                             getOrderStatusMeta(c.latestOrder.status).color
@@ -319,10 +319,10 @@ export default function CustomerListView({
                       </div>
                     )}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-slate-700">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 whitespace-nowrap text-slate-700">
                     {c.salesRep.name}
                   </td>
-                  <td className="py-3 px-4 text-right whitespace-nowrap">
+                  <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 text-right whitespace-nowrap">
                     <div className="inline-flex items-center gap-1">
                       <button
                         type="button"

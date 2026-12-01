@@ -105,10 +105,10 @@ export default function CustomDatePicker({
     <div ref={containerRef} className={`relative ${className}`}>
       <div
         onClick={() => setOpen((p) => !p)}
-        className={`w-full flex items-center justify-between gap-2 rounded-lg border bg-white px-3 py-1.5 text-sm cursor-pointer transition-all ${
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-1.5 text-sm cursor-pointer transition-all ${
           open
-            ? "border-[#2563EB] ring-2 ring-[#2563EB]/20"
-            : "border-slate-300 hover:border-slate-400"
+            ? "border-[#134E4A] ring-2 ring-[#134E4A]/20"
+            : "border-[#DCE6E2] hover:border-[#9CB5AE]"
         }`}
       >
         <span className={selectedDate ? "text-slate-800" : "text-slate-400"}>
@@ -135,10 +135,10 @@ export default function CustomDatePicker({
       </div>
 
       {open && (
-        <div className="absolute left-0 mt-1.5 z-50 w-[286px] bg-white rounded-xl border border-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.16)] overflow-hidden">
-          {/* Blue Material Header */}
-          <div className="bg-[#2563EB] text-white px-4 py-3">
-            <div className="text-xs text-blue-100 font-medium">
+        <div className="absolute left-0 mt-1.5 z-50 w-[286px] bg-white rounded-2xl border border-[#DCE6E2] shadow-[0_12px_32px_rgba(15,45,42,0.16)] overflow-hidden">
+          {/* Forest Teal Header */}
+          <div className="bg-[#134E4A] text-white px-4 py-3">
+            <div className="text-xs text-emerald-200 font-medium">
               {selectedDate ? selectedDate.getFullYear() : viewYear}
             </div>
             <div className="text-xl font-bold mt-0.5">{headerDateLabel}</div>
@@ -199,10 +199,10 @@ export default function CustomDatePicker({
                   }}
                   className={`w-8 h-8 mx-auto flex items-center justify-center rounded-full transition-colors ${
                     isSelected
-                      ? "bg-[#2563EB] text-white font-semibold"
+                      ? "bg-[#EA6A38] text-white font-semibold"
                       : isToday
-                      ? "border border-[#2563EB] text-[#2563EB] font-semibold hover:bg-blue-50"
-                      : "text-slate-700 hover:bg-slate-100"
+                      ? "border border-[#134E4A] text-[#134E4A] font-semibold hover:bg-[#EEF3F1]"
+                      : "text-[#0F2926] hover:bg-[#F2F6F4]"
                   }`}
                 >
                   {day}
@@ -228,7 +228,7 @@ export default function CustomDatePicker({
                 onChange(toYMD(today));
                 setOpen(false);
               }}
-              className="text-[#2563EB] hover:text-blue-700 font-semibold px-2 py-1"
+              className="text-[#EA6A38] hover:text-[#D95A2B] font-semibold px-2 py-1"
             >
               Hôm nay
             </button>

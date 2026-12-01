@@ -294,7 +294,7 @@ export default function QuotationsPage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-[#E5EAF2] hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 bg-white border border-[#E2EAE7] hover:bg-slate-50"
             >
               <Printer className="w-4 h-4" />
               In / PDF
@@ -302,7 +302,7 @@ export default function QuotationsPage() {
             <button
               type="button"
               onClick={() => openNewQuote()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Tạo Báo giá mới
@@ -311,7 +311,7 @@ export default function QuotationsPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl border border-[#E5EAF2] p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center gap-3">
+        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px] max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -319,7 +319,7 @@ export default function QuotationsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm mã QT, tên công ty, yêu cầu specs..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
@@ -338,11 +338,11 @@ export default function QuotationsPage() {
         </div>
 
         {/* Table */}
-        <div className="bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
+        <div className="bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3 px-4">Mã BG (Ver)</th>
                   <th className="py-3 px-4">Khách hàng</th>
                   <th className="py-3 px-4">Loại / Check Specs</th>
@@ -352,7 +352,7 @@ export default function QuotationsPage() {
                   <th className="py-3 px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-sm">
+              <tbody className="divide-y divide-[#EEF3F1] text-sm">
                 {loading && quotations.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-10 text-center text-slate-500">
@@ -375,9 +375,9 @@ export default function QuotationsPage() {
                       SPECS_CHECK_META.NOT_REQUIRED;
 
                     return (
-                      <tr key={q.id} className="hover:bg-[#F8FAFC]">
+                      <tr key={q.id} className="hover:bg-[#F7FAF9]">
                         <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                             <ClipboardCheck className="w-3.5 h-3.5" />
                             {q.quoteCode}_v{q.version}
                           </span>
@@ -468,7 +468,7 @@ export default function QuotationsPage() {
                             <button
                               type="button"
                               onClick={() => openNewQuote(q)}
-                              className="p-1.5 rounded-lg text-slate-500 hover:text-[#1677FF] hover:bg-[#EBF4FF]"
+                              className="p-1.5 rounded-lg text-slate-500 hover:text-[#134E4A] hover:bg-[#E8F3F1]"
                               title="Tạo phiên bản mới (v+1)"
                             >
                               <CopyPlus className="w-4 h-4" />
@@ -505,9 +505,9 @@ export default function QuotationsPage() {
 
       {/* Create / Version Quote Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-[#E5EAF2] w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-2 sm:p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAE7] w-full max-w-3xl max-h-[94vh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2EAE7] bg-[#F7FAF9]">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
                   {baseQuoteCode
@@ -600,7 +600,7 @@ export default function QuotationsPage() {
                     value={portName}
                     onChange={(e) => setPortName(e.target.value)}
                     placeholder="VD: Cát Lái, HCM / Hamburg"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1677FF] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#134E4A] focus:outline-none"
                   />
                 </div>
 
@@ -613,7 +613,7 @@ export default function QuotationsPage() {
                     step="0.1"
                     value={marginPercent}
                     onChange={(e) => setMarginPercent(Number(e.target.value))}
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1677FF] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#134E4A] focus:outline-none"
                   />
                 </div>
               </div>
@@ -681,7 +681,7 @@ export default function QuotationsPage() {
                     value={specsNotes}
                     onChange={(e) => setSpecsNotes(e.target.value)}
                     placeholder="VD: Nhãn phụ tiếng Đức, túi zip 250g, test vi sinh HQ..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#1677FF] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#134E4A] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -727,7 +727,7 @@ export default function QuotationsPage() {
                         { productId: p.id, quantity: 500, unitPrice: 0 },
                       ]);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EBF4FF] text-[#1677FF] text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E8F3F1] text-[#134E4A] text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Thêm SKU
@@ -788,11 +788,11 @@ export default function QuotationsPage() {
                   </div>
                 ))}
 
-                <div className="flex items-center justify-between bg-[#EBF4FF] border border-[#BFDBFE] rounded-lg px-4 py-3 mt-2">
+                <div className="flex items-center justify-between bg-[#E8F3F1] border border-[#BFDBFE] rounded-lg px-4 py-3 mt-2">
                   <span className="text-sm font-medium text-slate-700">
                     Tổng giá trị báo giá (bao gồm phụ phí):
                   </span>
-                  <span className="text-lg font-bold text-[#1677FF] tabular-nums">
+                  <span className="text-lg font-bold text-[#134E4A] tabular-nums">
                     {formatUSD(draftTotal)}
                   </span>
                 </div>
@@ -809,7 +809,7 @@ export default function QuotationsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
                 >
                   {saving ? "Đang lưu..." : "Lưu Báo giá"}
                 </button>

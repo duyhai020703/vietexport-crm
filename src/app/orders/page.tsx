@@ -356,7 +356,7 @@ export default function OrdersPage() {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
           >
             <Plus className="w-4 h-4" />
             Tạo đơn hàng mới
@@ -364,7 +364,7 @@ export default function OrdersPage() {
         </div>
 
         {/* Filters */}
-        <div className="bg-white rounded-xl border border-[#E5EAF2] p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center gap-3">
+        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[240px] max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -372,7 +372,7 @@ export default function OrdersPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm mã đơn ORD, số PO, tên công ty..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
@@ -402,11 +402,11 @@ export default function OrdersPage() {
             return (
               <div
                 key={order.id}
-                className="bg-white rounded-xl border border-[#E5EAF2] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5"
+                className="bg-white rounded-xl border border-[#E2EAE7] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60 font-mono text-[11px] font-semibold">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8] font-mono text-[11px] font-semibold">
                       <FileText className="w-3 h-3" />
                       {order.orderCode} {order.poNumber ? `/ ${order.poNumber}` : ""}
                     </span>
@@ -449,7 +449,7 @@ export default function OrdersPage() {
                   <button
                     type="button"
                     onClick={() => openCoordModal(order)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#EBF4FF] text-[#1677FF]"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#E8F3F1] text-[#134E4A]"
                   >
                     <Settings2 className="w-3.5 h-3.5" />
                     Điều phối &amp; Thanh toán
@@ -468,11 +468,11 @@ export default function OrdersPage() {
         </div>
 
         {/* Desktop & Tablet Table */}
-        <div className="hidden md:block bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
+        <div className="hidden md:block bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3 px-4">Mã Đơn / PO</th>
                   <th className="py-3 px-4">Khách hàng</th>
                   <th className="py-3 px-4">Lịch SX (DK / TT)</th>
@@ -483,7 +483,7 @@ export default function OrdersPage() {
                   <th className="py-3 px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-sm">
+              <tbody className="divide-y divide-[#EEF3F1] text-sm">
                 {loading && orders.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-10 text-center text-slate-500">
@@ -506,9 +506,9 @@ export default function OrdersPage() {
                     const alerts = getOrderAlerts(order);
 
                     return (
-                      <tr key={order.id} className="hover:bg-[#F8FAFC]">
+                      <tr key={order.id} className="hover:bg-[#F7FAF9]">
                         <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                             <FileText className="w-3.5 h-3.5" />
                             {order.orderCode}
                           </span>
@@ -561,7 +561,7 @@ export default function OrdersPage() {
                           <div className="w-28 h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
                             <div
                               className={`h-full rounded-full ${
-                                pct >= 100 ? "bg-[#059669]" : "bg-[#1677FF]"
+                                pct >= 100 ? "bg-[#059669]" : "bg-[#134E4A]"
                               }`}
                               style={{ width: `${Math.min(100, pct)}%` }}
                             />
@@ -601,7 +601,7 @@ export default function OrdersPage() {
                             <button
                               type="button"
                               onClick={() => openCoordModal(order)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#EBF4FF] text-[#1677FF] hover:bg-blue-100"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#E8F3F1] text-[#134E4A] hover:bg-[#D5EAE5]"
                               title="Điều phối 6 bước & Thanh toán"
                             >
                               <Settings2 className="w-3.5 h-3.5" />
@@ -629,9 +629,9 @@ export default function OrdersPage() {
 
       {/* Coordination 6-Step & Payment Modal */}
       {coordOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-[#E5EAF2] w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-2 sm:p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAE7] w-full max-w-4xl max-h-[94vh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2EAE7] bg-[#F7FAF9]">
               <div>
                 <h2 className="text-base font-bold text-slate-900">
                   Điều phối Đơn hàng {coordOrder.orderCode} —{" "}
@@ -857,7 +857,7 @@ export default function OrdersPage() {
                   <button
                     type="submit"
                     disabled={coordSaving}
-                    className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+                    className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
                   >
                     {coordSaving ? "Đang lưu..." : "Lưu thông tin điều phối"}
                   </button>
@@ -868,7 +868,7 @@ export default function OrdersPage() {
               <div className="border-t border-slate-200 pt-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <CreditCard className="w-4 h-4 text-[#1677FF]" />
+                    <CreditCard className="w-4 h-4 text-[#134E4A]" />
                     <h3 className="text-sm font-bold text-slate-900">
                       Theo dõi Thanh toán &amp; Công nợ
                     </h3>
@@ -941,7 +941,7 @@ export default function OrdersPage() {
                         className="text-xs flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-2"
                       >
                         <div>
-                          <span className="font-semibold text-[#1677FF]">
+                          <span className="font-semibold text-[#134E4A]">
                             {p.paymentType}
                           </span>{" "}
                           —{" "}
@@ -974,8 +974,8 @@ export default function OrdersPage() {
 
       {/* Create Order Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-2 sm:p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 bg-slate-50">
               <div>
                 <h2 className="text-lg font-bold text-slate-900">
@@ -1138,7 +1138,7 @@ export default function OrdersPage() {
                         { productId: p.id, quantity: 500, unitPrice: 0 },
                       ]);
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#EBF4FF] text-[#1677FF] text-xs font-semibold"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[#E8F3F1] text-[#134E4A] text-xs font-semibold"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     Thêm dòng
@@ -1197,11 +1197,11 @@ export default function OrdersPage() {
                   </div>
                 ))}
 
-                <div className="flex items-center justify-end gap-4 bg-[#EBF4FF] border border-[#BFDBFE] rounded-lg px-4 py-3">
+                <div className="flex items-center justify-end gap-4 bg-[#E8F3F1] border border-[#BFDBFE] rounded-lg px-4 py-3">
                   <span className="text-sm font-medium text-slate-700">
                     Tổng giá trị đơn hàng:
                   </span>
-                  <span className="text-lg font-bold text-[#1677FF] tabular-nums">
+                  <span className="text-lg font-bold text-[#134E4A] tabular-nums">
                     {formatUSD(draftTotal)}
                   </span>
                 </div>
@@ -1218,7 +1218,7 @@ export default function OrdersPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
                 >
                   {saving ? "Đang tạo..." : "Lưu đơn hàng"}
                 </button>

@@ -291,39 +291,42 @@ export default function CustomerFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex bg-white">
-      <div className="bg-white w-full h-full flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-4 sm:px-8 py-3.5 sm:py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
-          <div>
-            <h2 className="text-lg font-bold text-slate-900">
-              {isEdit
-                ? `Cập nhật Khách hàng (${customer?.companyName})`
-                : "Thêm Khách hàng Xuất khẩu Mới"}
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              {isEdit
-                ? `Mã khách hàng: ${customer?.customerCode}`
-                : "Mã khách hàng sẽ được tự động sinh theo định dạng CUS-XXX"}
-            </p>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs sm:p-4">
+      <div className="bg-white w-full h-full sm:max-w-5xl sm:h-[92vh] sm:rounded-3xl sm:border sm:border-[#DCE6E2] sm:shadow-2xl flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-4 sm:px-8 py-4 border-b border-[#E6EEEC] bg-[#F7FAF9]">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-6 rounded-full bg-[#EA6A38] shrink-0" />
+            <div>
+              <h2 className="text-lg font-bold text-[#0F2926]">
+                {isEdit
+                  ? `Cập nhật Khách hàng (${customer?.companyName})`
+                  : "Thêm Khách hàng Xuất khẩu Mới"}
+              </h2>
+              <p className="text-xs text-[#6B7C78] mt-0.5">
+                {isEdit
+                  ? `Mã khách hàng: ${customer?.customerCode}`
+                  : "Mã khách hàng sẽ được tự động sinh theo định dạng CUS-XXX"}
+              </p>
+            </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg"
+            className="text-[#6B7C78] hover:text-[#0F2926] p-1.5 rounded-xl hover:bg-white"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {isEdit && (
-          <div className="flex items-center gap-1 px-4 sm:px-8 pt-2 border-b border-[#E5EAF2] bg-white">
+          <div className="flex items-center gap-2 px-4 sm:px-8 pt-2.5 border-b border-[#E6EEEC] bg-white">
             <button
               type="button"
               onClick={() => setActiveTab("info")}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
                 activeTab === "info"
-                  ? "border-[#1677FF] text-[#1677FF]"
-                  : "border-transparent text-slate-500 hover:text-slate-800"
+                  ? "border-[#134E4A] text-[#134E4A]"
+                  : "border-transparent text-[#6B7C78] hover:text-[#0F2926]"
               }`}
             >
               <UserCheck className="w-4 h-4" />
@@ -332,19 +335,19 @@ export default function CustomerFormModal({
             <button
               type="button"
               onClick={() => setActiveTab("orders")}
-              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold border-b-2 transition-colors ${
                 activeTab === "orders"
-                  ? "border-[#1677FF] text-[#1677FF]"
-                  : "border-transparent text-slate-500 hover:text-slate-800"
+                  ? "border-[#134E4A] text-[#134E4A]"
+                  : "border-transparent text-[#6B7C78] hover:text-[#0F2926]"
               }`}
             >
               <ShoppingCart className="w-4 h-4" />
               Đơn hàng
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold ${
+                className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                   activeTab === "orders"
-                    ? "bg-[#EBF4FF] text-[#1677FF]"
-                    : "bg-slate-100 text-slate-600"
+                    ? "bg-[#E8F3F1] text-[#134E4A]"
+                    : "bg-[#F3F6F5] text-[#6B7C78]"
                 }`}
               >
                 {ordersCount}
@@ -752,7 +755,7 @@ export default function CustomerFormModal({
             <button
               type="submit"
               disabled={saving}
-              className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors"
+              className="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50 shadow-xs transition-colors"
             >
               {saving
                 ? "Đang lưu..."

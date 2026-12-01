@@ -12,8 +12,8 @@ import {
   Users,
   KeyRound,
   LogOut,
-  UserCheck,
-  Shield,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from "lucide-react";
 import type { UserDTO } from "@/types/crm";
 import { ROLE_LABELS } from "@/lib/constants";
@@ -29,8 +29,8 @@ interface AppShellProps {
 
 const NAV_ITEMS = [
   { href: "/", label: "Khách hàng (CRM)", icon: LayoutGrid, adminOnly: false },
-  { href: "/quotations", label: "Báo giá & Check Specs", icon: ClipboardCheck, adminOnly: false },
-  { href: "/orders", label: "Điều phối Đơn hàng", icon: ShoppingCart, adminOnly: false },
+  { href: "/quotations", label: "Báo giá & Specs", icon: ClipboardCheck, adminOnly: false },
+  { href: "/orders", label: "Đơn hàng", icon: ShoppingCart, adminOnly: false },
   { href: "/products", label: "Sản phẩm (SKU)", icon: Package, adminOnly: false },
   { href: "/dashboard", label: "Báo cáo Tháng", icon: BarChart3, adminOnly: false },
   { href: "/users", label: "Nhân sự", icon: Users, adminOnly: true },
@@ -40,6 +40,7 @@ export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<CurrentSessionUser | null>(null);
+  const [collapsed, setCollapsed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -82,98 +83,78 @@ export default function AppShell({ children }: AppShellProps) {
     (item) => !item.adminOnly || isManagerOrAdmin
   );
 
+  const activeNav =
+    visibleNav.find((item) =>
+      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href)
+    ) ?? visibleNav[0];
+
+  const userInitial = currentUser?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+
   return (
-    <div className="min-h-screen w-full flex flex-col bg-[#F3F6FA]">
-      {/* Top Navbar */}
-      <header className="sticky top-0 z-30 w-full bg-white border-b border-[#E5EAF2] shadow-[0_1px_2px_rgba(22,119,255,0.03)]">
-        <div className="w-full px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
-          <div className="flex items-center gap-4 lg:gap-6 min-w-0">
-            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+    <div className="min-h-screen w-full flex bg-[#EEF3F1] text-[#0F2926]">
+      {/* Desktop Forest Teal Sidebar */}
+      <aside
+        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#134E4A] text-white rounded-r-[28px] shadow-[4px_0_24px_rgba(15,45,42,0.10)] transition-all duration-200 z-30 ${
+          collapsed ? "w-[78px]" : "w-[228px]"
+        }`}
+      >
+        {/* Brand Header */}
+        <div
+          className={`flex items-center ${
+            collapsed ? "justify-center px-2" : "justify-between px-4"
+          } pt-5 pb-4`}
+        >
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 min-w-0"
+            title="TanNhienExport-CRM"
+          >
+            <div className="w-10 h-10 rounded-2xl bg-[#EA6A38] flex items-center justify-center shadow-sm shrink-0 p-1.5">
               <img
                 src="/logo.png"
                 alt="TanNhienExport-CRM"
-                className="w-8 h-8 object-contain shrink-0"
+                className="w-full h-full object-contain brightness-0 invert"
               />
-              <div className="leading-tight">
-                <span className="font-bold text-slate-800 text-xs sm:text-sm tracking-tight block truncate max-w-[140px] sm:max-w-none">
-                  TanNhienExport-CRM
+            </div>
+            {!collapsed && (
+              <div className="leading-tight min-w-0">
+                <span className="font-bold text-white text-sm tracking-tight block truncate">
+                  TanNhien CRM
                 </span>
-                <span className="text-[10px] sm:text-[11px] text-slate-500 font-medium hidden sm:block">
-                  Quản lý Xuất khẩu B2B
-                </span>
-              </div>
-            </Link>
-
-            <nav className="hidden lg:flex items-center gap-1">
-              {visibleNav.map((item) => {
-                const isActive =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
-                const Icon = item.icon;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                      isActive
-                        ? "bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/80"
-                        : "text-slate-600 hover:bg-[#F4F7FB] hover:text-slate-900 border border-transparent"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          </div>
-
-          {/* Authenticated User & Actions */}
-          <div className="flex items-center gap-2 shrink-0">
-            {currentUser && (
-              <div className="flex items-center gap-2 bg-[#F8FAFC] border border-[#E5EAF2] rounded-lg px-2.5 py-1.5">
-                {currentUser.role === "SALE" ? (
-                  <UserCheck className="w-4 h-4 text-[#1677FF] shrink-0" />
-                ) : (
-                  <Shield className="w-4 h-4 text-[#059669] shrink-0" />
-                )}
-                <div className="leading-tight hidden sm:block">
-                  <span className="text-xs font-semibold text-slate-800 block">
-                    {currentUser.name}
-                  </span>
-                  <span className="text-[10px] text-slate-500 block">
-                    {ROLE_LABELS[currentUser.role] ?? currentUser.role}
-                  </span>
-                </div>
-                <span className="text-xs font-semibold text-slate-800 sm:hidden truncate max-w-[90px]">
-                  {currentUser.name}
+                <span className="text-[11px] text-emerald-200/80 font-medium block truncate">
+                  Xuất khẩu B2B
                 </span>
               </div>
             )}
+          </Link>
 
-            <Link
-              href="/change-password"
-              title="Đổi mật khẩu"
-              className="p-2 rounded-lg text-slate-500 hover:text-[#1677FF] hover:bg-[#EBF4FF] transition-colors"
-            >
-              <KeyRound className="w-4 h-4" />
-            </Link>
-
+          {!collapsed && (
             <button
               type="button"
-              onClick={handleLogout}
-              title="Đăng xuất"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+              onClick={() => setCollapsed(true)}
+              title="Thu gọn menu"
+              className="p-1.5 rounded-xl text-emerald-200/70 hover:text-white hover:bg-white/10 transition-colors"
             >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Đăng xuất</span>
+              <PanelLeftClose className="w-4 h-4" />
             </button>
-          </div>
+          )}
         </div>
 
-        {/* Mobile & Tablet Nav */}
-        <div className="lg:hidden border-t border-[#E5EAF2] px-3 py-1.5 flex items-center gap-1.5 overflow-x-auto">
+        {collapsed && (
+          <div className="flex justify-center pb-2">
+            <button
+              type="button"
+              onClick={() => setCollapsed(false)}
+              title="Mở rộng menu"
+              className="p-1.5 rounded-xl text-emerald-200/70 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Nav Items */}
+        <nav className="flex-1 px-3 py-3 space-y-1.5 overflow-y-auto">
           {visibleNav.map((item) => {
             const isActive =
               item.href === "/"
@@ -184,23 +165,148 @@ export default function AppShell({ children }: AppShellProps) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap ${
+                title={collapsed ? item.label : undefined}
+                className={`flex items-center ${
+                  collapsed ? "justify-center px-2" : "gap-3 px-3.5"
+                } py-2.5 rounded-2xl text-sm font-medium transition-all ${
                   isActive
-                    ? "bg-[#EBF4FF] text-[#1677FF]"
-                    : "text-slate-600 hover:bg-[#F4F7FB]"
+                    ? "bg-white/15 text-white shadow-xs"
+                    : "text-emerald-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
-                {item.label}
+                <span
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
+                    isActive ? "bg-[#EA6A38] text-white shadow-xs" : "text-current"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                </span>
+                {!collapsed && <span className="truncate">{item.label}</span>}
               </Link>
             );
           })}
-        </div>
-      </header>
+        </nav>
 
-      <main className="flex-1 w-full px-4 sm:px-6 py-4">
-        {children}
-      </main>
+        {/* Bottom Actions */}
+        <div className="px-3 pb-5 pt-3 border-t border-white/10 space-y-1.5">
+          <Link
+            href="/change-password"
+            title="Đổi mật khẩu"
+            className={`flex items-center ${
+              collapsed ? "justify-center px-2" : "gap-3 px-3.5"
+            } py-2.5 rounded-2xl text-sm font-medium text-emerald-100/75 hover:bg-white/10 hover:text-white transition-colors`}
+          >
+            <KeyRound className="w-4 h-4 shrink-0" />
+            {!collapsed && <span>Đổi mật khẩu</span>}
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            title="Đăng xuất"
+            className={`w-full flex items-center ${
+              collapsed ? "justify-center px-2" : "gap-3 px-3.5"
+            } py-2.5 rounded-2xl text-sm font-medium text-emerald-100/75 hover:bg-[#EA6A38]/20 hover:text-[#FFB499] transition-colors`}
+          >
+            <LogOut className="w-4 h-4 shrink-0" />
+            {!collapsed && <span>Đăng xuất</span>}
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content Column */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-20 bg-[#EEF3F1]/90 backdrop-blur-md border-b border-[#DCE6E2]/80">
+          <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0">
+              <Link href="/" className="lg:hidden flex items-center gap-2 shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[#EA6A38] flex items-center justify-center p-1.5 shadow-xs">
+                  <img
+                    src="/logo.png"
+                    alt="TanNhienExport-CRM"
+                    className="w-full h-full object-contain brightness-0 invert"
+                  />
+                </div>
+              </Link>
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-bold text-[#0F2926] truncate">
+                  {activeNav?.label ?? "TanNhienExport-CRM"}
+                </h2>
+                <p className="text-[11px] text-[#6B7C78] hidden sm:block">
+                  TanNhienExport-CRM · Quản lý Kinh doanh Xuất khẩu
+                </p>
+              </div>
+            </div>
+
+            {/* Right User Pill & Utility Circle Buttons */}
+            <div className="flex items-center gap-2.5 shrink-0">
+              <Link
+                href="/change-password"
+                title="Đổi mật khẩu"
+                className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#134E4A] hover:border-[#134E4A]/40 transition-colors shadow-2xs"
+              >
+                <KeyRound className="w-4 h-4" />
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                title="Đăng xuất"
+                className="lg:hidden w-9 h-9 rounded-full bg-white border border-[#DCE6E2] flex items-center justify-center text-[#4B5E5A] hover:text-[#D13B3B] hover:border-rose-200 transition-colors shadow-2xs"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+
+              {currentUser && (
+                <div className="flex items-center gap-2.5 bg-white border border-[#DCE6E2] rounded-full pl-1.5 pr-3.5 py-1 shadow-[0_1px_4px_rgba(15,45,42,0.04)]">
+                  <div className="w-8 h-8 rounded-full bg-[#EA6A38] text-white font-bold text-xs flex items-center justify-center shrink-0">
+                    {userInitial}
+                  </div>
+                  <div className="leading-tight hidden sm:block">
+                    <span className="text-xs font-bold text-[#0F2926] block">
+                      {currentUser.name}
+                    </span>
+                    <span className="text-[10px] text-[#6B7C78] block">
+                      {ROLE_LABELS[currentUser.role] ?? currentUser.role}
+                    </span>
+                  </div>
+                  <span className="text-xs font-bold text-[#0F2926] sm:hidden truncate max-w-[90px]">
+                    {currentUser.name}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Mobile & Tablet Nav */}
+          <div className="lg:hidden border-t border-[#DCE6E2]/80 px-3 py-2 flex items-center gap-1.5 overflow-x-auto bg-white/70">
+            {visibleNav.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors ${
+                    isActive
+                      ? "bg-[#134E4A] text-white shadow-2xs"
+                      : "text-[#4B5E5A] bg-white border border-[#DCE6E2] hover:bg-[#F3F7F5]"
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  {item.label}
+                </Link>
+              );
+            })}
+          </div>
+        </header>
+
+        <main className="flex-1 w-full px-4 sm:px-6 py-5">{children}</main>
+      </div>
     </div>
   );
 }

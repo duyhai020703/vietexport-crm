@@ -242,7 +242,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-white border border-[#E5EAF2] hover:bg-slate-50 shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-white border border-[#E2EAE7] hover:bg-slate-50 shadow-2xs"
             >
               <Upload className="w-4 h-4 text-[#059669]" />
               Import Excel
@@ -250,7 +250,7 @@ export default function ProductsPage() {
             <button
               type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Thêm mã hàng
@@ -258,7 +258,7 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5EAF2] p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-wrap items-center gap-3">
+        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[220px] max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
@@ -266,7 +266,7 @@ export default function ProductsPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm theo mã SKU, tên hàng, quy cách..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-slate-200 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
           <CustomSelect
@@ -286,22 +286,22 @@ export default function ProductsPage() {
         {/* Mobile Cards */}
         <div className="md:hidden space-y-3">
           {loading && filteredProducts.length === 0 ? (
-            <div className="bg-white rounded-xl border border-[#E5EAF2] p-8 text-center text-slate-500 text-sm">
+            <div className="bg-white rounded-xl border border-[#E2EAE7] p-8 text-center text-slate-500 text-sm">
               Đang tải danh mục sản phẩm...
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="bg-white rounded-xl border border-[#E5EAF2] p-8 text-center text-slate-500 text-sm">
+            <div className="bg-white rounded-xl border border-[#E2EAE7] p-8 text-center text-slate-500 text-sm">
               Chưa có mã hàng nào.
             </div>
           ) : (
             filteredProducts.map((p) => (
               <div
                 key={p.id}
-                className="bg-white rounded-xl border border-[#E5EAF2] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2"
+                className="bg-white rounded-xl border border-[#E2EAE7] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="inline-block px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60 font-mono text-[11px] font-semibold">
+                    <span className="inline-block px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8] font-mono text-[11px] font-semibold">
                       {p.sku}
                     </span>
                     <div className="font-bold text-slate-900 text-sm mt-1">
@@ -334,7 +334,7 @@ export default function ProductsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(p)}
-                    className="p-1.5 rounded-lg text-slate-500 hover:text-[#1677FF] hover:bg-[#EBF4FF]"
+                    className="p-1.5 rounded-lg text-slate-500 hover:text-[#134E4A] hover:bg-[#E8F3F1]"
                     title="Chỉnh sửa"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -354,11 +354,11 @@ export default function ProductsPage() {
         </div>
 
         {/* Desktop & Tablet Table */}
-        <div className="hidden md:block bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
+        <div className="hidden md:block bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   <th className="py-3 px-4">Mã SKU</th>
                   <th className="py-3 px-4">Phân loại</th>
                   <th className="py-3 px-4">Tên sản phẩm</th>
@@ -371,7 +371,7 @@ export default function ProductsPage() {
                   <th className="py-3 px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF2F7] text-sm">
+              <tbody className="divide-y divide-[#EEF3F1] text-sm">
                 {loading && filteredProducts.length === 0 ? (
                   <tr>
                     <td
@@ -392,9 +392,9 @@ export default function ProductsPage() {
                   </tr>
                 ) : (
                   filteredProducts.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#F8FAFC]">
+                    <tr key={p.id} className="hover:bg-[#F7FAF9]">
                       <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
-                        <span className="inline-block px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60">
+                        <span className="inline-block px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                           {p.sku}
                         </span>
                       </td>
@@ -451,7 +451,7 @@ export default function ProductsPage() {
                           <button
                             type="button"
                             onClick={() => openEdit(p)}
-                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#1677FF] hover:bg-[#EBF4FF]"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-[#134E4A] hover:bg-[#E8F3F1]"
                             title="Chỉnh sửa"
                           >
                             <Edit2 className="w-4 h-4" />
@@ -477,8 +477,8 @@ export default function ProductsPage() {
 
       {/* Add/Edit Product Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-2 sm:p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
             <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 bg-slate-50">
               <h2 className="text-base font-bold text-slate-900">
                 {editing
@@ -515,7 +515,7 @@ export default function ProductsPage() {
                     value={sku}
                     onChange={(e) => setSku(e.target.value)}
                     placeholder="VD: SKU-BT22-300"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:border-[#1677FF] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm uppercase focus:border-[#134E4A] focus:outline-none"
                   />
                 </div>
                 <div className="sm:col-span-2">
@@ -528,7 +528,7 @@ export default function ProductsPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="VD: Bánh tráng siêu mỏng 22cm 300g"
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#1677FF] focus:outline-none"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-[#134E4A] focus:outline-none"
                   />
                 </div>
 
@@ -696,7 +696,7 @@ export default function ProductsPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
                 >
                   {saving ? "Đang lưu..." : "Lưu mã hàng"}
                 </button>
@@ -707,9 +707,9 @@ export default function ProductsPage() {
       )}
       {/* Import Excel Preview Modal */}
       {importOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-2 sm:p-4">
-          <div className="bg-white rounded-xl shadow-xl border border-[#E5EAF2] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-2 sm:p-4">
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAE7] w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2EAE7] bg-[#F7FAF9]">
               <div className="flex items-center gap-2.5">
                 <FileSpreadsheet className="w-5 h-5 text-[#059669]" />
                 <div>
@@ -739,7 +739,7 @@ export default function ProductsPage() {
 
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-slate-500 uppercase">
+                  <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-slate-500 uppercase">
                     <th className="py-2 px-2.5">Mã SKU</th>
                     <th className="py-2 px-2.5">Phân loại</th>
                     <th className="py-2 px-2.5">Tên sản phẩm (Việt / Anh)</th>
@@ -749,9 +749,9 @@ export default function ProductsPage() {
                     <th className="py-2 px-2.5 text-right">Xóa</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7]">
+                <tbody className="divide-y divide-[#EEF3F1]">
                   {importRows.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-[#F8FAFC]">
+                    <tr key={idx} className="hover:bg-[#F7FAF9]">
                       <td className="py-2 px-2.5">
                         <input
                           type="text"
@@ -821,7 +821,7 @@ export default function ProductsPage() {
               </table>
             </div>
 
-            <div className="flex items-center justify-between px-5 py-3.5 border-t border-[#E5EAF2] bg-[#F8FAFC]">
+            <div className="flex items-center justify-between px-5 py-3.5 border-t border-[#E2EAE7] bg-[#F7FAF9]">
               <span className="text-xs text-slate-500">
                 SKU trùng sẽ được cập nhật thông số mới; SKU mới sẽ được thêm vào danh mục.
               </span>

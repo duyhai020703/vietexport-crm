@@ -130,7 +130,7 @@ export default function UsersAdminPage() {
                 setFormError("");
                 setModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shadow-xs"
             >
               <Plus className="w-4 h-4" />
               Cấp tài khoản nhân viên
@@ -139,15 +139,15 @@ export default function UsersAdminPage() {
         </div>
 
         {!loading && !isManagerOrAdmin ? (
-          <div className="bg-white rounded-xl border border-[#E5EAF2] p-8 text-center text-rose-600 text-sm">
+          <div className="bg-white rounded-xl border border-[#E2EAE7] p-8 text-center text-rose-600 text-sm">
             Bạn không có quyền truy cập trang Quản lý nhân sự.
           </div>
         ) : (
-          <div className="bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-xs font-semibold text-slate-500 uppercase tracking-wider">
                     <th className="py-3 px-4">Nhân viên</th>
                     <th className="py-3 px-4">Email đăng nhập</th>
                     <th className="py-3 px-4">Vai trò</th>
@@ -156,9 +156,9 @@ export default function UsersAdminPage() {
                     <th className="py-3 px-4 text-right">Thao tác</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7] text-sm">
+                <tbody className="divide-y divide-[#EEF3F1] text-sm">
                   {users.map((u) => (
-                    <tr key={u.id} className="hover:bg-[#F8FAFC]">
+                    <tr key={u.id} className="hover:bg-[#F7FAF9]">
                       <td className="py-3 px-4 font-semibold text-slate-900">
                         <div className="flex items-center gap-2">
                           <Users className="w-4 h-4 text-slate-400" />
@@ -169,7 +169,7 @@ export default function UsersAdminPage() {
                         {u.email}
                       </td>
                       <td className="py-3 px-4">
-                        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#EBF4FF] text-[#1677FF]">
+                        <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#E8F3F1] text-[#134E4A]">
                           {ROLE_LABELS[u.role] ?? u.role}
                         </span>
                       </td>
@@ -240,9 +240,9 @@ export default function UsersAdminPage() {
 
       {/* Create Employee Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3">
-          <div className="bg-white rounded-xl shadow-xl border border-[#E5EAF2] w-full max-w-md overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-3">
+          <div className="bg-white rounded-3xl shadow-2xl border border-[#E2EAE7] w-full max-w-md overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#E2EAE7] bg-[#F7FAF9]">
               <h2 className="text-base font-bold text-slate-900">
                 Cấp tài khoản nhân viên mới
               </h2>
@@ -335,7 +335,7 @@ export default function UsersAdminPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+                  className="px-5 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
                 >
                   {saving ? "Đang tạo..." : "Tạo tài khoản"}
                 </button>

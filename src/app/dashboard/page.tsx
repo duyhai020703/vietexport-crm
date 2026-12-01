@@ -68,12 +68,12 @@ interface DashboardData {
 }
 
 const PIE_COLORS = [
-  "#1677FF",
-  "#10B981",
+  "#EA6A38",
+  "#134E4A",
+  "#0D9488",
   "#F59E0B",
-  "#EF4444",
-  "#8B5CF6",
-  "#06B6D4",
+  "#E11D48",
+  "#64748B",
 ];
 
 export default function DashboardPage() {
@@ -168,14 +168,17 @@ export default function DashboardPage() {
     >
       <div className="space-y-5">
         {/* Header & Filters */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">
-              Báo cáo Tổng hợp &amp; Phân tích Xuất khẩu (Dashboard)
-            </h1>
-            <p className="text-sm text-slate-500">
-              Tự động quy đổi Sản lượng Tấn (MT), số Container, Công nợ và Xếp hạng Thị trường / SKU
-            </p>
+        <div className="bg-white rounded-3xl border border-[#E2EAE7] p-4 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-6 rounded-full bg-[#EA6A38] shrink-0" />
+            <div>
+              <h1 className="text-lg sm:text-xl font-bold text-[#0F2926]">
+                Báo cáo Tổng hợp &amp; Phân tích Xuất khẩu
+              </h1>
+              <p className="text-xs sm:text-sm text-[#6B7C78]">
+                Tự động quy đổi Sản lượng Tấn (MT), số Container, Công nợ và Xếp hạng Thị trường / SKU
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
@@ -235,15 +238,15 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={exportCsv}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white border border-[#E5EAF2] text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F7FAF9] border border-[#DCE6E2] text-[#0F2926] hover:bg-[#EEF3F1] transition-colors"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 text-[#134E4A]" />
               Excel/CSV
             </button>
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium bg-white border border-[#E5EAF2] text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#134E4A] text-white hover:bg-[#0F3F3C] shadow-xs transition-colors"
             >
               <Printer className="w-4 h-4" />
               PDF
@@ -253,56 +256,64 @@ export default function DashboardPage() {
 
         {/* 4 BRD KPI Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="bg-white rounded-xl border border-[#E5EAF2] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+          <div className="bg-[#EA6A38] text-white rounded-3xl p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)]">
+            <div className="flex items-center justify-between text-orange-100 text-xs font-semibold mb-2.5">
               <span>TỔNG DOANH THU (T{month}/{year})</span>
-              <DollarSign className="w-4 h-4 text-[#1677FF]" />
+              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center">
+                <DollarSign className="w-4 h-4 text-white" />
+              </span>
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
               {loading ? "..." : formatUSD(data?.kpis.monthlyRevenue ?? 0)}
             </div>
-            <div className="text-xs text-slate-500 mt-1">
+            <div className="text-xs text-orange-100 mt-1.5">
               Tỷ lệ chốt CRM: {data?.kpis.conversionRate ?? 0}% ({data?.kpis.wonCustomersCount ?? 0} Won)
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5EAF2] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>TỔNG SẢN LƯỢNG (TẤN / MT)</span>
-              <Scale className="w-4 h-4 text-[#059669]" />
+              <span className="w-8 h-8 rounded-full bg-[#E6F7F0] flex items-center justify-center">
+                <Scale className="w-4 h-4 text-[#0D8A57]" />
+              </span>
             </div>
-            <div className="text-2xl font-bold text-[#059669] tabular-nums">
+            <div className="text-2xl sm:text-3xl font-bold text-[#0F2926] tabular-nums">
               {loading ? "..." : `${formatNumber(data?.kpis.totalTons ?? 0)} Tấn`}
             </div>
-            <div className="text-xs text-slate-500 mt-1">
+            <div className="text-xs text-[#6B7C78] mt-1.5">
               Quy đổi từ Net Weight × Số gói/thùng
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5EAF2] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>ĐƠN HÀNG / CONTAINER</span>
-              <Ship className="w-4 h-4 text-[#1677FF]" />
+              <span className="w-8 h-8 rounded-full bg-[#E8F3F1] flex items-center justify-center">
+                <Ship className="w-4 h-4 text-[#134E4A]" />
+              </span>
             </div>
-            <div className="text-2xl font-bold text-slate-900 tabular-nums">
+            <div className="text-2xl sm:text-3xl font-bold text-[#0F2926] tabular-nums">
               {loading
                 ? "..."
                 : `${data?.kpis.monthlyOrdersCount ?? 0} đơn / ${data?.kpis.totalContainers ?? 0} cont`}
             </div>
-            <div className="text-xs text-slate-500 mt-1">
+            <div className="text-xs text-[#6B7C78] mt-1.5">
               Khách mới tháng {month}: {data?.kpis.newCustomersCount ?? 0}
             </div>
           </div>
 
-          <div className="bg-white rounded-xl border border-[#E5EAF2] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-            <div className="flex items-center justify-between text-slate-500 text-xs font-medium mb-2">
+          <div className="bg-white rounded-3xl border border-[#E2EAE7] p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+            <div className="flex items-center justify-between text-[#6B7C78] text-xs font-semibold mb-2.5">
               <span>TỔNG CÔNG NỢ CHƯA THU</span>
-              <WalletCards className="w-4 h-4 text-[#D97706]" />
+              <span className="w-8 h-8 rounded-full bg-[#FFF1E8] flex items-center justify-center">
+                <WalletCards className="w-4 h-4 text-[#EA6A38]" />
+              </span>
             </div>
-            <div className="text-2xl font-bold text-[#D97706] tabular-nums">
+            <div className="text-2xl sm:text-3xl font-bold text-[#D95A2B] tabular-nums">
               {loading ? "..." : formatUSD(data?.kpis.totalUnpaidDebt ?? 0)}
             </div>
-            <div className="text-xs text-slate-500 mt-1">
+            <div className="text-xs text-[#6B7C78] mt-1.5">
               Tổng công nợ còn lại các đơn đang chạy
             </div>
           </div>
@@ -310,54 +321,54 @@ export default function DashboardPage() {
 
         {/* SKU Ranking & Country Ranking */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden flex flex-col">
-            <div className="px-5 py-4 border-b border-[#E5EAF2]">
-              <h2 className="text-base font-bold text-slate-900">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#E6EEEC]">
+              <h2 className="text-base font-bold text-[#0F2926]">
                 Xếp hạng Mã hàng (SKU) bán chạy nhất
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6B7C78]">
                 Số thùng, Sản lượng quy đổi (Tấn) và Doanh thu trong tháng {month}/{year}
               </p>
             </div>
             <div className="overflow-x-auto flex-1">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase">
-                    <th className="py-2.5 px-4">SKU</th>
-                    <th className="py-2.5 px-4">Tên sản phẩm</th>
-                    <th className="py-2.5 px-4 text-right">Số thùng</th>
-                    <th className="py-2.5 px-4 text-right">Sản lượng (Tấn)</th>
-                    <th className="py-2.5 px-4 text-right">Doanh thu</th>
+                  <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-xs font-semibold text-[#6B7C78] uppercase">
+                    <th className="py-3 px-4">SKU</th>
+                    <th className="py-3 px-4">Tên sản phẩm</th>
+                    <th className="py-3 px-4 text-right">Số thùng</th>
+                    <th className="py-3 px-4 text-right">Sản lượng (Tấn)</th>
+                    <th className="py-3 px-4 text-right">Doanh thu</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7] text-sm">
+                <tbody className="divide-y divide-[#EEF3F1] text-sm">
                   {!data || data.skuStats.length === 0 ? (
                     <tr>
                       <td
                         colSpan={5}
-                        className="py-8 text-center text-slate-500 text-sm"
+                        className="py-8 text-center text-[#6B7C78] text-sm"
                       >
                         Không có dữ liệu xuất khẩu trong tháng {month}/{year}.
                       </td>
                     </tr>
                   ) : (
                     data.skuStats.map((row) => (
-                      <tr key={row.productId} className="hover:bg-[#F8FAFC]">
-                        <td className="py-2.5 px-4 font-mono text-xs font-semibold whitespace-nowrap">
-                          <span className="inline-block px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60">
+                      <tr key={row.productId} className="hover:bg-[#F7FAF9]">
+                        <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
+                          <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                             {row.sku}
                           </span>
                         </td>
-                        <td className="py-2.5 px-4 font-medium text-slate-900">
+                        <td className="py-3 px-4 font-medium text-[#0F2926]">
                           {row.name}
                         </td>
-                        <td className="py-2.5 px-4 text-right text-slate-700 whitespace-nowrap tabular-nums">
+                        <td className="py-3 px-4 text-right text-[#4B5E5A] whitespace-nowrap tabular-nums">
                           {formatNumber(row.totalQuantity)}
                         </td>
-                        <td className="py-2.5 px-4 text-right font-semibold text-slate-800 whitespace-nowrap tabular-nums">
+                        <td className="py-3 px-4 text-right font-semibold text-[#0F2926] whitespace-nowrap tabular-nums">
                           {formatNumber(row.totalTons)} Tấn
                         </td>
-                        <td className="py-2.5 px-4 text-right font-bold text-[#059669] whitespace-nowrap tabular-nums">
+                        <td className="py-3 px-4 text-right font-bold text-[#0D8A57] whitespace-nowrap tabular-nums">
                           {formatUSD(row.totalRevenue)}
                         </td>
                       </tr>
@@ -368,48 +379,48 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-xl border border-[#E5EAF2] shadow-[0_1px_3px_rgba(15,23,42,0.03)] overflow-hidden flex flex-col">
-            <div className="px-5 py-4 border-b border-[#E5EAF2]">
-              <h2 className="text-base font-bold text-slate-900">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden flex flex-col">
+            <div className="px-6 py-4 border-b border-[#E6EEEC]">
+              <h2 className="text-base font-bold text-[#0F2926]">
                 Xếp hạng Thị trường theo Quốc gia
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6B7C78]">
                 Thống kê số đơn, sản lượng Tấn và tỷ trọng doanh thu
               </p>
             </div>
             <div className="overflow-x-auto flex-1">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-[#F8FAFC] border-b border-[#E5EAF2] text-xs font-semibold text-slate-500 uppercase">
-                    <th className="py-2.5 px-4">Thị trường</th>
-                    <th className="py-2.5 px-4 text-right">Đơn</th>
-                    <th className="py-2.5 px-4 text-right">Tấn</th>
-                    <th className="py-2.5 px-4 text-right">Doanh thu (%)</th>
+                  <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-xs font-semibold text-[#6B7C78] uppercase">
+                    <th className="py-3 px-4">Thị trường</th>
+                    <th className="py-3 px-4 text-right">Đơn</th>
+                    <th className="py-3 px-4 text-right">Tấn</th>
+                    <th className="py-3 px-4 text-right">Doanh thu (%)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#EEF2F7] text-sm">
+                <tbody className="divide-y divide-[#EEF3F1] text-sm">
                   {!data || data.countryRanking.length === 0 ? (
                     <tr>
                       <td
                         colSpan={4}
-                        className="py-8 text-center text-slate-500 text-sm"
+                        className="py-8 text-center text-[#6B7C78] text-sm"
                       >
                         Chưa có đơn hàng trong kỳ.
                       </td>
                     </tr>
                   ) : (
                     data.countryRanking.map((c) => (
-                      <tr key={c.countryRegion} className="hover:bg-[#F8FAFC]">
-                        <td className="py-2.5 px-4 font-semibold text-slate-900">
+                      <tr key={c.countryRegion} className="hover:bg-[#F7FAF9]">
+                        <td className="py-3 px-4 font-semibold text-[#0F2926]">
                           {c.countryRegion}
                         </td>
-                        <td className="py-2.5 px-4 text-right tabular-nums">
+                        <td className="py-3 px-4 text-right tabular-nums">
                           {c.orderCount}
                         </td>
-                        <td className="py-2.5 px-4 text-right tabular-nums">
+                        <td className="py-3 px-4 text-right tabular-nums">
                           {formatNumber(c.totalTons)}
                         </td>
-                        <td className="py-2.5 px-4 text-right font-bold text-[#1677FF] whitespace-nowrap tabular-nums">
+                        <td className="py-3 px-4 text-right font-bold text-[#EA6A38] whitespace-nowrap tabular-nums">
                           {formatUSD(c.totalRevenue)} ({c.sharePercent}%)
                         </td>
                       </tr>
@@ -423,11 +434,11 @@ export default function DashboardPage() {
 
         {/* Pipeline & Lost Reason Pie Chart */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5EAF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <h2 className="text-base font-bold text-slate-900 mb-1">
+          <div className="lg:col-span-7 bg-white rounded-3xl border border-[#E2EAE7] p-6 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+            <h2 className="text-base font-bold text-[#0F2926] mb-1">
               Phân bổ Khách hàng theo 5 giai đoạn Pipeline
             </h2>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#6B7C78] mb-4">
               Theo dõi chuyển đổi phễu bán hàng
             </p>
             <div className="h-[260px] w-full">
@@ -437,24 +448,24 @@ export default function DashboardPage() {
                     data={data.pipelineDistribution}
                     margin={{ top: 10, right: 10, left: 0, bottom: 35 }}
                   >
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E6EEEC" />
                     <XAxis
                       dataKey="label"
-                      tick={{ fontSize: 11, fill: "#475569" }}
+                      tick={{ fontSize: 11, fill: "#4B5E5A" }}
                       angle={-22}
                       textAnchor="end"
                       interval={0}
                     />
                     <YAxis
                       allowDecimals={false}
-                      tick={{ fontSize: 11, fill: "#475569" }}
+                      tick={{ fontSize: 11, fill: "#4B5E5A" }}
                     />
                     <Tooltip />
                     <Bar
                       dataKey="count"
                       name="Số khách hàng"
-                      fill="#1677FF"
-                      radius={[6, 6, 0, 0]}
+                      fill="#EA6A38"
+                      radius={[12, 12, 12, 12]}
                     />
                   </BarChart>
                 </ResponsiveContainer>
@@ -462,11 +473,11 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white rounded-xl border border-[#E5EAF2] p-5 shadow-[0_1px_3px_rgba(15,23,42,0.03)]">
-            <h2 className="text-base font-bold text-slate-900 mb-1">
+          <div className="lg:col-span-5 bg-white rounded-3xl border border-[#E2EAE7] p-6 shadow-[0_2px_12px_rgba(15,45,42,0.04)]">
+            <h2 className="text-base font-bold text-[#0F2926] mb-1">
               Phân tích Lý do Trượt đơn (Lost Reason)
             </h2>
-            <p className="text-xs text-slate-500 mb-4">
+            <p className="text-xs text-[#6B7C78] mb-4">
               Tổng hợp lý do khách hàng từ chối phục vụ nghiên cứu thị trường
             </p>
             <div className="h-[260px] w-full flex items-center">

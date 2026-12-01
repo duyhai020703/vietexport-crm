@@ -41,8 +41,8 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen w-full bg-[#F3F6FA] flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E5EAF2] shadow-[0_4px_20px_rgba(15,23,42,0.05)] overflow-hidden">
-        <div className="px-6 pt-7 pb-5 border-b border-[#E5EAF2] text-center bg-[#F8FAFC]">
+      <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2EAE7] shadow-[0_4px_20px_rgba(15,23,42,0.05)] overflow-hidden">
+        <div className="px-6 pt-7 pb-5 border-b border-[#E2EAE7] text-center bg-[#F7FAF9]">
           <img
             src="/logo.png"
             alt="TanNhienExport-CRM"
@@ -77,7 +77,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@tannhien.vn"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/20 focus:outline-none"
+                className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#134E4A] focus:ring-2 focus:ring-[#1677FF]/20 focus:outline-none"
               />
             </div>
           </div>
@@ -94,7 +94,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#1677FF] focus:ring-2 focus:ring-[#1677FF]/20 focus:outline-none"
+                className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-slate-300 text-sm focus:border-[#134E4A] focus:ring-2 focus:ring-[#1677FF]/20 focus:outline-none"
               />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50 transition-colors"
+            className="w-full py-2.5 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50 transition-colors"
           >
             {loading ? "Đang xác thực..." : "Đăng nhập"}
           </button>

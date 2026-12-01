@@ -42,19 +42,19 @@ export default function LostReasonModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-xl shadow-xl border border-slate-200 w-full max-w-md overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-rose-50/60">
-          <div className="flex items-center gap-2.5 text-rose-700">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-4">
+      <div className="bg-white rounded-3xl shadow-2xl border border-[#DCE6E2] w-full max-w-md overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6EEEC] bg-[#FFF1E8]/70">
+          <div className="flex items-center gap-2.5 text-[#D13B3B]">
             <AlertTriangle className="w-5 h-5" />
-            <h3 className="font-semibold text-base">
+            <h3 className="font-bold text-base">
               Xác nhận chuyển sang Lost
             </h3>
           </div>
           <button
             type="button"
             onClick={onCancel}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
+            className="text-[#6B7C78] hover:text-[#0F2926] p-1.5 rounded-xl hover:bg-white/70"
           >
             <X className="w-4 h-4" />
           </button>

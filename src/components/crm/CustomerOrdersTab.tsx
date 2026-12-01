@@ -547,7 +547,7 @@ export default function CustomerOrdersTab({
               value={poNumber}
               onChange={(e) => setPoNumber(e.target.value)}
               placeholder="VD: PO-910"
-              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
@@ -560,7 +560,7 @@ export default function CustomerOrdersTab({
               value={productionOrderNo}
               onChange={(e) => setProductionOrderNo(e.target.value)}
               placeholder="VD: LSX-26-001"
-              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
@@ -637,7 +637,7 @@ export default function CustomerOrdersTab({
               }}
               placeholder="VD: 20ft, 40HC, LCL..."
               autoComplete="off"
-              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#134E4A] focus:outline-none"
             />
             {showContainerDropdown && (() => {
               const q = containerType.trim().toLowerCase();
@@ -656,9 +656,9 @@ export default function CustomerOrdersTab({
                         setContainerType(opt);
                         setShowContainerDropdown(false);
                       }}
-                      className={`w-full text-left px-3 py-1.5 text-sm hover:bg-[#EBF4FF] hover:text-[#1677FF] ${
+                      className={`w-full text-left px-3 py-1.5 text-sm hover:bg-[#E8F3F1] hover:text-[#134E4A] ${
                         containerType === opt
-                          ? "bg-[#EBF4FF] text-[#1677FF] font-semibold"
+                          ? "bg-[#E8F3F1] text-[#134E4A] font-semibold"
                           : "text-slate-700"
                       }`}
                     >
@@ -733,7 +733,7 @@ export default function CustomerOrdersTab({
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="VD: Yêu cầu đóng pallet, nhãn phụ..."
-              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#1677FF] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-[#134E4A] focus:outline-none"
             />
           </div>
         </div>
@@ -756,7 +756,7 @@ export default function CustomerOrdersTab({
                     buildDraftItemFromProduct(first, 100, customerCountry, ""),
                   ]);
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EBF4FF] text-[#1677FF] text-xs font-semibold hover:bg-blue-100 disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#E8F3F1] text-[#134E4A] text-xs font-semibold hover:bg-[#D5EAE5] disabled:opacity-50"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Tạo dòng mới
@@ -1092,7 +1092,7 @@ export default function CustomerOrdersTab({
                           onChange={(e) =>
                             updateItemSubtotal(idx, e.target.value)
                           }
-                          className="w-full rounded border border-blue-200 bg-blue-50/40 px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-[#1677FF] tabular-nums"
+                          className="w-full rounded border border-blue-200 bg-blue-50/40 px-2.5 py-1.5 text-xs sm:text-sm font-semibold text-[#134E4A] tabular-nums"
                         />
                       </div>
                     </div>
@@ -1102,7 +1102,7 @@ export default function CustomerOrdersTab({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EBF4FF] border border-[#BFDBFE] rounded-lg px-4 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 bg-[#E8F3F1] border border-[#BFDBFE] rounded-lg px-4 py-2.5">
             <span className="text-xs sm:text-sm text-slate-700">
               Tổng khối lượng:{" "}
               <strong className="text-slate-900 tabular-nums">
@@ -1113,7 +1113,7 @@ export default function CustomerOrdersTab({
               <span className="text-xs sm:text-sm font-medium text-slate-700">
                 Tổng số tiền đơn hàng:
               </span>
-              <span className="text-base sm:text-lg font-bold text-[#1677FF] tabular-nums">
+              <span className="text-base sm:text-lg font-bold text-[#134E4A] tabular-nums">
                 {formatUSD(draftTotal)}
               </span>
             </div>
@@ -1132,7 +1132,7 @@ export default function CustomerOrdersTab({
           <button
             type="submit"
             disabled={saving}
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] disabled:opacity-50"
+            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] disabled:opacity-50"
           >
             {saving
               ? "Đang lưu..."
@@ -1151,7 +1151,7 @@ export default function CustomerOrdersTab({
   return (
     <div className="space-y-4">
       {/* Top summary & Add button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F8FAFC] border border-[#E5EAF2] rounded-xl p-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F7FAF9] border border-[#E2EAE7] rounded-xl p-3.5">
         <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
           <div>
             <span className="text-slate-500">Tổng số đơn:</span>{" "}
@@ -1159,7 +1159,7 @@ export default function CustomerOrdersTab({
           </div>
           <div>
             <span className="text-slate-500">Tổng giá trị:</span>{" "}
-            <strong className="text-[#1677FF] tabular-nums">
+            <strong className="text-[#134E4A] tabular-nums">
               {formatUSD(totalOrdersValue)}
             </strong>
           </div>
@@ -1174,7 +1174,7 @@ export default function CustomerOrdersTab({
         <button
           type="button"
           onClick={openCreateOrder}
-          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#1677FF] hover:bg-[#0E63DB] shrink-0"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#134E4A] hover:bg-[#0F3F3C] shrink-0"
         >
           <Plus className="w-4 h-4" />
           Thêm đơn hàng
@@ -1201,7 +1201,7 @@ export default function CustomerOrdersTab({
           <button
             type="button"
             onClick={openCreateOrder}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#1677FF] bg-[#EBF4FF] hover:bg-blue-100"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#134E4A] bg-[#E8F3F1] hover:bg-[#D5EAE5]"
           >
             <Plus className="w-3.5 h-3.5" />
             Tạo đơn hàng đầu tiên
@@ -1219,11 +1219,11 @@ export default function CustomerOrdersTab({
             return (
               <div
                 key={order.id}
-                className="bg-white border border-[#E5EAF2] rounded-xl p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
+                className="bg-white border border-[#E2EAE7] rounded-xl p-3.5 space-y-2.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#EBF4FF] text-[#1677FF] border border-[#BFDBFE]/60 font-mono text-xs font-semibold">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8] font-mono text-xs font-semibold">
                       <FileText className="w-3.5 h-3.5" />
                       {order.orderCode}
                     </span>
@@ -1257,7 +1257,7 @@ export default function CustomerOrdersTab({
                     <button
                       type="button"
                       onClick={() => openEditOrder(order)}
-                      className="p-1.5 rounded-lg text-slate-500 hover:text-[#1677FF] hover:bg-[#EBF4FF]"
+                      className="p-1.5 rounded-lg text-slate-500 hover:text-[#134E4A] hover:bg-[#E8F3F1]"
                       title="Sửa đơn hàng"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -1274,7 +1274,7 @@ export default function CustomerOrdersTab({
                 </div>
 
                 {/* Items summary */}
-                <div className="bg-[#F8FAFC] rounded-lg px-3 py-2 border border-[#EEF2F7] space-y-2">
+                <div className="bg-[#F7FAF9] rounded-lg px-3 py-2 border border-[#EEF2F7] space-y-2">
                   {order.items.map((it, i) => {
                     const spec = it.specification ?? it.product?.specification;
                     const cat = it.category ?? it.product?.category;
@@ -1301,11 +1301,11 @@ export default function CustomerOrdersTab({
                             <span className="font-semibold text-slate-900">
                               {it.product?.name}
                             </span>
-                            <span className="font-mono text-[11px] text-[#1677FF]">
+                            <span className="font-mono text-[11px] text-[#134E4A]">
                               ({it.product?.sku ?? "SKU"})
                             </span>
                             {cat && (
-                              <span className="px-1.5 py-0.5 rounded bg-blue-50 text-[#1677FF] text-[10px] font-semibold">
+                              <span className="px-1.5 py-0.5 rounded bg-blue-50 text-[#134E4A] text-[10px] font-semibold">
                                 {cat}
                               </span>
                             )}

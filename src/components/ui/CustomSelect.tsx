@@ -71,38 +71,38 @@ export default function CustomSelect({
           setOpen((prev) => !prev);
           setQuery("");
         }}
-        className={`w-full flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-1.5 text-left text-xs sm:text-sm transition-all disabled:bg-slate-100 disabled:text-slate-500 disabled:cursor-not-allowed ${
+        className={`w-full flex items-center justify-between gap-2 rounded-xl border bg-white px-3 py-1.5 text-left text-xs sm:text-sm transition-all disabled:bg-[#F3F6F5] disabled:text-[#6B7C78] disabled:cursor-not-allowed ${
           open
-            ? "border-[#5B46F6] ring-2 ring-[#5B46F6]/30"
-            : "border-slate-300 hover:border-slate-400"
+            ? "border-[#134E4A] ring-2 ring-[#134E4A]/20"
+            : "border-[#DCE6E2] hover:border-[#9CB5AE]"
         }`}
       >
         <span
           className={`truncate ${
-            selectedOption ? "text-slate-800 font-medium" : "text-slate-400"
+            selectedOption ? "text-[#0F2926] font-medium" : "text-[#8A9D98]"
           }`}
         >
           {selectedOption ? selectedOption.label : placeholder}
         </span>
         {open ? (
-          <ChevronUp className="w-4 h-4 text-[#5B46F6] shrink-0" />
+          <ChevronUp className="w-4 h-4 text-[#134E4A] shrink-0" />
         ) : (
-          <ChevronDown className="w-4 h-4 text-slate-400 shrink-0" />
+          <ChevronDown className="w-4 h-4 text-[#8A9D98] shrink-0" />
         )}
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 mt-1.5 z-50 bg-white rounded-2xl border border-slate-100 shadow-[0_12px_32px_rgba(15,23,42,0.14)] p-1.5 min-w-[170px]">
+        <div className="absolute left-0 right-0 mt-1.5 z-50 bg-white rounded-2xl border border-[#DCE6E2] shadow-[0_12px_32px_rgba(15,45,42,0.14)] p-1.5 min-w-[170px]">
           {searchable && options.length > 6 && (
             <div className="relative mb-1.5 px-1 pt-0.5">
-              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Tìm nhanh..."
-                className="w-full pl-7 pr-2.5 py-1.5 rounded-lg border border-slate-200 text-xs focus:border-[#5B46F6] focus:outline-none"
+                className="w-full pl-7 pr-2.5 py-1.5 rounded-xl border border-[#DCE6E2] text-xs focus:border-[#134E4A] focus:outline-none"
               />
             </div>
           )}
@@ -125,8 +125,8 @@ export default function CustomSelect({
                     }}
                     className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-left text-xs sm:text-sm transition-colors ${
                       isSelected
-                        ? "bg-[#5B46F6] text-white font-medium"
-                        : "text-slate-700 hover:bg-slate-100"
+                        ? "bg-[#134E4A] text-white font-medium"
+                        : "text-[#0F2926] hover:bg-[#F2F6F4]"
                     }`}
                   >
                     <div className="min-w-0">
@@ -134,7 +134,7 @@ export default function CustomSelect({
                       {opt.subLabel && (
                         <div
                           className={`text-[11px] truncate ${
-                            isSelected ? "text-indigo-100" : "text-slate-400"
+                            isSelected ? "text-emerald-100" : "text-[#6B7C78]"
                           }`}
                         >
                           {opt.subLabel}

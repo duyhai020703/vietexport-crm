@@ -19,16 +19,18 @@ export default function StageHistoryModal({
   const histories = customer.stageHistories ?? [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-xs p-3 sm:p-4">
-      <div className="bg-white rounded-xl shadow-xl border border-[#E5EAF2] w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#E5EAF2] bg-[#F8FAFC]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F2926]/45 backdrop-blur-xs p-3 sm:p-4">
+      <div className="bg-white rounded-3xl shadow-2xl border border-[#DCE6E2] w-full max-w-xl max-h-[85vh] flex flex-col overflow-hidden">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E6EEEC] bg-[#F7FAF9]">
           <div className="flex items-center gap-2.5">
-            <History className="w-5 h-5 text-[#1677FF]" />
+            <span className="w-9 h-9 rounded-2xl bg-[#E8F3F1] text-[#134E4A] flex items-center justify-center">
+              <History className="w-5 h-5" />
+            </span>
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-[#0F2926]">
                 Lịch sử chuyển trạng thái
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#6B7C78]">
                 {customer.customerCode} — {customer.companyName}
               </p>
             </div>
@@ -36,7 +38,7 @@ export default function StageHistoryModal({
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-md"
+            className="text-[#6B7C78] hover:text-[#0F2926] p-1.5 rounded-xl hover:bg-white"
           >
             <X className="w-5 h-5" />
           </button>

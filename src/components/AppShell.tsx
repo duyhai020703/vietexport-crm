@@ -94,8 +94,8 @@ export default function AppShell({ children }: AppShellProps) {
     <div className="min-h-screen lg:h-screen lg:overflow-hidden w-full flex bg-[#EEF3F1] text-[#0F2926]">
       {/* Desktop Forest Teal Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#134E4A] text-white rounded-r-[28px] shadow-[4px_0_24px_rgba(15,45,42,0.10)] transition-all duration-200 z-30 ${
-          collapsed ? "w-[78px]" : "w-[228px]"
+        className={`hidden lg:flex flex-col shrink-0 sticky top-0 h-screen bg-[#134E4A] text-white rounded-r-[24px] 2xl:rounded-r-[28px] shadow-[4px_0_24px_rgba(15,45,42,0.10)] transition-all duration-200 z-30 ${
+          collapsed ? "w-[74px]" : "w-[204px] 2xl:w-[228px]"
         }`}
       >
         {/* Brand Header */}
@@ -218,7 +218,7 @@ export default function AppShell({ children }: AppShellProps) {
       <div className="flex-1 min-w-0 flex flex-col lg:h-screen lg:overflow-hidden">
         {/* Top Bar */}
         <header className="sticky top-0 z-20 bg-[#EEF3F1]/90 backdrop-blur-md border-b border-[#DCE6E2]/80">
-          <div className="w-full px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+          <div className="w-full px-3 sm:px-5 2xl:px-6 h-13 lg:h-14 2xl:h-16 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <Link href="/" className="lg:hidden flex items-center gap-2 shrink-0">
                 <div className="w-9 h-9 rounded-xl bg-[#EA6A38] flex items-center justify-center p-1.5 shadow-xs">
@@ -305,7 +305,7 @@ export default function AppShell({ children }: AppShellProps) {
           </div>
         </header>
 
-        <main className="flex-1 min-h-0 w-full px-4 sm:px-6 py-5 flex flex-col overflow-y-auto">
+        <main className="flex-1 min-h-0 w-full px-3 sm:px-5 py-3 2xl:px-6 2xl:py-5 flex flex-col overflow-y-auto">
           {children}
         </main>
       </div>

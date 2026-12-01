@@ -35,7 +35,7 @@ export default function StatusStatCardGrid({
             key={item.key}
             type="button"
             onClick={() => onSelect(item.key)}
-            className={`group rounded-2xl border p-3.5 sm:p-4 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] ${
+            className={`group rounded-2xl border p-3 2xl:p-4 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] ${
               isActive
                 ? "bg-[#F7FAF9] border-[#134E4A] ring-2 ring-[#134E4A]/15 shadow-[0_4px_14px_rgba(19,78,74,0.08)]"
                 : "bg-white border-[#E2EAE7] shadow-[0_2px_8px_rgba(15,45,42,0.03)] hover:border-[#C6DDD8]"
@@ -43,21 +43,21 @@ export default function StatusStatCardGrid({
           >
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <div className="text-xs font-medium text-[#6B7C78] truncate">
+                <div className="text-[11px] 2xl:text-xs font-medium text-[#6B7C78] truncate">
                   {item.label}
                 </div>
-                <div className="text-2xl font-bold text-[#0F2926] tabular-nums mt-1 leading-none">
+                <div className="text-xl 2xl:text-2xl font-bold text-[#0F2926] tabular-nums mt-1 leading-none">
                   {item.count}
                 </div>
               </div>
               <div
-                className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.iconBgClass}`}
+                className={`w-9 h-9 2xl:w-10 2xl:h-10 rounded-xl 2xl:rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-150 group-hover:scale-105 ${item.iconBgClass}`}
               >
                 {item.icon}
               </div>
             </div>
 
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium truncate">
+            <div className="mt-2 2xl:mt-3 flex items-center gap-1.5 text-[11px] font-medium truncate">
               <TrendingUp
                 className={`w-3.5 h-3.5 shrink-0 ${
                   isActive

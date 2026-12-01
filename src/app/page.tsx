@@ -366,7 +366,7 @@ export default function CrmHomePage() {
         loadCustomers();
       }}
     >
-      <div className="flex-1 min-h-0 flex flex-col gap-4">
+      <div className="flex-1 min-h-0 flex flex-col gap-3 2xl:gap-4">
         {/* 2 Tabs: Khách mới vs Khách cũ */}
         <div className="shrink-0 flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
@@ -376,7 +376,7 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("NEW");
                 setStageFilter("ALL");
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "NEW"
                   ? "bg-[#134E4A] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
@@ -401,7 +401,7 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("EXISTING");
                 setExistingStatusFilter("ALL");
               }}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+              className={`inline-flex items-center gap-2 px-3.5 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
                 activeCustomerTab === "EXISTING"
                   ? "bg-[#EA6A38] text-white shadow-xs"
                   : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
@@ -447,20 +447,20 @@ export default function CrmHomePage() {
         </div>
 
         {/* Search, Secondary Filters & Actions Bar */}
-        <div className="shrink-0 bg-white rounded-3xl border border-[#E2EAE7] p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-3">
-          <div className="relative w-full xl:w-72 shrink-0">
+        <div className="shrink-0 bg-white rounded-2xl 2xl:rounded-3xl border border-[#E2EAE7] p-3 2xl:p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col xl:flex-row xl:items-center justify-between gap-2.5 2xl:gap-3">
+          <div className="relative w-full xl:w-52 2xl:w-72 shrink-0">
             <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Tìm tên công ty, mã CUS, PIC, email..."
-              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
+              className="w-full pl-9 pr-3 py-1.5 rounded-full border border-[#DCE6E2] bg-[#F7FAF9] text-xs 2xl:text-sm text-[#0F2926] placeholder:text-[#8A9D98] focus:bg-white focus:border-[#134E4A] focus:outline-none"
             />
           </div>
 
           <div className="flex flex-wrap items-center justify-between xl:justify-end gap-2 flex-1">
-            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 2xl:gap-2">
               <CustomSelect
                 value={countryFilter}
                 onChange={(val) => setCountryFilter(val)}
@@ -468,7 +468,7 @@ export default function CrmHomePage() {
                   { value: "ALL", label: "Tất cả Quốc gia" },
                   ...uniqueCountries.map((c) => ({ value: c, label: c })),
                 ]}
-                className="sm:w-40"
+                className="sm:w-34 2xl:w-40"
               />
 
               <CustomSelect
@@ -478,7 +478,7 @@ export default function CrmHomePage() {
                   { value: "ALL", label: "Tất cả Cảng đến" },
                   ...uniquePorts.map((p) => ({ value: p, label: p })),
                 ]}
-                className="sm:w-40"
+                className="sm:w-34 2xl:w-40"
               />
 
               <CustomSelect
@@ -491,7 +491,7 @@ export default function CrmHomePage() {
                     label: ch.label.split(" ")[0],
                   })),
                 ]}
-                className="sm:w-38"
+                className="sm:w-32 2xl:w-38"
               />
 
               {isManagerOrAdmin && (
@@ -502,7 +502,7 @@ export default function CrmHomePage() {
                     { value: "ALL", label: "Tất cả Sale" },
                     ...users.map((u) => ({ value: u.id, label: u.name })),
                   ]}
-                  className="sm:w-40"
+                  className="sm:w-34 2xl:w-40"
                 />
               )}
             </div>

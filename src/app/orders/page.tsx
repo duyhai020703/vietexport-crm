@@ -474,7 +474,7 @@ export default function OrdersPage() {
               key === "ALL" ? "ALL" : prev === key ? "ALL" : key
             )
           }
-          columnsClass="grid-cols-2 sm:grid-cols-4 xl:grid-cols-7"
+          columnsClass="grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-7"
         />
 
         {/* Search & Create Button */}
@@ -582,18 +582,18 @@ export default function OrdersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                  <th className="py-3 px-4">Mã Đơn / PO</th>
-                  <th className="py-3 px-4">Khách hàng</th>
-                  <th className="py-3 px-4">Lịch SX (DK / TT)</th>
-                  <th className="py-3 px-4">Thanh toán (Tổng / Đã thu)</th>
-                  <th className="py-3 px-4">ETD / ETA</th>
-                  <th className="py-3 px-4">Chứng từ (B/L, C/O)</th>
-                  <th className="py-3 px-4">Trạng thái</th>
-                  <th className="py-3 px-4 text-right">Thao tác</th>
+                <tr className="bg-[#F7FAF9] border-b border-[#E2EAE7] text-[11px] 2xl:text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Mã Đơn / PO</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Khách hàng</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Lịch SX (DK / TT)</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Thanh toán</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">ETD / ETA</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Chứng từ</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Trạng thái</th>
+                  <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-right">Thao tác</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EEF3F1] text-sm">
+              <tbody className="divide-y divide-[#EEF3F1] text-xs 2xl:text-sm">
                 {loading && orders.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-10 text-center text-slate-500">

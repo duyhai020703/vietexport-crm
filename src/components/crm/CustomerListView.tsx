@@ -170,23 +170,23 @@ export default function CustomerListView({
       </div>
 
       {/* Desktop & Tablet Table View */}
-      <div className="hidden md:flex flex-col flex-1 min-h-0 bg-white rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
+      <div className="hidden md:flex flex-col flex-1 min-h-0 bg-white rounded-2xl 2xl:rounded-3xl border border-[#E2EAE7] shadow-[0_2px_12px_rgba(15,45,42,0.04)] overflow-hidden">
       <div className="flex-1 min-h-0 overflow-auto">
         <table className="w-full text-left border-collapse">
           <thead className="sticky top-0 z-10 bg-[#F7FAF9] shadow-[0_1px_0_0_#E6EEEC]">
-            <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-xs font-semibold text-[#6B7C78] uppercase tracking-wider">
-              <th className="py-3 px-4">Mã KH</th>
-              <th className="py-3 px-4">Công ty</th>
-              <th className="py-3 px-4">Quốc gia / Cảng đến</th>
-              <th className="py-3 px-4">Phân loại / Nguồn</th>
-              <th className="py-3 px-4">PIC Chính</th>
-              <th className="py-3 px-4">Trạng thái &amp; Thời gian chuyển</th>
-              <th className="py-3 px-4 text-center">Đơn hàng</th>
-              <th className="py-3 px-4">Sale phụ trách</th>
-              <th className="py-3 px-4 text-right">Thao tác</th>
+            <tr className="bg-[#F7FAF9] border-b border-[#E6EEEC] text-[11px] 2xl:text-xs font-semibold text-[#6B7C78] uppercase tracking-wider">
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Mã KH</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Công ty</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Quốc gia / Cảng</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Phân loại / Nguồn</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">PIC Chính</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Trạng thái</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-center">Đơn hàng</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4">Sale</th>
+              <th className="py-2.5 px-2.5 2xl:py-3 2xl:px-4 text-right">Thao tác</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#EEF2F7] text-sm">
+          <tbody className="divide-y divide-[#EEF2F7] text-xs 2xl:text-sm">
             {customers.map((c) => {
               const isExisting = c.customerType === "EXISTING";
               const stage = isExisting

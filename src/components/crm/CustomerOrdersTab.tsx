@@ -132,7 +132,7 @@ export default function CustomerOrdersTab({
               order.totalAmount > 0
                 ? Math.round((order.paidAmount / order.totalAmount) * 100)
                 : 0;
-            const orderLink = `/orders?openId=${encodeURIComponent(
+            const orderLink = `/orders?editId=${encodeURIComponent(
               order.id
             )}&search=${encodeURIComponent(order.orderCode)}`;
 

@@ -1,14 +1,182 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-geist-mono), monospace;
+}
+
+html.dark {
+  color-scheme: dark;
 }
 
 body {
   background-color: #eef3f1;
   color: #0f2926;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+html.dark body {
+  background-color: #0b1413;
+  color: #e6f1ee;
+}
+
+/* Circular View Transition animation for Dark/Light mode toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@layer utilities {
+  /* Dark mode semantic surface overrides (lower specificity than dark:* utilities) */
+  :where(html.dark) .bg-white {
+    background-color: #121e1c;
+  }
+  :where(html.dark) .bg-white\/95,
+  :where(html.dark) .bg-white\/90 {
+    background-color: rgba(18, 30, 28, 0.94);
+  }
+  :where(html.dark) .bg-\[\#EEF3F1\] {
+    background-color: #0b1413;
+  }
+  :where(html.dark) .bg-\[\#EEF3F1\]\/90 {
+    background-color: rgba(11, 20, 19, 0.9);
+  }
+  :where(html.dark) .bg-\[\#F3F6FA\],
+  :where(html.dark) .bg-\[\#F8FAFC\],
+  :where(html.dark) .bg-slate-50,
+  :where(html.dark) .bg-gray-50 {
+    background-color: #0f1918;
+  }
+  :where(html.dark) .bg-\[\#F7FAF9\],
+  :where(html.dark) .bg-\[\#F3F6F5\] {
+    background-color: #162422;
+  }
+  :where(html.dark) .bg-\[\#E8F3F1\],
+  :where(html.dark) .bg-\[\#EBF4F1\],
+  :where(html.dark) .bg-\[\#EAF0F6\],
+  :where(html.dark) .bg-slate-100 {
+    background-color: #1b2d2a;
+  }
+  :where(html.dark) .bg-slate-200 {
+    background-color: #243835;
+  }
+  :where(html.dark) .hover\:bg-\[\#F7FAF9\]:hover,
+  :where(html.dark) .hover\:bg-slate-50:hover,
+  :where(html.dark) .hover\:bg-slate-100:hover,
+  :where(html.dark) .hover\:bg-\[\#E8F3F1\]:hover {
+    background-color: #1b2d2a;
+  }
+
+  /* Borders & dividers */
+  :where(html.dark) .border-\[\#E2EAE7\],
+  :where(html.dark) .border-\[\#DCE6E2\],
+  :where(html.dark) .border-\[\#DCE6E2\]\/80,
+  :where(html.dark) .border-\[\#E6EEEC\],
+  :where(html.dark) .border-\[\#DCE4E1\],
+  :where(html.dark) .border-slate-200,
+  :where(html.dark) .border-slate-100 {
+    border-color: #243835;
+  }
+  :where(html.dark) .divide-\[\#EEF3F1\] > :not(:last-child),
+  :where(html.dark) .divide-\[\#EEF2F7\] > :not(:last-child),
+  :where(html.dark) .divide-slate-100 > :not(:last-child),
+  :where(html.dark) .divide-slate-200 > :not(:last-child) {
+    border-color: #1e302d;
+  }
+
+  /* Text colors */
+  :where(html.dark) .text-\[\#0F2926\],
+  :where(html.dark) .text-slate-900,
+  :where(html.dark) .text-slate-800,
+  :where(html.dark) .text-gray-900 {
+    color: #e6f1ee;
+  }
+  :where(html.dark) .text-\[\#4B5E5A\],
+  :where(html.dark) .text-slate-700,
+  :where(html.dark) .text-slate-600,
+  :where(html.dark) .text-gray-700 {
+    color: #b7cbc6;
+  }
+  :where(html.dark) .text-\[\#6B7C78\],
+  :where(html.dark) .text-slate-500,
+  :where(html.dark) .text-slate-400,
+  :where(html.dark) .text-gray-500 {
+    color: #879e98;
+  }
+  :where(html.dark) .text-\[\#134E4A\] {
+    color: #5eead4;
+  }
+
+  /* Tinted status surfaces & badges */
+  :where(html.dark) .bg-rose-50,
+  :where(html.dark) .bg-rose-50\/90,
+  :where(html.dark) .bg-rose-50\/70 {
+    background-color: rgba(244, 63, 94, 0.14);
+  }
+  :where(html.dark) .bg-amber-50,
+  :where(html.dark) .bg-amber-50\/90,
+  :where(html.dark) .bg-amber-50\/70 {
+    background-color: rgba(245, 158, 11, 0.14);
+  }
+  :where(html.dark) .bg-emerald-50,
+  :where(html.dark) .bg-emerald-50\/90 {
+    background-color: rgba(16, 185, 129, 0.14);
+  }
+  :where(html.dark) .bg-sky-50,
+  :where(html.dark) .bg-blue-50 {
+    background-color: rgba(14, 165, 233, 0.14);
+  }
+  :where(html.dark) .bg-indigo-50,
+  :where(html.dark) .bg-purple-50 {
+    background-color: rgba(139, 92, 246, 0.14);
+  }
+  :where(html.dark) .border-rose-200,
+  :where(html.dark) .border-rose-300 {
+    border-color: rgba(244, 63, 94, 0.35);
+  }
+  :where(html.dark) .border-amber-200,
+  :where(html.dark) .border-amber-300 {
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  :where(html.dark) .border-emerald-200,
+  :where(html.dark) .border-emerald-300 {
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  :where(html.dark) .border-sky-200,
+  :where(html.dark) .border-blue-200 {
+    border-color: rgba(14, 165, 233, 0.35);
+  }
+  :where(html.dark) .border-indigo-200,
+  :where(html.dark) .border-purple-200 {
+    border-color: rgba(139, 92, 246, 0.35);
+  }
+  :where(html.dark) .text-rose-700,
+  :where(html.dark) .text-rose-800 {
+    color: #fda4af;
+  }
+  :where(html.dark) .text-amber-700,
+  :where(html.dark) .text-amber-800 {
+    color: #fcd34d;
+  }
+  :where(html.dark) .text-emerald-700,
+  :where(html.dark) .text-emerald-800 {
+    color: #6ee7b7;
+  }
+  :where(html.dark) .text-sky-700,
+  :where(html.dark) .text-blue-700 {
+    color: #7dd3fc;
+  }
+  :where(html.dark) .text-indigo-700,
+  :where(html.dark) .text-purple-700 {
+    color: #c4b5fd;
+  }
 }
 
 @layer base {
@@ -66,4 +234,16 @@ body {
 
 .kanban-scroll::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+html.dark .kanban-scroll::-webkit-scrollbar-track {
+  background: #0f1918;
+}
+
+html.dark .kanban-scroll::-webkit-scrollbar-thumb {
+  background: #2b423e;
+}
+
+html.dark .kanban-scroll::-webkit-scrollbar-thumb:hover {
+  background: #3d5c56;
 }

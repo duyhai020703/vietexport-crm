@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertCircle, Lock, Mail } from "lucide-react";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -40,7 +41,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#F3F6FA] flex items-center justify-center p-4">
+    <div className="relative min-h-screen w-full bg-[#F3F6FA] flex items-center justify-center p-4">
+      <div className="fixed top-4 right-4 z-20">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md bg-white rounded-2xl border border-[#E2EAE7] shadow-[0_4px_20px_rgba(15,23,42,0.05)] overflow-hidden">
         <div className="px-6 pt-7 pb-5 border-b border-[#E2EAE7] text-center bg-[#F7FAF9]">
           <img

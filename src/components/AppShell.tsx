@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import {
   LayoutGrid,
   ClipboardCheck,
@@ -241,6 +242,8 @@ export default function AppShell({ children }: AppShellProps) {
 
             {/* Right User Pill & Utility Circle Buttons */}
             <div className="flex items-center gap-2.5 shrink-0">
+              <ThemeToggle />
+
               <Link
                 href="/change-password"
                 title="Đổi mật khẩu"

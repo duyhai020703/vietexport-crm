@@ -765,7 +765,7 @@ export default function OrdersPage() {
                                 <AlertCircle className="w-5 h-5" />
                               </button>
                               <div
-                                className={`pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 z-30 w-64 rounded-2xl bg-[#0F2926] text-white text-left text-[11px] p-2.5 shadow-xl ${
+                                className={`pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150 absolute right-0 z-30 w-64 whitespace-normal break-words rounded-2xl bg-[#0F2926] text-white text-left text-[11px] p-2.5 shadow-xl ${
                                   rowIdx === 0
                                     ? "top-full mt-2"
                                     : "bottom-full mb-2"

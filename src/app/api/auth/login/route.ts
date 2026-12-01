@@ -18,7 +18,12 @@ export async function POST(req: NextRequest) {
       password?: string;
     };
 
-    if (!email?.trim() || !password) {
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
       return NextResponse.json(
         { error: "Vui lòng nhập Email và Mật khẩu." },
         { status: 400 }

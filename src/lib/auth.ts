@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { prisma } from "@/lib/prisma";
 
 export const SESSION_COOKIE_NAME = "tannhien_crm_session";
-const SESSION_TTL_DAYS = 7;
+const SESSION_TTL_HOURS = 8;
 
 export type UserRole = "ADMIN" | "MANAGER" | "SALES_ADMIN" | "SALE";
 
@@ -56,7 +56,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
 export async function createDbSession(userId: string) {
   const token = crypto.randomBytes(32).toString("hex");
   const expiresAt = new Date(
-    Date.now() + SESSION_TTL_DAYS * 24 * 60 * 60 * 1000
+    Date.now() + SESSION_TTL_HOURS * 60 * 60 * 1000
   );
 
   await prisma.session.create({

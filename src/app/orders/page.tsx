@@ -743,19 +743,24 @@ export default function OrdersPage() {
     >
       <div className="space-y-4">
         {/* Status Filter Stat Cards */}
-        <StatusStatCardGrid
-          items={orderStatCards}
-          activeKey={statusFilter}
-          onSelect={(key) =>
-            setStatusFilter((prev) =>
-              key === "ALL" ? "ALL" : prev === key ? "ALL" : key
-            )
-          }
-          columnsClass="grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 2xl:grid-cols-7"
-        />
+        <div data-tour="order-stats">
+          <StatusStatCardGrid
+            items={orderStatCards}
+            activeKey={statusFilter}
+            onSelect={(key) =>
+              setStatusFilter((prev) =>
+                key === "ALL" ? "ALL" : prev === key ? "ALL" : key
+              )
+            }
+            columnsClass="grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 2xl:grid-cols-7"
+          />
+        </div>
 
         {/* Search & Create Button */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3 sm:p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+        <div
+          data-tour="order-toolbar"
+          className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3 sm:p-4 shadow-[0_2px_12px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3"
+        >
           <div className="relative w-full sm:w-80">
             <Search className="w-4 h-4 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input

@@ -338,3 +338,107 @@ html.dark .kanban-scroll::-webkit-scrollbar-thumb {
 html.dark .kanban-scroll::-webkit-scrollbar-thumb:hover {
   background: #3d5c56;
 }
+
+/* Driver.js Product Tour theme matching TanNhienExport-CRM */
+.driver-popover.tannhien-driver-popover {
+  background-color: #ffffff;
+  color: #0f2926;
+  border: 1px solid #dce6e2;
+  border-radius: 20px;
+  padding: 18px 20px;
+  box-shadow: 0 20px 44px rgba(15, 45, 42, 0.18);
+  max-width: 340px;
+  font-family: var(--font-sans);
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f2926;
+  margin-bottom: 6px;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-description {
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4b5e5a;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-progress-text {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7c78;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-footer {
+  margin-top: 14px;
+  gap: 8px;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-next-btn {
+  background-color: #134e4a;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-next-btn:hover {
+  background-color: #0f3f3c;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-prev-btn {
+  background-color: #f7faf9;
+  color: #4b5e5a;
+  border: 1px solid #dce6e2;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.driver-popover.tannhien-driver-popover .driver-popover-close-btn {
+  color: #6b7c78;
+}
+
+html.dark .driver-popover.tannhien-driver-popover {
+  background-color: #121e1c;
+  color: #e6f1ee;
+  border-color: #243835;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-title {
+  color: #e6f1ee;
+}
+
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-description {
+  color: #b7cbc6;
+}
+
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-progress-text {
+  color: #879e98;
+}
+
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-prev-btn {
+  background-color: #182725;
+  color: #d5e6e2;
+  border-color: #2a3f3b;
+}
+
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-arrow-side-left.driver-popover-arrow {
+  border-left-color: #121e1c;
+}
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-arrow-side-right.driver-popover-arrow {
+  border-right-color: #121e1c;
+}
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-arrow-side-top.driver-popover-arrow {
+  border-top-color: #121e1c;
+}
+html.dark .driver-popover.tannhien-driver-popover .driver-popover-arrow-side-bottom.driver-popover-arrow {
+  border-bottom-color: #121e1c;
+}

@@ -182,7 +182,10 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
+          <div
+            data-tour="dashboard-filters"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto"
+          >
             <CustomSelect
               value={dateMode}
               onChange={(v) => setDateMode(v as "ORDER_DATE" | "ETD")}
@@ -256,7 +259,10 @@ export default function DashboardPage() {
         </div>
 
         {/* 4 BRD KPI Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        <div
+          data-tour="dashboard-kpis"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4"
+        >
           <div
             style={{ animationDelay: "0ms" }}
             className="animate-crm-stagger bg-[#EA6A38] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default"

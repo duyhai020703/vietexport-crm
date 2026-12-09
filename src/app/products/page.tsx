@@ -259,7 +259,10 @@ export default function ProductsPage() {
               SKU, Net Weight, Quy cách thùng, CBM, định mức Container 20ft/40HC và giá bán
             </p>
           </div>
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+          <div
+            data-tour="product-actions"
+            className="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2"
+          >
             <input
               ref={fileInputRef}
               type="file"
@@ -295,7 +298,10 @@ export default function ProductsPage() {
           </div>
         </div>
 
-        <div className="bg-white rounded-2xl border border-[#E2EAE7] p-3 sm:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3">
+        <div
+          data-tour="product-filters"
+          className="bg-white rounded-2xl border border-[#E2EAE7] p-3 sm:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3"
+        >
           <div className="relative flex-1 min-w-0 sm:min-w-[220px] sm:max-w-md">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input

@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { ProductTourButton } from "@/components/ui/ProductTourButton";
 import {
   LayoutGrid,
   ClipboardCheck,
@@ -191,6 +192,7 @@ export default function AppShell({ children }: AppShellProps) {
         {/* Nav Items */}
         <nav
           ref={desktopNavRef}
+          data-tour="sidebar-nav"
           className="relative flex-1 px-3 py-3 space-y-1.5 overflow-y-auto"
         >
           {desktopPill && (
@@ -292,7 +294,10 @@ export default function AppShell({ children }: AppShellProps) {
 
             {/* Right User Pill & Utility Circle Buttons */}
             <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-              <ThemeToggle className="w-8 h-8 sm:w-9 sm:h-9" />
+              <ProductTourButton />
+              <div data-tour="theme-toggle">
+                <ThemeToggle className="w-8 h-8 sm:w-9 sm:h-9" />
+              </div>
 
               <Link
                 href="/change-password"
@@ -312,7 +317,10 @@ export default function AppShell({ children }: AppShellProps) {
               </button>
 
               {currentUser && (
-                <div className="flex items-center gap-2 sm:gap-2.5 bg-white border border-[#DCE6E2] rounded-full pl-1 pr-2.5 sm:pl-1.5 sm:pr-3.5 py-1 shadow-[0_1px_4px_rgba(15,45,42,0.04)]">
+                <div
+                  data-tour="user-pill"
+                  className="flex items-center gap-2 sm:gap-2.5 bg-white border border-[#DCE6E2] rounded-full pl-1 pr-2.5 sm:pl-1.5 sm:pr-3.5 py-1 shadow-[0_1px_4px_rgba(15,45,42,0.04)]"
+                >
                   <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EA6A38] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     {userInitial}
                   </div>
@@ -335,6 +343,7 @@ export default function AppShell({ children }: AppShellProps) {
           {/* Mobile & Tablet Nav */}
           <nav
             ref={mobileNavRef}
+            data-tour="mobile-nav"
             aria-label="Điều hướng di động"
             className="relative lg:hidden border-t border-[#DCE6E2]/80 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x bg-white/75 dark:bg-[#121E1C]/85"
           >

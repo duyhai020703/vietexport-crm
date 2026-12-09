@@ -369,7 +369,10 @@ export default function CrmHomePage() {
       <div className="flex-1 min-h-0 flex flex-col gap-2.5 2xl:gap-3.5">
         {/* Top Row: 2 Tabs (Khách mới vs Khách cũ) + Primary Actions */}
         <div className="shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
-          <div className="relative w-full sm:w-auto grid grid-cols-2 items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
+          <div
+            data-tour="customer-tabs"
+            className="relative w-full sm:w-auto grid grid-cols-2 items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]"
+          >
             <div
               aria-hidden="true"
               className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl shadow-xs transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -380,6 +383,7 @@ export default function CrmHomePage() {
             />
             <button
               type="button"
+              data-tour="customer-add"
               onClick={() => {
                 setActiveCustomerTab("NEW");
                 setStageFilter("ALL");
@@ -407,6 +411,7 @@ export default function CrmHomePage() {
 
             <button
               type="button"
+              data-tour="customer-add"
               onClick={() => {
                 setActiveCustomerTab("EXISTING");
                 setExistingStatusFilter("ALL");
@@ -447,6 +452,7 @@ export default function CrmHomePage() {
             </button>
             <button
               type="button"
+              data-tour="customer-add"
               onClick={() => {
                 setEditingCustomer(null);
                 setFormOpen(true);
@@ -460,7 +466,7 @@ export default function CrmHomePage() {
         </div>
 
         {/* Status Filter Stat Cards */}
-        <div className="shrink-0">
+        <div data-tour="customer-stats" className="shrink-0">
           <StatusStatCardGrid
             items={stageStatCards}
             activeKey={
@@ -484,7 +490,10 @@ export default function CrmHomePage() {
         </div>
 
         {/* Search & Secondary Filters Bar */}
-        <div className="shrink-0 bg-white rounded-2xl border border-[#E2EAE7] px-3 py-2 2xl:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <div
+          data-tour="customer-filters"
+          className="shrink-0 bg-white rounded-2xl border border-[#E2EAE7] px-3 py-2 2xl:p-3.5 shadow-[0_2px_10px_rgba(15,45,42,0.04)] flex flex-col lg:flex-row lg:items-center justify-between gap-2"
+        >
           <div className="relative w-full lg:w-64 2xl:w-80 shrink-0">
             <Search className="w-3.5 h-3.5 text-[#8A9D98] absolute left-3 top-1/2 -translate-y-1/2" />
             <input

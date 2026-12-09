@@ -56,3 +56,4 @@ export function AnimatedNumber({
 
   return <span className={className}>{formatter(displayValue)}</span>;
 }
+

@@ -372,7 +372,7 @@ export default function CrmHomePage() {
           <div className="relative w-full sm:w-auto grid grid-cols-2 items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
             <div
               aria-hidden="true"
-              className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl shadow-xs transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 activeCustomerTab === "NEW"
                   ? "translate-x-0 bg-[#134E4A]"
                   : "translate-x-full bg-[#EA6A38]"

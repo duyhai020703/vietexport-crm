@@ -277,24 +277,24 @@ html.dark body {
 }
 
 .animate-crm-page {
-  animation: crm-page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: crm-page-enter 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-crm-stagger {
-  animation: crm-stagger-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: crm-stagger-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-crm-modal {
-  animation: crm-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: crm-modal-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-crm-backdrop {
-  animation: crm-backdrop-in 180ms ease-out both;
+  animation: crm-backdrop-in 280ms ease-out both;
 }
 
 .animate-crm-bar {
   transform-origin: left center;
-  animation: crm-bar-grow 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: crm-bar-grow 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

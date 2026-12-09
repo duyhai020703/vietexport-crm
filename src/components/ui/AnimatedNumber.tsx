@@ -11,7 +11,7 @@ interface AnimatedNumberProps {
 
 export function AnimatedNumber({
   value,
-  durationMs = 520,
+  durationMs = 820,
   formatter = (v) => String(Math.round(v)),
   className,
 }: AnimatedNumberProps) {

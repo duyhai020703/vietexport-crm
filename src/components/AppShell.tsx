@@ -200,7 +200,7 @@ export default function AppShell({ children }: AppShellProps) {
                 transform: `translateY(${desktopPill.top}px)`,
                 height: `${desktopPill.height}px`,
               }}
-              className="pointer-events-none absolute left-3 right-3 top-0 rounded-2xl bg-white/15 shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="pointer-events-none absolute left-3 right-3 top-0 rounded-2xl bg-white/15 shadow-xs transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
             />
           )}
           {visibleNav.map((item) => {
@@ -345,7 +345,7 @@ export default function AppShell({ children }: AppShellProps) {
                   transform: `translateX(${mobilePill.left}px)`,
                   width: `${mobilePill.width}px`,
                 }}
-                className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 sm:top-2 sm:bottom-2 rounded-full bg-[#134E4A] shadow-2xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 sm:top-2 sm:bottom-2 rounded-full bg-[#134E4A] shadow-2xs transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               />
             )}
             {visibleNav.map((item) => {

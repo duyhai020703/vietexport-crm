@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
@@ -42,6 +42,10 @@ export default function AppShell({ children }: AppShellProps) {
   const router = useRouter();
   const [currentUser, setCurrentUser] = useState<CurrentSessionUser | null>(null);
   const [collapsed, setCollapsed] = useState(false);
+  const desktopNavRef = useRef<HTMLElement | null>(null);
+  const mobileNavRef = useRef<HTMLElement | null>(null);
+  const [desktopPill, setDesktopPill] = useState<{ top: number; height: number } | null>(null);
+  const [mobilePill, setMobilePill] = useState<{ left: number; width: number } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -90,6 +94,36 @@ export default function AppShell({ children }: AppShellProps) {
     ) ?? visibleNav[0];
 
   const userInitial = currentUser?.name?.trim()?.charAt(0)?.toUpperCase() || "U";
+
+  useEffect(() => {
+    const updatePills = () => {
+      const desktopActive = desktopNavRef.current?.querySelector<HTMLElement>(
+        '[data-active="true"]'
+      );
+      if (desktopActive) {
+        setDesktopPill({
+          top: desktopActive.offsetTop,
+          height: desktopActive.offsetHeight,
+        });
+      }
+      const mobileActive = mobileNavRef.current?.querySelector<HTMLElement>(
+        '[data-active="true"]'
+      );
+      if (mobileActive) {
+        setMobilePill({
+          left: mobileActive.offsetLeft,
+          width: mobileActive.offsetWidth,
+        });
+      }
+    };
+
+    const raf = requestAnimationFrame(updatePills);
+    window.addEventListener("resize", updatePills);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", updatePills);
+    };
+  }, [pathname, collapsed, visibleNav.length]);
 
   return (
     <div className="min-h-screen lg:h-screen lg:overflow-hidden w-full flex bg-[#EEF3F1] text-[#0F2926]">
@@ -155,7 +189,20 @@ export default function AppShell({ children }: AppShellProps) {
         )}
 
         {/* Nav Items */}
-        <nav className="flex-1 px-3 py-3 space-y-1.5 overflow-y-auto">
+        <nav
+          ref={desktopNavRef}
+          className="relative flex-1 px-3 py-3 space-y-1.5 overflow-y-auto"
+        >
+          {desktopPill && (
+            <div
+              aria-hidden="true"
+              style={{
+                transform: `translateY(${desktopPill.top}px)`,
+                height: `${desktopPill.height}px`,
+              }}
+              className="pointer-events-none absolute left-3 right-3 top-0 rounded-2xl bg-white/15 shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            />
+          )}
           {visibleNav.map((item) => {
             const isActive =
               item.href === "/"
@@ -166,18 +213,21 @@ export default function AppShell({ children }: AppShellProps) {
               <Link
                 key={item.href}
                 href={item.href}
+                data-active={isActive ? "true" : undefined}
                 title={collapsed ? item.label : undefined}
-                className={`flex items-center ${
+                className={`relative z-10 flex items-center ${
                   collapsed ? "justify-center px-2" : "gap-3 px-3.5"
-                } py-2.5 rounded-2xl text-sm font-medium transition-all ${
+                } py-2.5 rounded-2xl text-sm font-medium transition-colors duration-200 ${
                   isActive
-                    ? "bg-white/15 text-white shadow-xs"
+                    ? "text-white"
                     : "text-emerald-100/75 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <span
-                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                    isActive ? "bg-[#EA6A38] text-white shadow-xs" : "text-current"
+                  className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                    isActive
+                      ? "bg-[#EA6A38] text-white shadow-xs scale-105"
+                      : "text-current"
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -284,9 +334,20 @@ export default function AppShell({ children }: AppShellProps) {
 
           {/* Mobile & Tablet Nav */}
           <nav
+            ref={mobileNavRef}
             aria-label="Điều hướng di động"
-            className="lg:hidden border-t border-[#DCE6E2]/80 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x bg-white/75 dark:bg-[#121E1C]/85"
+            className="relative lg:hidden border-t border-[#DCE6E2]/80 px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar snap-x bg-white/75 dark:bg-[#121E1C]/85"
           >
+            {mobilePill && (
+              <div
+                aria-hidden="true"
+                style={{
+                  transform: `translateX(${mobilePill.left}px)`,
+                  width: `${mobilePill.width}px`,
+                }}
+                className="pointer-events-none absolute left-0 top-1.5 bottom-1.5 sm:top-2 sm:bottom-2 rounded-full bg-[#134E4A] shadow-2xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              />
+            )}
             {visibleNav.map((item) => {
               const isActive =
                 item.href === "/"
@@ -297,9 +358,10 @@ export default function AppShell({ children }: AppShellProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`snap-start flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors shrink-0 ${
+                  data-active={isActive ? "true" : undefined}
+                  className={`relative z-10 snap-start flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors duration-200 shrink-0 ${
                     isActive
-                      ? "bg-[#134E4A] text-white shadow-2xs"
+                      ? "text-white"
                       : "text-[#4B5E5A] bg-white border border-[#DCE6E2] hover:bg-[#F3F7F5]"
                   }`}
                 >
@@ -312,7 +374,9 @@ export default function AppShell({ children }: AppShellProps) {
         </header>
 
         <main className="flex-1 min-h-0 w-full px-2.5 sm:px-4 py-2.5 2xl:px-6 2xl:py-4 flex flex-col overflow-y-auto overflow-x-hidden">
-          {children}
+          <div key={pathname} className="flex-1 min-h-0 flex flex-col animate-crm-page">
+            {children}
+          </div>
         </main>
       </div>
     </div>

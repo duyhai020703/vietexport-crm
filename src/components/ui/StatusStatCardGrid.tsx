@@ -2,6 +2,7 @@
 
 import React from "react";
 import { TrendingUp } from "lucide-react";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 
 export interface StatusStatCardItem {
   key: string;
@@ -28,14 +29,15 @@ export default function StatusStatCardGrid({
 }: StatusStatCardGridProps) {
   return (
     <div className={`grid ${columnsClass} gap-2 sm:gap-2.5 2xl:gap-3`}>
-      {items.map((item) => {
+      {items.map((item, idx) => {
         const isActive = activeKey === item.key;
         return (
           <button
             key={item.key}
             type="button"
             onClick={() => onSelect(item.key)}
-            className={`group rounded-2xl border px-2.5 py-2 sm:px-3 sm:py-2 2xl:p-3.5 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] ${
+            style={{ animationDelay: `${idx * 40}ms` }}
+            className={`animate-crm-stagger group rounded-2xl border px-2.5 py-2 sm:px-3 sm:py-2 2xl:p-3.5 text-left transition-all duration-150 cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(15,45,42,0.08)] active:scale-[0.98] ${
               isActive
                 ? "bg-[#F7FAF9] border-[#134E4A] ring-2 ring-[#134E4A]/15 shadow-[0_4px_14px_rgba(19,78,74,0.08)]"
                 : "bg-white border-[#E2EAE7] shadow-[0_2px_8px_rgba(15,45,42,0.03)] hover:border-[#C6DDD8]"
@@ -47,9 +49,10 @@ export default function StatusStatCardGrid({
                   {item.label}
                 </div>
                 <div className="flex items-baseline gap-1.5 mt-0.5">
-                  <span className="text-lg 2xl:text-2xl font-bold text-[#0F2926] tabular-nums leading-none">
-                    {item.count}
-                  </span>
+                  <AnimatedNumber
+                    value={item.count}
+                    className="text-lg 2xl:text-2xl font-bold text-[#0F2926] tabular-nums leading-none"
+                  />
                   <span
                     className={`text-[10px] 2xl:hidden truncate ${
                       isActive

@@ -224,6 +224,89 @@ html.dark body {
   scrollbar-width: none;
 }
 
+/* Cilvo-inspired CRM motion system */
+@keyframes crm-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes crm-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes crm-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes crm-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes crm-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-crm-page {
+  animation: crm-page-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-crm-stagger {
+  animation: crm-stagger-in 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-crm-modal {
+  animation: crm-modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-crm-backdrop {
+  animation: crm-backdrop-in 180ms ease-out both;
+}
+
+.animate-crm-bar {
+  transform-origin: left center;
+  animation: crm-bar-grow 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crm-page,
+  .animate-crm-stagger,
+  .animate-crm-modal,
+  .animate-crm-backdrop,
+  .animate-crm-bar {
+    animation: none !important;
+  }
+}
+
 /* Custom thin scrollbar for Kanban board */
 .kanban-scroll::-webkit-scrollbar {
   height: 8px;

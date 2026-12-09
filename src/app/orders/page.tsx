@@ -779,7 +779,7 @@ export default function OrdersPage() {
 
         {/* Mobile & Tablet Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
-          {displayedOrders.map((order) => {
+          {displayedOrders.map((order, idx) => {
             const statusMeta = getOrderStatusMeta(order.status);
             const pct =
               order.totalAmount > 0
@@ -789,7 +789,8 @@ export default function OrdersPage() {
             return (
               <div
                 key={order.id}
-                className="bg-white rounded-xl border border-[#E2EAE7] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5"
+                style={{ animationDelay: `${Math.min(idx, 12) * 28}ms` }}
+                className="animate-crm-stagger bg-white rounded-xl border border-[#E2EAE7] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_6px_18px_rgba(15,45,42,0.07)] transition-shadow space-y-2.5"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -925,7 +926,11 @@ export default function OrdersPage() {
                         : "hover:bg-[#F7FAF9]";
 
                     return (
-                      <tr key={order.id} className={`transition-colors ${rowTone}`}>
+                      <tr
+                        key={order.id}
+                        style={{ animationDelay: `${Math.min(rowIdx, 12) * 24}ms` }}
+                        className={`animate-crm-stagger transition-colors ${rowTone}`}
+                      >
                         <td className="py-3 px-4 font-mono text-xs font-semibold whitespace-nowrap">
                           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">
                             <FileText className="w-3.5 h-3.5" />
@@ -970,7 +975,7 @@ export default function OrdersPage() {
                           </div>
                           <div className="w-28 h-1.5 bg-slate-100 rounded-full mt-1 overflow-hidden">
                             <div
-                              className={`h-full rounded-full ${
+                              className={`animate-crm-bar h-full rounded-full ${
                                 pct >= 100 ? "bg-[#059669]" : "bg-[#134E4A]"
                               }`}
                               style={{ width: `${Math.min(100, pct)}%` }}

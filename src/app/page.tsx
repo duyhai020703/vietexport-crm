@@ -369,17 +369,25 @@ export default function CrmHomePage() {
       <div className="flex-1 min-h-0 flex flex-col gap-2.5 2xl:gap-3.5">
         {/* Top Row: 2 Tabs (Khách mới vs Khách cũ) + Primary Actions */}
         <div className="shrink-0 flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-2">
-          <div className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
+          <div className="relative w-full sm:w-auto grid grid-cols-2 items-center bg-white border border-[#E2EAE7] rounded-2xl p-1 shadow-[0_2px_8px_rgba(15,45,42,0.03)]">
+            <div
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-xl shadow-xs transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                activeCustomerTab === "NEW"
+                  ? "translate-x-0 bg-[#134E4A]"
+                  : "translate-x-full bg-[#EA6A38]"
+              }`}
+            />
             <button
               type="button"
               onClick={() => {
                 setActiveCustomerTab("NEW");
                 setStageFilter("ALL");
               }}
-              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-colors duration-200 ${
                 activeCustomerTab === "NEW"
-                  ? "bg-[#134E4A] text-white shadow-xs"
-                  : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
+                  ? "text-white"
+                  : "text-[#4B5E5A] hover:text-[#0F2926]"
               }`}
             >
               <UserPlus className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />
@@ -387,7 +395,7 @@ export default function CrmHomePage() {
                 Khách mới <span className="hidden sm:inline">(Tiềm năng)</span>
               </span>
               <span
-                className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums ${
+                className={`px-1.5 py-0.5 rounded-full text-[10px] 2xl:text-[11px] font-bold tabular-nums transition-colors ${
                   activeCustomerTab === "NEW"
                     ? "bg-white/20 text-white"
                     : "bg-[#EEF3F1] text-[#134E4A]"
@@ -403,10 +411,10 @@ export default function CrmHomePage() {
                 setActiveCustomerTab("EXISTING");
                 setExistingStatusFilter("ALL");
               }}
-              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-all ${
+              className={`relative z-10 inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 2xl:px-4 2xl:py-2 rounded-xl text-xs 2xl:text-sm font-bold transition-colors duration-200 ${
                 activeCustomerTab === "EXISTING"
-                  ? "bg-[#EA6A38] text-white shadow-xs"
-                  : "text-[#4B5E5A] hover:bg-[#F7FAF9]"
+                  ? "text-white"
+                  : "text-[#4B5E5A] hover:text-[#0F2926]"
               }`}
             >
               <UserCheck className="w-3.5 h-3.5 2xl:w-4 2xl:h-4 shrink-0" />

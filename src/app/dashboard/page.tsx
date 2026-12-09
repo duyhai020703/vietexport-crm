@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import CustomSelect from "@/components/ui/CustomSelect";
+import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import type { UserDTO } from "@/types/crm";
 import { formatNumber, formatUSD } from "@/lib/constants";
 
@@ -256,7 +257,10 @@ export default function DashboardPage() {
 
         {/* 4 BRD KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-          <div className="bg-[#EA6A38] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default">
+          <div
+            style={{ animationDelay: "0ms" }}
+            className="animate-crm-stagger bg-[#EA6A38] text-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 shadow-[0_8px_24px_rgba(234,106,56,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(234,106,56,0.28)] cursor-default"
+          >
             <div className="flex items-center justify-between gap-1.5 text-orange-100 text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
               <span className="truncate">DOANH THU (T{month}/{year})</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/15 flex items-center justify-center shrink-0">
@@ -264,14 +268,24 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-white tabular-nums">
-              {loading ? "..." : formatUSD(data?.kpis.monthlyRevenue ?? 0)}
+              {loading ? (
+                "..."
+              ) : (
+                <AnimatedNumber
+                  value={data?.kpis.monthlyRevenue ?? 0}
+                  formatter={(v) => formatUSD(Math.round(v))}
+                />
+              )}
             </div>
             <div className="text-[11px] sm:text-xs text-orange-100 mt-1 sm:mt-1.5 line-clamp-1">
               Tỷ lệ chốt CRM: {data?.kpis.conversionRate ?? 0}% ({data?.kpis.wonCustomersCount ?? 0} Won)
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+          <div
+            style={{ animationDelay: "55ms" }}
+            className="animate-crm-stagger bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default"
+          >
             <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
               <span className="truncate">SẢN LƯỢNG (MT)</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#E6F7F0] flex items-center justify-center shrink-0">
@@ -279,14 +293,24 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#0F2926] tabular-nums">
-              {loading ? "..." : `${formatNumber(data?.kpis.totalTons ?? 0)} Tấn`}
+              {loading ? (
+                "..."
+              ) : (
+                <AnimatedNumber
+                  value={data?.kpis.totalTons ?? 0}
+                  formatter={(v) => `${formatNumber(Number(v.toFixed(1)))} Tấn`}
+                />
+              )}
             </div>
             <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Quy đổi từ Net Weight × Số gói/thùng
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+          <div
+            style={{ animationDelay: "110ms" }}
+            className="animate-crm-stagger bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default"
+          >
             <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
               <span className="truncate">ĐƠN / CONTAINER</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#E8F3F1] flex items-center justify-center shrink-0">
@@ -294,16 +318,24 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#0F2926] tabular-nums">
-              {loading
-                ? "..."
-                : `${data?.kpis.monthlyOrdersCount ?? 0} đơn / ${data?.kpis.totalContainers ?? 0} cont`}
+              {loading ? (
+                "..."
+              ) : (
+                <>
+                  <AnimatedNumber value={data?.kpis.monthlyOrdersCount ?? 0} /> đơn /{" "}
+                  <AnimatedNumber value={data?.kpis.totalContainers ?? 0} /> cont
+                </>
+              )}
             </div>
             <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Khách mới tháng {month}: {data?.kpis.newCustomersCount ?? 0}
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default">
+          <div
+            style={{ animationDelay: "165ms" }}
+            className="animate-crm-stagger bg-white rounded-2xl sm:rounded-3xl border border-[#E2EAE7] p-3.5 sm:p-5 shadow-[0_2px_12px_rgba(15,45,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(15,45,42,0.08)] hover:border-[#C6DDD8] cursor-default"
+          >
             <div className="flex items-center justify-between gap-1.5 text-[#6B7C78] text-[10px] sm:text-xs font-semibold mb-1.5 sm:mb-2.5">
               <span className="truncate">CÔNG NỢ CHƯA THU</span>
               <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#FFF1E8] flex items-center justify-center shrink-0">
@@ -311,7 +343,14 @@ export default function DashboardPage() {
               </span>
             </div>
             <div className="text-lg sm:text-2xl 2xl:text-3xl font-bold text-[#D95A2B] tabular-nums">
-              {loading ? "..." : formatUSD(data?.kpis.totalUnpaidDebt ?? 0)}
+              {loading ? (
+                "..."
+              ) : (
+                <AnimatedNumber
+                  value={data?.kpis.totalUnpaidDebt ?? 0}
+                  formatter={(v) => formatUSD(Math.round(v))}
+                />
+              )}
             </div>
             <div className="text-[11px] sm:text-xs text-[#6B7C78] mt-1 sm:mt-1.5 line-clamp-1">
               Tổng công nợ còn lại các đơn đang chạy

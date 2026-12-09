@@ -31,8 +31,8 @@ export default function ConfirmDialog({
   const isDanger = variant === "danger";
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#0F2926]/50 backdrop-blur-xs p-4">
-      <div className="bg-white rounded-3xl shadow-2xl border border-[#DCE6E2] w-full max-w-md overflow-hidden">
+    <div className="animate-crm-backdrop fixed inset-0 z-[70] flex items-center justify-center bg-[#0F2926]/50 backdrop-blur-xs p-4">
+      <div className="animate-crm-modal bg-white rounded-3xl shadow-2xl border border-[#DCE6E2] w-full max-w-md overflow-hidden">
         <div
           className={`flex items-center justify-between px-6 py-4 border-b border-[#E6EEEC] ${
             isDanger ? "bg-[#FEECEB]/70" : "bg-[#F7FAF9]"

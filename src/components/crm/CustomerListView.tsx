@@ -39,7 +39,7 @@ export default function CustomerListView({
     <>
       {/* Mobile & Tablet Card View */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 lg:hidden">
-        {customers.map((c) => {
+        {customers.map((c, idx) => {
           const isExisting = c.customerType === "EXISTING";
           const stage = isExisting
             ? getExistingStatusMeta(c.existingStatus)
@@ -50,7 +50,8 @@ export default function CustomerListView({
           return (
             <div
               key={c.id}
-              className="bg-white rounded-xl border border-[#E5EAF2] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-2.5"
+              style={{ animationDelay: `${Math.min(idx, 12) * 28}ms` }}
+              className="animate-crm-stagger bg-white rounded-xl border border-[#E5EAF2] p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:shadow-[0_6px_18px_rgba(15,45,42,0.07)] transition-shadow space-y-2.5"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
@@ -187,7 +188,7 @@ export default function CustomerListView({
             </tr>
           </thead>
           <tbody className="divide-y divide-[#EEF2F7] text-xs">
-            {customers.map((c) => {
+            {customers.map((c, idx) => {
               const isExisting = c.customerType === "EXISTING";
               const stage = isExisting
                 ? getExistingStatusMeta(c.existingStatus)
@@ -198,7 +199,8 @@ export default function CustomerListView({
               return (
                 <tr
                   key={c.id}
-                  className="hover:bg-[#F3F7F5] transition-colors duration-150 cursor-default"
+                  style={{ animationDelay: `${Math.min(idx, 12) * 24}ms` }}
+                  className="animate-crm-stagger hover:bg-[#F3F7F5] transition-colors duration-150 cursor-default"
                 >
                   <td className="py-2 px-2.5 2xl:py-2.5 2xl:px-3.5 font-mono text-[11px] font-semibold whitespace-nowrap">
                     <span className="inline-block px-2 py-0.5 rounded-full bg-[#E8F3F1] text-[#134E4A] border border-[#C6DDD8]">

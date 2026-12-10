@@ -18,14 +18,8 @@ An internal **B2B Export CRM & Order Operations Platform** built for internation
 ### Orders & Export Coordination (`/orders`)
 ![Orders & Export Coordination](docs/screenshots/orders.png)
 
-### Product Master (`/products`)
-![Product Master](docs/screenshots/products.png)
-
 ### Monthly Export Dashboard (`/dashboard`)
 ![Monthly Export Dashboard](docs/screenshots/dashboard.png)
-
-### User & Role Management (`/users`)
-![User & Role Management](docs/screenshots/users.png)
 
 ---
 
